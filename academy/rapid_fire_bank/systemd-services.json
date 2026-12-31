@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "RF-0019",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which systemctl subcommand checks a unit’s enablement state?",
+    "options": [
+      "is-active",
+      "is-failed",
+      "list-jobs",
+      "is-enabled"
+    ],
+    "answer": 3,
+    "explanation": "is-enabled reports the unit file’s enablement state. Current runtime state has a separate query.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0020",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "With stored journals for both boots, which command selects the previous boot?",
+    "options": [
+      "journalctl -b -1",
+      "journalctl -b 0",
+      "journalctl -n 1",
+      "journalctl -p 1"
+    ],
+    "answer": 0,
+    "explanation": "Boot offset -1 selects the preceding boot in the journal’s boot history.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0040",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Two systemd units are scheduled to start. What does After=db.service express in the other unit?",
+    "options": [
+      "Run before db.service",
+      "Wait for db.service's start job to finish",
+      "Make db.service restart after failure",
+      "Enable db.service at boot"
+    ],
+    "answer": 1,
+    "explanation": "After defines ordering between jobs that already exist. Dependency directives such as Wants govern whether a unit is pulled into the start transaction.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0055",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which systemctl command reloads systemd's unit definitions after a unit file edit?",
+    "options": [
+      "daemon-reload",
+      "daemon-reexec",
+      "reset-failed",
+      "is-enabled"
+    ],
+    "answer": 0,
+    "explanation": "daemon-reload reads unit definitions again and rebuilds the dependency tree.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0179",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which command gives a human-readable service state summary and recent log entries?",
+    "options": [
+      "systemctl list-dependencies",
+      "systemctl list-jobs",
+      "systemctl status",
+      "systemctl show"
+    ],
+    "answer": 2,
+    "explanation": "status combines runtime state with recent journal output.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0180",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which subcommand reports whether a particular systemd unit is currently active?",
+    "options": [
+      "cat",
+      "is-failed",
+      "is-active",
+      "is-enabled"
+    ],
+    "answer": 2,
+    "explanation": "is-active queries runtime activity.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0181",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which systemctl subcommand displays a unit's main file and drop-in files?",
+    "options": [
+      "show",
+      "edit",
+      "reload",
+      "cat"
+    ],
+    "answer": 3,
+    "explanation": "cat displays the unit files that contribute to its configuration.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0182",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which systemctl subcommand exposes individual unit properties for scripts?",
+    "options": [
+      "cat",
+      "show",
+      "status",
+      "help"
+    ],
+    "answer": 1,
+    "explanation": "show returns machine-readable properties and supports selecting named fields.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0183",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which unit property gives the path of a loaded unit's main fragment?",
+    "options": [
+      "ActiveState",
+      "MainPID",
+      "UnitFileState",
+      "FragmentPath"
+    ],
+    "answer": 3,
+    "explanation": "FragmentPath identifies the main unit file.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0184",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which systemctl subcommand creates a local drop-in in the normal configuration directory?",
+    "options": [
+      "show",
+      "list-units",
+      "edit",
+      "cat"
+    ],
+    "answer": 2,
+    "explanation": "edit normally creates an override rather than editing packaged unit contents.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0185",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "What does systemctl mask normally do to prevent unit activation?",
+    "options": [
+      "Deletes the service executable",
+      "Stops all sockets globally",
+      "Clears its journal entries",
+      "Links the unit name to /dev/null"
+    ],
+    "answer": 3,
+    "explanation": "A mask makes that unit name unstartable.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0186",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which command clears a systemd unit's recorded failed state?",
+    "options": [
+      "systemctl reset-failed",
+      "systemctl daemon-reload",
+      "systemctl list-jobs",
+      "systemctl disable"
+    ],
+    "answer": 0,
+    "explanation": "reset-failed clears the failed state and resets relevant start-rate counters.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0187",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which command starts an inactive service and starts it again if already running?",
+    "options": [
+      "systemctl reset-failed",
+      "systemctl restart",
+      "systemctl try-restart",
+      "systemctl reload"
+    ],
+    "answer": 1,
+    "explanation": "restart starts a unit even if it was previously inactive.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0188",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "What does systemctl enable --now request for an eligible unit?",
+    "options": [
+      "Enable it after stopping it",
+      "Enable it and start it now",
+      "Enable all dependent units recursively",
+      "Only start it transiently"
+    ],
+    "answer": 1,
+    "explanation": "--now adds an immediate start to the enablement operation.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0189",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which command expresses that a service should reload its own configuration?",
+    "options": [
+      "systemctl reload service",
+      "systemctl daemon-reload",
+      "systemctl enable service",
+      "systemctl cat service"
+    ],
+    "answer": 0,
+    "explanation": "reload invokes the unit's supported service-level reload operation.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0190",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl filter selects entries associated with a system service unit?",
+    "options": [
+      "-b",
+      "-p",
+      "-k",
+      "-u"
+    ],
+    "answer": 3,
+    "explanation": "-u selects messages associated with the unit.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0191",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl option shows kernel messages?",
+    "options": [
+      "-k",
+      "-f",
+      "-x",
+      "-u"
+    ],
+    "answer": 0,
+    "explanation": "Kernel mode filters for kernel transport messages.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0192",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl option continues displaying entries as they arrive?",
+    "options": [
+      "-e",
+      "-f",
+      "-r",
+      "-q"
+    ],
+    "answer": 1,
+    "explanation": "Follow mode prints new journal entries in real time.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0193",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl option prints the most recent given number of entries?",
+    "options": [
+      "-g",
+      "-p",
+      "-n",
+      "-o"
+    ],
+    "answer": 2,
+    "explanation": "-n limits output to the requested number of recent entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0194",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl option prints entries in reverse order, newest first?",
+    "options": [
+      "-x",
+      "-b",
+      "-f",
+      "-r"
+    ],
+    "answer": 3,
+    "explanation": "Reverse mode starts with the newest matching entry.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0195",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl filter limits results by severity?",
+    "options": [
+      "-b",
+      "-o",
+      "-p",
+      "-u"
+    ],
+    "answer": 2,
+    "explanation": "Priority filtering selects the requested severity range.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0196",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which journalctl output mode emits only message text and avoids ordinary timestamps and service prefixes?",
+    "options": [
+      "verbose",
+      "short",
+      "export",
+      "cat"
+    ],
+    "answer": 3,
+    "explanation": "The cat mode emits the message field by default.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0197",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl flag lists retained boot IDs and their time ranges?",
+    "options": [
+      "--disk-usage",
+      "--verify",
+      "--header",
+      "--list-boots"
+    ],
+    "answer": 3,
+    "explanation": "The list pairs each accessible boot with its offset and dates.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0198",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which journalctl option selects entries at or after a given timestamp?",
+    "options": [
+      "--catalog",
+      "--until",
+      "--reverse",
+      "--since"
+    ],
+    "answer": 3,
+    "explanation": "--since sets the lower time bound for matching entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0199",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "With Storage=volatile, where does systemd-journald keep journal files?",
+    "options": [
+      "/run/log/journal",
+      "/var/log/journal",
+      "/proc/log/journal",
+      "/etc/systemd/journal"
+    ],
+    "answer": 0,
+    "explanation": "Volatile storage uses the runtime filesystem under /run.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journald.conf.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0200",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which journald setting controls its maximum persistent journal disk usage?",
+    "options": [
+      "RuntimeMaxUse",
+      "LineMax",
+      "ForwardToSyslog",
+      "SystemMaxUse"
+    ],
+    "answer": 3,
+    "explanation": "SystemMaxUse applies to the persistent journal store.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journald.conf.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0201",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive describes a unit's startup ordering relative to another unit that starts too?",
+    "options": [
+      "Conflicts=",
+      "Wants=",
+      "PartOf=",
+      "Before="
+    ],
+    "answer": 3,
+    "explanation": "Before establishes order when both jobs exist.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0202",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which dependency weakly pulls another unit into a start transaction?",
+    "options": [
+      "Wants=",
+      "After=",
+      "Before=",
+      "Description="
+    ],
+    "answer": 0,
+    "explanation": "Wants requests another unit's activation without requiring its success.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0203",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "What does WantedBy= in a unit's Install section describe?",
+    "options": [
+      "Which UID runs it",
+      "The command that runs on failure",
+      "The service restart condition",
+      "Units that will want it when enabled"
+    ],
+    "answer": 3,
+    "explanation": "Enablement creates the corresponding wants links.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0204",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which systemd dependency marks that two units must not be active together?",
+    "options": [
+      "Wants=",
+      "After=",
+      "Conflicts=",
+      "Also="
+    ],
+    "answer": 2,
+    "explanation": "A conflict causes activation to request the opposite unit's stop.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0205",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "Which directive propagates stop and restart of another unit to the current unit?",
+    "options": [
+      "WantedBy=",
+      "PartOf=",
+      "Alias=",
+      "Before="
+    ],
+    "answer": 1,
+    "explanation": "PartOf expresses a one-way stop and restart relationship.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0206",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "Which directive checks for a pathname before a unit is started and skips the unit when absent?",
+    "options": [
+      "StandardInput=",
+      "ExecStop=",
+      "ReadOnlyPaths=",
+      "ConditionPathExists="
+    ],
+    "answer": 3,
+    "explanation": "A false condition skips the unit without treating the ordinary condition failure as a service crash.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0207",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which metadata option gives the human-readable title of a unit?",
+    "options": [
+      "SourcePath=",
+      "Description=",
+      "Alias=",
+      "Documentation="
+    ],
+    "answer": 1,
+    "explanation": "Description is a short unit label.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.unit.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0208",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive supplies the main service command?",
+    "options": [
+      "ExecStop=",
+      "ExecStart=",
+      "ExecCondition=",
+      "ExecReload="
+    ],
+    "answer": 1,
+    "explanation": "ExecStart specifies the process or commands that start the service.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0209",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive sets the delay before an automatic service restart?",
+    "options": [
+      "StartLimitBurst=",
+      "TimeoutStartSec=",
+      "RuntimeMaxSec=",
+      "RestartSec="
+    ],
+    "answer": 3,
+    "explanation": "RestartSec delays scheduled restart attempts.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0210",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which service type is commonly used for a finite setup command that runs to completion?",
+    "options": [
+      "dbus",
+      "notify",
+      "oneshot",
+      "idle"
+    ],
+    "answer": 2,
+    "explanation": "A oneshot service waits for its start commands to finish.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0211",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "What marks a Type=notify service as ready?",
+    "options": [
+      "The appearance of a PID file",
+      "A READY=1 notification",
+      "Receipt of SIGHUP",
+      "Creation of a service symlink"
+    ],
+    "answer": 1,
+    "explanation": "The service reports readiness using systemd's notification interface.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0212",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "Why use RemainAfterExit=yes with a successful oneshot service?",
+    "options": [
+      "Restart the command continuously",
+      "Keep the unit active after its command exits",
+      "Keep its log files in RAM",
+      "Preserve its PID indefinitely"
+    ],
+    "answer": 1,
+    "explanation": "The active unit can represent setup that has already completed.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0213",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which service directive identifies a file used to learn a forking daemon's main process ID?",
+    "options": [
+      "RuntimeDirectory=",
+      "PIDFile=",
+      "FileDescriptorStoreMax=",
+      "MainPID="
+    ],
+    "answer": 1,
+    "explanation": "PIDFile tells systemd where the daemon writes its main PID.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0214",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive can run a preparation command before the main ExecStart?",
+    "options": [
+      "ExecStartPre=",
+      "TimeoutStartSec=",
+      "ExecStopPost=",
+      "ExecReload="
+    ],
+    "answer": 0,
+    "explanation": "ExecStartPre commands run before service startup.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0215",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "With Type=exec, what startup milestone has systemd waited for before starting ordered dependents?",
+    "options": [
+      "End of a full timer interval",
+      "The daemon's first network reply",
+      "A READY=1 message",
+      "Successful invocation of the service executable"
+    ],
+    "answer": 3,
+    "explanation": "Type=exec waits for exec to succeed, rather than merely for the fork.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0216",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive limits how long a service startup may take?",
+    "options": [
+      "RuntimeDirectoryPreserve=",
+      "TimeoutStartSec=",
+      "RestartSec=",
+      "TimeoutStopSec="
+    ],
+    "answer": 1,
+    "explanation": "The start timeout governs how long activation may wait.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0217",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive sets the service's initial process directory?",
+    "options": [
+      "RootDirectory=",
+      "StateDirectory=",
+      "WorkingDirectory=",
+      "RuntimeDirectory="
+    ],
+    "answer": 2,
+    "explanation": "WorkingDirectory sets the working directory passed to the process.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0218",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive supplies variable assignments from a file to a service?",
+    "options": [
+      "ExecSearchPath=",
+      "StandardInput=",
+      "EnvironmentFile=",
+      "PassEnvironment="
+    ],
+    "answer": 2,
+    "explanation": "EnvironmentFile reads variable values for the spawned process.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0219",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which service directive names a managed directory beneath /run for a system service?",
+    "options": [
+      "StateDirectory=",
+      "RuntimeDirectory=",
+      "LogsDirectory=",
+      "CacheDirectory="
+    ],
+    "answer": 1,
+    "explanation": "RuntimeDirectory provides a service-specific path under /run.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0220",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which directive names a managed persistent directory beneath /var/lib for a system service?",
+    "options": [
+      "ConfigurationDirectory=",
+      "StateDirectory=",
+      "CacheDirectory=",
+      "RuntimeDirectory="
+    ],
+    "answer": 1,
+    "explanation": "StateDirectory gives persistent state a normal system path.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0221",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which timer directive specifies a calendar-based schedule?",
+    "options": [
+      "OnUnitActiveSec=",
+      "OnCalendar=",
+      "AccuracySec=",
+      "OnBootSec="
+    ],
+    "answer": 1,
+    "explanation": "OnCalendar uses systemd's calendar expressions.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.timer.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0222",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which timer directive expresses a delay relative to system boot?",
+    "options": [
+      "Unit=",
+      "OnCalendar=",
+      "Persistent=",
+      "OnBootSec="
+    ],
+    "answer": 3,
+    "explanation": "OnBootSec uses a monotonic offset from boot.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.timer.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0223",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "What can Persistent=yes do for an OnCalendar timer after downtime?",
+    "options": [
+      "Trigger an activation that was missed while inactive",
+      "Lock the configured timezone",
+      "Replay all historical invocations one by one",
+      "Force the machine to remain on"
+    ],
+    "answer": 0,
+    "explanation": "The recorded last trigger allows a missed calendar activation to run on return.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.timer.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0224",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which timer option adds a randomized firing delay to spread load?",
+    "options": [
+      "WakeSystem=",
+      "AccuracySec=",
+      "OnStartupSec=",
+      "RandomizedDelaySec="
+    ],
+    "answer": 3,
+    "explanation": "A random delay within the configured range spreads activations.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.timer.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0225",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which systemctl command lists upcoming and previous timer activations?",
+    "options": [
+      "list-unit-files",
+      "list-sockets",
+      "list-timers",
+      "list-jobs"
+    ],
+    "answer": 2,
+    "explanation": "list-timers shows scheduled and past trigger times for timer units.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0226",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "In a socket unit, which directive can name a TCP listening endpoint?",
+    "options": [
+      "ListenDatagram=",
+      "ExecListen=",
+      "ListenStream=",
+      "OnCalendar="
+    ],
+    "answer": 2,
+    "explanation": "ListenStream creates a stream listener, such as a TCP socket.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.socket.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0227",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "What is the purpose of systemd socket activation?",
+    "options": [
+      "Start a service on socket activity while systemd owns the listener",
+      "Retry a malformed DNS lookup",
+      "Force immediate reboot on socket failure",
+      "Replace a TCP session with UDP"
+    ],
+    "answer": 0,
+    "explanation": "A socket unit can accept or queue traffic before activating the service.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.socket.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0228",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which path unit option activates its service when the named path exists?",
+    "options": [
+      "ExecStart=",
+      "PathExists=",
+      "ListenStream=",
+      "OnCalendar="
+    ],
+    "answer": 1,
+    "explanation": "PathExists watches for existence and can trigger immediately.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.path.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0229",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "What do systemd target units primarily provide?",
+    "options": [
+      "A socket endpoint",
+      "CPU accounting by PID",
+      "Grouping and synchronization for other units",
+      "Persistent log storage"
+    ],
+    "answer": 2,
+    "explanation": "Targets group units and provide ordering points.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.target.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0230",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which command reports the systemd target configured as the normal boot default?",
+    "options": [
+      "systemctl get-environment",
+      "systemctl get-default",
+      "systemctl is-active",
+      "systemctl list-jobs"
+    ],
+    "answer": 1,
+    "explanation": "get-default resolves default.target.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0231",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "Which systemctl scope reaches the caller's user service manager?",
+    "options": [
+      "--system",
+      "--no-block",
+      "--global",
+      "--user"
+    ],
+    "answer": 3,
+    "explanation": "--user sends the operation to the caller's per-user manager.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0232",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "foundational",
+    "prompt": "Which Mount option specifies the directory where the filesystem is attached?",
+    "options": [
+      "What=",
+      "Options=",
+      "Where=",
+      "Type="
+    ],
+    "answer": 2,
+    "explanation": "Where names the target mount point.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.mount.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0233",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "Which command checks staged unit files for invalid settings and dependencies?",
+    "options": [
+      "systemd-analyze time",
+      "systemd-analyze verify",
+      "systemd-analyze plot",
+      "systemd-analyze blame"
+    ],
+    "answer": 1,
+    "explanation": "verify loads units and reports configuration errors.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd-analyze.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0234",
+    "revision": 1,
+    "category": "Systemd & Services",
+    "difficulty": "advanced",
+    "prompt": "Which command parses a systemd calendar expression and shows its next firing time?",
+    "options": [
+      "journalctl --list-boots",
+      "systemd-analyze calendar",
+      "systemd-analyze critical-chain",
+      "systemctl list-timers"
+    ],
+    "answer": 1,
+    "explanation": "calendar validates and normalizes expressions and calculates upcoming times.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd-analyze.1.en.html"
+    ]
+  }
+]

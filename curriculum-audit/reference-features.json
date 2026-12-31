@@ -1,0 +1,7566 @@
+{
+  "site-record": {
+    "features": [
+      "cp.basic"
+    ],
+    "inspection_notes": []
+  },
+  "quoted-path": {
+    "features": [
+      "cat.basic",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "current-config": {
+    "features": [
+      "cat.basic",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "deployment-handover": {
+    "features": [
+      "cat.basic",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "log-sample": {
+    "features": [
+      "shell.redirect-stdout",
+      "tail.-n",
+      "tail.basic"
+    ],
+    "inspection_notes": []
+  },
+  "stream-count": {
+    "features": [
+      "grep.basic",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "stream-separation": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.redirect-stderr"
+    ],
+    "inspection_notes": []
+  },
+  "release-stream-review": {
+    "features": [
+      "grep.basic",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "tail.-n",
+      "tail.basic"
+    ],
+    "inspection_notes": []
+  },
+  "literal-path": {
+    "features": [
+      "grep.-F",
+      "grep.basic",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "error-lines": {
+    "features": [
+      "grep.-E",
+      "grep.-n",
+      "grep.basic",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "gateway-review": {
+    "features": [
+      "grep.-E",
+      "grep.basic",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "gateway-incident-count": {
+    "features": [
+      "grep.-E",
+      "grep.-F",
+      "grep.-c",
+      "grep.basic",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "find-configs": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "find-depth": {
+    "features": [
+      "cd.basic",
+      "find.-maxdepth",
+      "find.-name",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "find-size": {
+    "features": [
+      "cd.basic",
+      "find.-printf",
+      "find.-size",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "find-formats": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-o",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "find-active-services": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-o",
+      "find.-path",
+      "find.-printf",
+      "find.-prune",
+      "find.-size",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "batch-pairs": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "xargs.-n",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "batch-concatenate": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.-z",
+      "sort.basic",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "batch-empty": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "batch-receipts": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-o",
+      "find.-path",
+      "find.-print0",
+      "find.-prune",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.-z",
+      "sort.basic",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "field-inventory": {
+    "features": [
+      "cd.basic",
+      "cut.-d",
+      "cut.-f",
+      "cut.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "field-empty": {
+    "features": [
+      "cd.basic",
+      "cut.-d",
+      "cut.-f",
+      "cut.-s",
+      "cut.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "field-line-endings": {
+    "features": [
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "tr.-d",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "field-normalize": {
+    "features": [
+      "cd.basic",
+      "cut.-f",
+      "cut.basic",
+      "grep.-E",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "count-services": {
+    "features": [
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "sort.basic",
+      "uniq.-c",
+      "uniq.basic"
+    ],
+    "inspection_notes": []
+  },
+  "count-distinct": {
+    "features": [
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "sort.-u",
+      "sort.basic",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "count-rank": {
+    "features": [
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.redirect-stdout",
+      "sort.-k",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "count-404-sources": {
+    "features": [
+      "cd.basic",
+      "cut.-f",
+      "cut.basic",
+      "grep.basic",
+      "head.-n",
+      "head.basic",
+      "shell.ansi-c-quoting",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "sort.-k",
+      "sort.basic",
+      "uniq.-c",
+      "uniq.basic"
+    ],
+    "inspection_notes": []
+  },
+  "grep-literal-endpoint": {
+    "features": [
+      "cd.basic",
+      "grep.-F",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-mixed-severity": {
+    "features": [
+      "cd.basic",
+      "grep.-e",
+      "grep.-i",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-host-token": {
+    "features": [
+      "cd.basic",
+      "grep.-e",
+      "grep.-w",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-exact-policy": {
+    "features": [
+      "cd.basic",
+      "grep.-e",
+      "grep.-x",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-exclude-health": {
+    "features": [
+      "cd.basic",
+      "grep.-e",
+      "grep.-v",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-source-positions": {
+    "features": [
+      "cd.basic",
+      "grep.-e",
+      "grep.-n",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-request-ids": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-e",
+      "grep.-o",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-line-count": {
+    "features": [
+      "cd.basic",
+      "grep.-c",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-first-failures": {
+    "features": [
+      "cd.basic",
+      "grep.-e",
+      "grep.-m",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-context-before": {
+    "features": [
+      "cd.basic",
+      "grep.-B",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-context-after": {
+    "features": [
+      "cd.basic",
+      "grep.-A",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-context-groups": {
+    "features": [
+      "cd.basic",
+      "grep.-C",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-end-anchor": {
+    "features": [
+      "cd.basic",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-alternation": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-byte-offset": {
+    "features": [
+      "cd.basic",
+      "grep.-b",
+      "grep.-e",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-allocation-id": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-e",
+      "grep.-o",
+      "grep.-w",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-union-patterns": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-e",
+      "grep.-w",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "grep-incident-handover": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-n",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "resolve-bash-builtins": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while",
+      "type.-t",
+      "type.basic"
+    ],
+    "inspection_notes": []
+  },
+  "directory-stack-order": {
+    "features": [
+      "cd.basic",
+      "dirs.-l",
+      "dirs.-p",
+      "dirs.basic",
+      "popd.basic",
+      "pushd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "resolve-utility-shadow": {
+    "features": [
+      "..basic",
+      "cd.basic",
+      "command.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "type.-t",
+      "type.basic"
+    ],
+    "inspection_notes": []
+  },
+  "man-extract-headings": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-x",
+      "grep.basic",
+      "man.-l",
+      "man.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "help-cd-synopsis": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "grep.-E",
+      "grep.-o",
+      "grep.basic",
+      "head.-n",
+      "head.basic",
+      "help.-s",
+      "help.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "man-exit-contract": {
+    "features": [
+      "cd.basic",
+      "grep.-A1",
+      "grep.basic",
+      "man.-l",
+      "man.basic",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tail.-n",
+      "tail.basic"
+    ],
+    "inspection_notes": []
+  },
+  "metadata-config-size": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic"
+    ],
+    "inspection_notes": []
+  },
+  "metadata-deployment-path": {
+    "features": [
+      "basename.basic",
+      "cd.basic",
+      "dirname.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "metadata-type-content": {
+    "features": [
+      "cd.basic",
+      "file.--mime-type",
+      "file.-b",
+      "file.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "metadata-resolve-current": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "exit.basic",
+      "ln.-s",
+      "ln.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "readlink.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-L",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-create-layout": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "find.-mindepth",
+      "find.-printf",
+      "find.basic",
+      "mkdir.-p",
+      "mkdir.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "rmdir.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic",
+      "touch.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-rotate-staging": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "cp.basic",
+      "exit.basic",
+      "ls.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "mv.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-install-truncate": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "exit.basic",
+      "install.-m",
+      "install.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic",
+      "truncate.-s",
+      "truncate.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-inspection-number": {
+    "features": [
+      "cd.basic",
+      "nl.-ba",
+      "nl.-w1",
+      "nl.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "file-inspection-bytes": {
+    "features": [
+      "cd.basic",
+      "od.-An",
+      "od.-N4",
+      "od.-t",
+      "od.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "file-inspection-reverse": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.basic",
+      "head.-n",
+      "head.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tac.basic"
+    ],
+    "inspection_notes": []
+  },
+  "text-awk-fields": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "text-awk-width": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.field-count",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "text-awk-threshold": {
+    "features": [
+      "awk.-F",
+      "awk.-v",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "text-awk-totals": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "text-sed-range": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "text-sed-canonical": {
+    "features": [
+      "cd.basic",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "text-sed-mask": {
+    "features": [
+      "cd.basic",
+      "sed.-E",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "text-comparison-patch": {
+    "features": [
+      "cd.basic",
+      "diff.--label",
+      "diff.-u",
+      "diff.basic",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "test.-eq",
+      "test.basic"
+    ],
+    "inspection_notes": []
+  },
+  "text-comparison-bytes": {
+    "features": [
+      "cd.basic",
+      "cmp.-s",
+      "cmp.basic",
+      "exit.basic",
+      "printf.basic",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test"
+    ],
+    "inspection_notes": []
+  },
+  "text-comparison-inventory": {
+    "features": [
+      "cd.basic",
+      "comm.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.process-substitution",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-u",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "text-joins-pairs": {
+    "features": [
+      "cd.basic",
+      "paste.-d",
+      "paste.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "text-joins-owners": {
+    "features": [
+      "cd.basic",
+      "join.-o",
+      "join.-t",
+      "join.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.process-substitution",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.-t",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "text-joins-unowned": {
+    "features": [
+      "cd.basic",
+      "column.-s",
+      "column.-t",
+      "column.basic",
+      "join.-a",
+      "join.-e",
+      "join.-o",
+      "join.-t",
+      "join.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.process-substitution",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.-t",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-content-encoding-decode": {
+    "features": [
+      "base64.--decode",
+      "base64.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "file-content-encoding-segments": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "split.-d",
+      "split.-l",
+      "split.basic",
+      "trap.basic",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-content-encoding-payload": {
+    "features": [
+      "base64.-d",
+      "base64.basic",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tr.-d",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-pipeline-status-stage-codes": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "printf.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.pipeline-status",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-pipeline-status-merge": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-descriptor-duplication",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-pipeline-status-fail-closed": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "printf.basic",
+      "set.-o",
+      "set.basic",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipefail",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "find-advanced-empty": {
+    "features": [
+      "cd.basic",
+      "find.-empty",
+      "find.-name",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "find-advanced-exec": {
+    "features": [
+      "cd.basic",
+      "find.-exec",
+      "find.-lx",
+      "find.-name",
+      "find.-type:f",
+      "find.basic",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "find-advanced-report": {
+    "features": [
+      "cd.basic",
+      "find.-exec",
+      "find.-lx",
+      "find.-name",
+      "find.-o",
+      "find.-path",
+      "find.-prune",
+      "find.-type:f",
+      "find.basic",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-script-input-argument": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-script-input-environment": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-script-input-types": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.case",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "shell-script-input-check": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.ansi-c-quoting",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.function",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "script-interface-option": {
+    "features": [
+      "bash.-z",
+      "bash.basic",
+      "cd.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "script-interface-array": {
+    "features": [
+      "cd.basic",
+      "mapfile.-t",
+      "mapfile.basic",
+      "printf.basic",
+      "shell.array-length",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "script-interface-idempotent": {
+    "features": [
+      "cd.basic",
+      "cmp.-s",
+      "cmp.basic",
+      "exit.basic",
+      "install.-m",
+      "install.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.function",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "identity-permissions-identity": {
+    "features": [
+      "cd.basic",
+      "cut.-f1",
+      "cut.basic",
+      "getent.basic",
+      "id.-u",
+      "id.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "whoami.basic"
+    ],
+    "inspection_notes": []
+  },
+  "identity-permissions-defaults": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mkdir.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "touch.basic",
+      "trap.basic",
+      "umask.basic"
+    ],
+    "inspection_notes": []
+  },
+  "identity-permissions-repair": {
+    "features": [
+      "cd.basic",
+      "chmod.basic",
+      "cp.-r",
+      "cp.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "process-lifecycle-parent": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "kill.basic",
+      "printf.basic",
+      "ps.-o",
+      "ps.-p",
+      "ps.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "wait.basic",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "process-lifecycle-deadline": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "timeout.basic"
+    ],
+    "inspection_notes": []
+  },
+  "process-lifecycle-priority": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "kill.basic",
+      "nice.-n",
+      "nice.basic",
+      "printf.basic",
+      "ps.-o",
+      "ps.-p",
+      "ps.basic",
+      "read.-r",
+      "read.basic",
+      "shell.arithmetic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.process-substitution",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "wait.basic"
+    ],
+    "inspection_notes": []
+  },
+  "process-observability-name": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "pgrep.-P",
+      "pgrep.-x",
+      "pgrep.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.for",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "process-observability-fd": {
+    "features": [
+      "basename.basic",
+      "cd.basic",
+      "exec.basic",
+      "readlink.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "process-observability-hold": {
+    "features": [
+      "cd.basic",
+      "exec.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "lsof.-Fn",
+      "lsof.-a",
+      "lsof.-p",
+      "lsof.basic",
+      "printf.basic",
+      "realpath.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "system-observation-limit": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "ulimit.-Sn",
+      "ulimit.basic"
+    ],
+    "inspection_notes": []
+  },
+  "system-observation-load": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "system-observation-memory": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "linux-system-views-host": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "uname.-m",
+      "uname.-s",
+      "uname.basic"
+    ],
+    "inspection_notes": []
+  },
+  "linux-system-views-namespace": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "cut.-f1",
+      "cut.basic",
+      "readlink.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "linux-system-views-cgroup": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.regex",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "storage-usage-sparse": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "cut.-f1",
+      "cut.basic",
+      "du.-B1",
+      "du.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic",
+      "truncate.-s",
+      "truncate.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-usage-fstab": {
+    "features": [
+      "cd.basic",
+      "findmnt.--fstab",
+      "findmnt.--noheadings",
+      "findmnt.--output",
+      "findmnt.--raw",
+      "findmnt.--tab-file",
+      "findmnt.--target",
+      "findmnt.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "storage-usage-inode": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "archive-restore-members": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic",
+      "tar.-C",
+      "tar.-c",
+      "tar.-f",
+      "tar.-t",
+      "tar.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "archive-restore-stream": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "gzip.-c",
+      "gzip.-d",
+      "gzip.-t",
+      "gzip.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "archive-restore-recover": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tar.-C",
+      "tar.-J",
+      "tar.-O",
+      "tar.-c",
+      "tar.-f",
+      "tar.-x",
+      "tar.basic",
+      "trap.basic",
+      "xz.-t",
+      "xz.basic"
+    ],
+    "inspection_notes": []
+  },
+  "debian-package-query-owners": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "cut.-f1",
+      "cut.basic",
+      "dpkg-query.-S",
+      "dpkg-query.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "debian-package-query-status": {
+    "features": [
+      "awk.basic",
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "debian-package-query-depends": {
+    "features": [
+      "apt-cache.basic",
+      "apt-cache.depends",
+      "cat.basic",
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "grep.-E",
+      "grep.-q",
+      "grep.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test"
+    ],
+    "inspection_notes": []
+  },
+  "service-evidence-dependency": {
+    "features": [
+      "awk.arrays",
+      "awk.basic",
+      "awk.fields",
+      "awk.iteration",
+      "awk.split",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "service-evidence-journal": {
+    "features": [
+      "awk.basic",
+      "awk.begin",
+      "awk.field-count",
+      "awk.fields",
+      "awk.iteration",
+      "awk.regex",
+      "awk.substring",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "service-evidence-startup": {
+    "features": [
+      "awk.-v",
+      "awk.basic",
+      "basename.basic",
+      "cd.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.basic",
+      "printf.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "network-observation-link": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cat.basic",
+      "cd.basic",
+      "ip.-o",
+      "ip.basic",
+      "ip.link",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "network-observation-routes": {
+    "features": [
+      "awk.basic",
+      "awk.end",
+      "awk.field-count",
+      "awk.fields",
+      "awk.iteration",
+      "cat.basic",
+      "cd.basic",
+      "ip.basic",
+      "ip.route",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "network-observation-listen": {
+    "features": [
+      "break.basic",
+      "cd.basic",
+      "exit.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "printf.basic",
+      "python3.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "ss.-H",
+      "ss.-l",
+      "ss.-n",
+      "ss.-t",
+      "ss.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "network-http-body": {
+    "features": [
+      "break.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic",
+      "wget.--no-proxy",
+      "wget.-O",
+      "wget.-q",
+      "wget.basic"
+    ],
+    "inspection_notes": []
+  },
+  "network-http-missing": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.regex",
+      "break.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-descriptor-duplication",
+      "shell.redirect-stderr",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic",
+      "wget.--no-proxy",
+      "wget.--server-response",
+      "wget.-O",
+      "wget.basic"
+    ],
+    "inspection_notes": []
+  },
+  "network-http-redirect": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.regex",
+      "break.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-descriptor-duplication",
+      "shell.redirect-stderr",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic",
+      "wget.--no-proxy",
+      "wget.--server-response",
+      "wget.-O",
+      "wget.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tls-diagnostics-names": {
+    "features": [
+      "cd.basic",
+      "cut.-f2",
+      "cut.basic",
+      "grep.-E",
+      "grep.-o",
+      "grep.basic",
+      "openssl.-ext",
+      "openssl.-in",
+      "openssl.-noout",
+      "openssl.basic",
+      "openssl.x509",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tls-diagnostics-issuer": {
+    "features": [
+      "cd.basic",
+      "cut.-f2-",
+      "cut.basic",
+      "grep.-E",
+      "grep.-o",
+      "grep.basic",
+      "openssl.-in",
+      "openssl.-issuer",
+      "openssl.-nameopt",
+      "openssl.-noout",
+      "openssl.basic",
+      "openssl.x509",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "tls-diagnostics-mismatch": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "cut.-f2",
+      "cut.basic",
+      "grep.-E",
+      "grep.-F",
+      "grep.-o",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "openssl.-ext",
+      "openssl.-in",
+      "openssl.-noout",
+      "openssl.basic",
+      "openssl.x509",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.here-string",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test"
+    ],
+    "inspection_notes": []
+  },
+  "defensive-file-integrity-manifest": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "sha256sum.-c",
+      "sha256sum.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "defensive-file-integrity-auth": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "defensive-file-integrity-triage": {
+    "features": [
+      "awk.-F",
+      "awk.-v",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "sha256sum.-c",
+      "sha256sum.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "vim-config-replace": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "vim-config-delete": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "vim-config-review": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "diagnostic-evidence-ports": {
+    "features": [
+      "awk.arrays",
+      "awk.basic",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.next",
+      "awk.record-number",
+      "awk.split",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "diagnostic-evidence-permissions": {
+    "features": [
+      "cd.basic",
+      "chmod.basic",
+      "exit.basic",
+      "install.-m",
+      "install.basic",
+      "mkdir.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "diagnostic-evidence-backup": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "sha256sum.-c",
+      "sha256sum.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "archive-formats-format": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "file.-b",
+      "file.basic",
+      "grep.-i",
+      "grep.-q",
+      "grep.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "zstd.-c",
+      "zstd.-q",
+      "zstd.basic"
+    ],
+    "inspection_notes": []
+  },
+  "archive-formats-decoded": {
+    "features": [
+      "cd.basic",
+      "cmp.-s",
+      "cmp.basic",
+      "echo.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "zstd.-c",
+      "zstd.-d",
+      "zstd.-q",
+      "zstd.-t",
+      "zstd.basic"
+    ],
+    "inspection_notes": []
+  },
+  "archive-formats-fallback": {
+    "features": [
+      "bzip2.-t",
+      "bzip2.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "tar.-C",
+      "tar.-O",
+      "tar.-c",
+      "tar.-f",
+      "tar.-j",
+      "tar.-t",
+      "tar.-x",
+      "tar.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "unit-verification-executable": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.--man",
+      "systemd-analyze.basic",
+      "systemd-analyze.verify"
+    ],
+    "inspection_notes": []
+  },
+  "unit-verification-exit-code": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cat.basic",
+      "cd.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.basic",
+      "systemd-analyze.exit-status"
+    ],
+    "inspection_notes": []
+  },
+  "unit-verification-schedule": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.basic",
+      "systemd-analyze.calendar"
+    ],
+    "inspection_notes": []
+  },
+  "unit-verification-repair": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "sed.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.--man",
+      "systemd-analyze.basic",
+      "systemd-analyze.verify",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "inventory-kernel-ipv4": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cat.basic",
+      "cd.basic",
+      "ip.-o",
+      "ip.addr",
+      "ip.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "inventory-kernel-route": {
+    "features": [
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.field-count",
+      "awk.fields",
+      "awk.iteration",
+      "awk.split",
+      "cat.basic",
+      "cd.basic",
+      "echo.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "ip.-o",
+      "ip.addr",
+      "ip.basic",
+      "ip.route",
+      "read.-r",
+      "read.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.process-substitution",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test"
+    ],
+    "inspection_notes": []
+  },
+  "dns-private-address": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "dig.-p",
+      "dig.-r",
+      "dig.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.function",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "dns-private-families": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "dig.-p",
+      "dig.-r",
+      "dig.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.function",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "dns-private-negative": {
+    "features": [
+      "awk.-v",
+      "awk.basic",
+      "awk.end",
+      "awk.field-count",
+      "awk.fields",
+      "awk.iteration",
+      "awk.substitute",
+      "break.basic",
+      "cd.basic",
+      "dig.-p",
+      "dig.-r",
+      "dig.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.function",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "shell.while",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "script-repeatable-syntax": {
+    "features": [
+      "bash.-n",
+      "bash.basic",
+      "cd.basic",
+      "printf.basic",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "script-repeatable-reject": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "script-repeatable-stale": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "cmp.-s",
+      "cmp.basic",
+      "cp.basic",
+      "echo.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "mv.basic",
+      "return.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.function",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "package-offline-states": {
+    "features": [
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "package-offline-reconcile": {
+    "features": [
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "exit.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "kernel-runtime-topology": {
+    "features": [
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "cat.basic",
+      "cd.basic",
+      "lscpu.-p",
+      "lscpu.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test"
+    ],
+    "inspection_notes": []
+  },
+  "kernel-runtime-affinity": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cat.basic",
+      "cd.basic",
+      "cut.-d-",
+      "cut.-f1",
+      "cut.basic",
+      "echo.basic",
+      "exit.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "taskset.-c",
+      "taskset.-pc",
+      "taskset.basic"
+    ],
+    "inspection_notes": []
+  },
+  "telemetry-correlation-disk": {
+    "features": [
+      "awk.-v",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "telemetry-correlation-oom": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "telemetry-correlation-latency": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.iteration",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "ssh-public-inventory-format": {
+    "features": [
+      "awk.arrays",
+      "awk.basic",
+      "awk.field-count",
+      "awk.fields",
+      "awk.substitute",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "ssh-keygen.-lf",
+      "ssh-keygen.basic"
+    ],
+    "inspection_notes": []
+  },
+  "ssh-public-inventory-label": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "ssh-keygen.-E",
+      "ssh-keygen.-lf",
+      "ssh-keygen.basic"
+    ],
+    "inspection_notes": []
+  },
+  "ssh-public-inventory-audit": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "basename.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sort.basic",
+      "ssh-keygen.-E",
+      "ssh-keygen.-lf",
+      "ssh-keygen.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-navigation-practice-binary": {
+    "features": [
+      "awk.basic",
+      "awk.field-count",
+      "awk.fields",
+      "awk.regex",
+      "awk.substitute",
+      "cat.basic",
+      "cd.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "whereis.-b",
+      "whereis.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-navigation-practice-external": {
+    "features": [
+      "basename.basic",
+      "cat.basic",
+      "cd.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "which.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-navigation-practice-literal": {
+    "features": [
+      "..basic",
+      "alias.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-navigation-practice-remove": {
+    "features": [
+      "..basic",
+      "alias.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "unalias.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-navigation-practice-restore": {
+    "features": [
+      "cd.basic",
+      "history.-c",
+      "history.-r",
+      "history.basic",
+      "sed.-E",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-navigation-practice-multiple": {
+    "features": [
+      "basename.basic",
+      "cd.basic",
+      "pushd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-navigation-practice-avoid-shadow": {
+    "features": [
+      "..basic",
+      "cd.basic",
+      "command.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "manual-search-whatis": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cat.basic",
+      "cd.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "whatis.-s",
+      "whatis.basic"
+    ],
+    "inspection_notes": []
+  },
+  "manual-search-apropos": {
+    "features": [
+      "apropos.-e",
+      "apropos.-s",
+      "apropos.basic",
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cat.basic",
+      "cd.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "manual-search-pager": {
+    "features": [
+      "cd.basic",
+      "more.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tail.-n",
+      "tail.basic"
+    ],
+    "inspection_notes": []
+  },
+  "manual-search-minimum": {
+    "features": [
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "strings.-a",
+      "strings.-n",
+      "strings.basic"
+    ],
+    "inspection_notes": []
+  },
+  "manual-search-offset": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "strings.-a",
+      "strings.-t",
+      "strings.basic"
+    ],
+    "inspection_notes": []
+  },
+  "manual-search-sections": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "grep.-E",
+      "grep.-x",
+      "grep.basic",
+      "man.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-bre-repeat": {
+    "features": [
+      "cd.basic",
+      "grep.-G",
+      "grep.-w",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-ere-fields": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-no-prefix": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-v",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-retry-count": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-c",
+      "grep.-i",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-field-offset": {
+    "features": [
+      "cd.basic",
+      "grep.-F",
+      "grep.-b",
+      "grep.-o",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-first-only": {
+    "features": [
+      "cd.basic",
+      "grep.-nm",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-whole-line": {
+    "features": [
+      "cd.basic",
+      "grep.-F",
+      "grep.-x",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-context": {
+    "features": [
+      "cd.basic",
+      "grep.-A",
+      "grep.-F",
+      "grep.-x",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-word-extract": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.-o",
+      "grep.-w",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-number-class": {
+    "features": [
+      "cd.basic",
+      "grep.-E",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-quiet-status": {
+    "features": [
+      "cd.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "pattern-workbench-pattern-file": {
+    "features": [
+      "cd.basic",
+      "grep.-Ff",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-max-depth": {
+    "features": [
+      "cd.basic",
+      "find.-maxdepth",
+      "find.-mindepth",
+      "find.-printf",
+      "find.-type:d",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-nested-directories": {
+    "features": [
+      "cd.basic",
+      "find.-maxdepth",
+      "find.-mindepth",
+      "find.-printf",
+      "find.-type:d",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-empty-hidden": {
+    "features": [
+      "cd.basic",
+      "find.-empty",
+      "find.-name",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-multiple-suffixes": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-o",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-prune-subtree": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-o",
+      "find.-path",
+      "find.-printf",
+      "find.-prune",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-space-names": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-byte-range": {
+    "features": [
+      "cd.basic",
+      "find.-printf",
+      "find.-size",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-basename-only": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-inverted-match": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-printf",
+      "find.-size",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-path-rule": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-path",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-read-records": {
+    "features": [
+      "cd.basic",
+      "find.-exec",
+      "find.-lx",
+      "find.-name",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic",
+      "xargs.-d",
+      "xargs.-n1",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "file-tree-predicates-annex": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-o",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-z",
+      "sort.basic",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-skip-first": {
+    "features": [
+      "cd.basic",
+      "cut.-d",
+      "cut.-f",
+      "cut.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tail.-n",
+      "tail.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-complement": {
+    "features": [
+      "cd.basic",
+      "cut.--complement",
+      "cut.-d",
+      "cut.-f4",
+      "cut.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-range": {
+    "features": [
+      "cd.basic",
+      "cut.-d",
+      "cut.-f2-4",
+      "cut.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-digits": {
+    "features": [
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tr.-d",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-line-separator": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tr.-d",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-lowercase": {
+    "features": [
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tr.-d",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-delete-notes": {
+    "features": [
+      "cd.basic",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-last-record": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-worker-range": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-numbered-edit": {
+    "features": [
+      "cd.basic",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-extensions": {
+    "features": [
+      "cd.basic",
+      "cut.-d",
+      "cut.-f1",
+      "cut.basic",
+      "rev.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-wrap": {
+    "features": [
+      "cd.basic",
+      "fold.-w",
+      "fold.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "records-projection-branch": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tee.basic",
+      "trap.basic",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-missing": {
+    "features": [
+      "cd.basic",
+      "comm.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.process-substitution",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-u",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-extra": {
+    "features": [
+      "cd.basic",
+      "comm.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.process-substitution",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-u",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-shared": {
+    "features": [
+      "cd.basic",
+      "comm.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.process-substitution",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-u",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-unique-runs": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "uniq.-u",
+      "uniq.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-duplicate-runs": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "uniq.-d",
+      "uniq.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-compare-tail": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "uniq.-f1",
+      "uniq.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-flatten": {
+    "features": [
+      "cd.basic",
+      "paste.-d",
+      "paste.-s",
+      "paste.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-pair": {
+    "features": [
+      "cd.basic",
+      "join.-o",
+      "join.-t",
+      "join.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.process-substitution",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.-t",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-table": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "column.-ts",
+      "column.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-sections": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "csplit.-f",
+      "csplit.-s",
+      "csplit.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-side-by-side": {
+    "features": [
+      "cd.basic",
+      "diff.-b",
+      "diff.basic",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "tabular-reconciliation-counts-delta": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.iteration",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-header": {
+    "features": [
+      "cd.basic",
+      "dd.basic",
+      "echo.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-payload": {
+    "features": [
+      "cd.basic",
+      "dd.basic",
+      "echo.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-line-end": {
+    "features": [
+      "cd.basic",
+      "od.-An",
+      "od.-N2",
+      "od.-j12",
+      "od.-t",
+      "od.-v",
+      "od.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-zero-offset": {
+    "features": [
+      "cd.basic",
+      "od.-An",
+      "od.-N2",
+      "od.-t",
+      "od.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-second-field": {
+    "features": [
+      "cd.basic",
+      "hexdump.-e",
+      "hexdump.-n",
+      "hexdump.-s",
+      "hexdump.-v",
+      "hexdump.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-byte-total": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-c",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-line-total": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "byte-records-first-mismatch": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "cmp.-l",
+      "cmp.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-allocate": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "fallocate.-l",
+      "fallocate.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-truncate": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "od.-An",
+      "od.-N2",
+      "od.-j6",
+      "od.-t",
+      "od.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "truncate.-s",
+      "truncate.basic",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-preserve": {
+    "features": [
+      "cd.basic",
+      "chmod.basic",
+      "cp.--preserve",
+      "cp.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-rename": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "echo.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "mv.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-hard-link": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "exit.basic",
+      "ln.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-symbolic-target": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "exit.basic",
+      "ln.-s",
+      "ln.basic",
+      "mkdir.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "readlink.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-empty-dir": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "exit.basic",
+      "ls.basic",
+      "mkdir.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "rmdir.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-dot-path": {
+    "features": [
+      "cd.basic",
+      "chmod.basic",
+      "exit.basic",
+      "mkdir.-p",
+      "mkdir.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-touch-time": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "stat.-c",
+      "stat.basic",
+      "touch.-m",
+      "touch.-t",
+      "touch.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "storage-scratch-attrs": {
+    "features": [
+      "awk.basic",
+      "awk.field-count",
+      "cd.basic",
+      "exit.basic",
+      "lsattr.-d",
+      "lsattr.basic",
+      "mkdir.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-job-practice-enumerate": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "echo.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "jobs.-p",
+      "jobs.basic",
+      "kill.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sleep.basic",
+      "wait.basic"
+    ],
+    "inspection_notes": [
+      "dynamic command"
+    ]
+  },
+  "shell-job-practice-background": {
+    "features": [
+      "bash.-c",
+      "bash.basic",
+      "bg.basic",
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "jobs.-sp",
+      "jobs.basic",
+      "kill.-STOP",
+      "kill.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "printf.basic",
+      "set.-m",
+      "set.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.exit-status",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sleep.basic",
+      "trap.basic",
+      "wait.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-job-practice-foreground": {
+    "features": [
+      "bash.-c",
+      "bash.basic",
+      "cat.basic",
+      "cd.basic",
+      "echo.basic",
+      "exit.basic",
+      "fg.basic",
+      "set.-m",
+      "set.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-descriptor-duplication",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sleep.basic"
+    ],
+    "inspection_notes": []
+  },
+  "shell-job-practice-disown": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "disown.basic",
+      "echo.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "jobs.-p",
+      "jobs.basic",
+      "kill.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sleep.basic",
+      "wait.basic"
+    ],
+    "inspection_notes": [
+      "dynamic command"
+    ]
+  },
+  "shell-job-practice-hup": {
+    "features": [
+      "cd.basic",
+      "nohup.-c",
+      "nohup.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-job-practice-deprioritize": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "echo.basic",
+      "kill.basic",
+      "ps.-o",
+      "ps.-p",
+      "ps.basic",
+      "renice.--relative",
+      "renice.-p",
+      "renice.basic",
+      "shell.arithmetic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sleep.basic",
+      "wait.basic"
+    ],
+    "inspection_notes": [
+      "dynamic command"
+    ]
+  },
+  "shell-job-practice-limits": {
+    "features": [
+      "cd.basic",
+      "prlimit.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-job-practice-io": {
+    "features": [
+      "cd.basic",
+      "ionice.-c",
+      "ionice.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "shell-job-practice-wait-code": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wait.basic"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-tokens": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-prefix": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.case",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-array-index": {
+    "features": [
+      "cd.basic",
+      "mapfile.-t",
+      "mapfile.basic",
+      "printf.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-array-count": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "mapfile.-t",
+      "mapfile.basic",
+      "shell.array-length",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-suffix": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.case",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-fallback": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-separate-status": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "printf.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.pipeline-status",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-quiet-substitution": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "printf.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "bash-input-contracts-lexical-ranges": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "shell.while"
+    ],
+    "inspection_notes": [
+      "dynamic command"
+    ]
+  },
+  "bash-input-contracts-read-in-function": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.function",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-exec": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-type": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-description": {
+    "features": [
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-exec-path": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "sed.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.--man",
+      "systemd-analyze.basic",
+      "systemd-analyze.verify",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-syntax-type": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "sed.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.--man",
+      "systemd-analyze.basic",
+      "systemd-analyze.verify",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-name": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "sed.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.--man",
+      "systemd-analyze.basic",
+      "systemd-analyze.verify",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-calendar-0": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.basic",
+      "systemd-analyze.calendar"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-calendar-1": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.basic",
+      "systemd-analyze.calendar"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-calendar-2": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.basic",
+      "systemd-analyze.calendar"
+    ],
+    "inspection_notes": []
+  },
+  "config-service-audit-calendar-3": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.basic",
+      "systemd-analyze.calendar"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-gz-head": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "gzip.-c",
+      "gzip.basic",
+      "head.-n",
+      "head.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "zcat.basic"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-gz-match": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "gzip.-c",
+      "gzip.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "zgrep.basic"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-xz-lines": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "wc.-l",
+      "wc.basic",
+      "xz.-c",
+      "xz.basic",
+      "xzcat.basic"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-bz-last": {
+    "features": [
+      "bunzip2.basic",
+      "bzip2.-c",
+      "bzip2.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tail.-n",
+      "tail.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-xz-number": {
+    "features": [
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "nl.-ba",
+      "nl.-w1",
+      "nl.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "unxz.basic",
+      "xz.-c",
+      "xz.basic"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-sha256": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "sha256sum.--status",
+      "sha256sum.-c",
+      "sha256sum.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-sha512": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "sha512sum.--status",
+      "sha512sum.-c",
+      "sha512sum.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-md5": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "md5sum.--status",
+      "md5sum.-c",
+      "md5sum.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-archive-select": {
+    "features": [
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tar.-C",
+      "tar.-O",
+      "tar.-c",
+      "tar.-f",
+      "tar.-x",
+      "tar.-z",
+      "tar.basic"
+    ],
+    "inspection_notes": []
+  },
+  "compressed-artifacts-archive-diff": {
+    "features": [
+      "cd.basic",
+      "cmp.-s",
+      "cmp.basic",
+      "echo.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tar.-C",
+      "tar.-J",
+      "tar.-O",
+      "tar.-c",
+      "tar.-f",
+      "tar.-x",
+      "tar.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-blocks": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "lsblk.-lo",
+      "lsblk.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-network-namespace": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "lsns.-n",
+      "lsns.-o",
+      "lsns.-t",
+      "lsns.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-groups": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.-x",
+      "grep.basic",
+      "groups.basic",
+      "id.-gn",
+      "id.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-path-chain": {
+    "features": [
+      "awk.basic",
+      "awk.end",
+      "awk.field-count",
+      "awk.fields",
+      "cat.basic",
+      "cd.basic",
+      "namei.-l",
+      "namei.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-udev": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "udevadm.--version",
+      "udevadm.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-loopback-neighbors": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "ip.basic",
+      "ip.neigh",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-l",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-boot-load": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "grep.-E",
+      "grep.-q",
+      "grep.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "uptime.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-system-views-filesystem-type": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "findmnt.-T",
+      "findmnt.-n",
+      "findmnt.-o",
+      "findmnt.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-tcp-listener": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "ss.-H",
+      "ss.-l",
+      "ss.-n",
+      "ss.-t",
+      "ss.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-udp-bound": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "ss.-H",
+      "ss.-a",
+      "ss.-n",
+      "ss.-u",
+      "ss.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-tcp-delivery": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-udp-delivery": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-udp-invalid": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-separate-sockets": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "echo.basic",
+      "exit.basic",
+      "grep.-F",
+      "grep.-q",
+      "grep.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "ss.-H",
+      "ss.-a",
+      "ss.-l",
+      "ss.-n",
+      "ss.-t",
+      "ss.-u",
+      "ss.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-ttl": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "dig.-p",
+      "dig.-r",
+      "dig.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-class": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "dig.-p",
+      "dig.-r",
+      "dig.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-owner-name": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "dig.-p",
+      "dig.-r",
+      "dig.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "udp-tcp-local-mail-address": {
+    "features": [
+      "break.basic",
+      "cat.basic",
+      "cd.basic",
+      "dig.-p",
+      "dig.-r",
+      "dig.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "python3.basic",
+      "shell.assignment",
+      "shell.background",
+      "shell.background-pid",
+      "shell.brace-expansion",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "sleep.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-name": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "id.-un",
+      "id.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "whoami.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-primary": {
+    "features": [
+      "cd.basic",
+      "cut.-f1",
+      "cut.basic",
+      "echo.basic",
+      "getent.basic",
+      "id.-g",
+      "id.-gn",
+      "id.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-shell": {
+    "features": [
+      "awk.basic",
+      "awk.field-count",
+      "awk.fields",
+      "awk.regex",
+      "cd.basic",
+      "getent.basic",
+      "id.-u",
+      "id.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-fs-size": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cat.basic",
+      "cd.basic",
+      "df.--output",
+      "df.-k",
+      "df.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-fs-inodes": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cat.basic",
+      "cd.basic",
+      "df.--output",
+      "df.basic",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-mount-crosscheck": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "df.--output",
+      "df.basic",
+      "echo.basic",
+      "findmnt.-T",
+      "findmnt.-n",
+      "findmnt.-o",
+      "findmnt.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "tail.-n",
+      "tail.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-limit-compare": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "prlimit.--nofile",
+      "prlimit.--noheadings",
+      "prlimit.--output",
+      "prlimit.--pid",
+      "prlimit.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.current-pid",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "ulimit.-Sn",
+      "ulimit.basic",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "local-platform-observations-kernel-environment": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "echo.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "uname.-r",
+      "uname.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-status-classes": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-n",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-error-by-zone": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-sum-bytes": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-peak": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-minimum": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-slow-band": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-ratios": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "awk.printf",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-zero-byte": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-paired-count": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-top-errors": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "awk.record-number",
+      "cd.basic",
+      "head.-n",
+      "head.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-window-mean": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.printf",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "service-metrics-lower-medians": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-n",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-failed-users": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.iteration",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-after-time": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-first-failure": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-healthy-recovery": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-modified-paths": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-u",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-rollback-order": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-inode-exhaustion": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-block-exhaustion": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "batch-incident-ledger-changed-before-failure": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.iteration",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-count": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-z",
+      "sort.basic",
+      "tr.-cd",
+      "tr.basic",
+      "wc.-c",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-bytes": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-z",
+      "sort.basic",
+      "wc.-c",
+      "wc.basic",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-first": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "head.-n",
+      "head.-z",
+      "head.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-z",
+      "sort.basic",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-last": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-z",
+      "sort.basic",
+      "tail.-n",
+      "tail.-z",
+      "tail.basic",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-spaces": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-printf",
+      "find.-type:f",
+      "find.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-c",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-safety-empty": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-first-byte": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-z",
+      "sort.basic",
+      "xargs.-c",
+      "xargs.-n1",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-safe-basenames": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-print0",
+      "find.-type:f",
+      "find.basic",
+      "nl.-ba",
+      "nl.-w1",
+      "nl.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-z",
+      "sort.basic",
+      "xargs.-r",
+      "xargs.basic"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-first-arg": {
+    "features": [
+      "bash.-c",
+      "bash.basic",
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-literal-dash": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-glob-literal": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "safe-filename-processing-append": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-append",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-desired": {
+    "features": [
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-version": {
+    "features": [
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-partial": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-config-only": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-installed": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "dpkg-query.-W",
+      "dpkg-query.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-tilde": {
+    "features": [
+      "cd.basic",
+      "dpkg.--compare-versions",
+      "dpkg.basic",
+      "echo.basic",
+      "mapfile.-t",
+      "mapfile.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-epoch": {
+    "features": [
+      "cd.basic",
+      "dpkg.--compare-versions",
+      "dpkg.basic",
+      "echo.basic",
+      "mapfile.-t",
+      "mapfile.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-revision": {
+    "features": [
+      "cd.basic",
+      "dpkg.--compare-versions",
+      "dpkg.basic",
+      "echo.basic",
+      "mapfile.-t",
+      "mapfile.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-equality": {
+    "features": [
+      "cd.basic",
+      "dpkg.--compare-versions",
+      "dpkg.basic",
+      "echo.basic",
+      "mapfile.-t",
+      "mapfile.basic",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-uids": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-primary-group": {
+    "features": [
+      "awk.arrays",
+      "awk.basic",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-members": {
+    "features": [
+      "awk.arrays",
+      "awk.basic",
+      "awk.fields",
+      "awk.iteration",
+      "awk.split",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "release-accounts-metadata-homes": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "editor-composition-delete-directive": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "editor-composition-replace-literal": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "editor-composition-append-team": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "editor-composition-hide-comment": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "editor-composition-replace-key": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "editor-composition-indent": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "editor-composition-combine": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic",
+      "vim.-Nu",
+      "vim.-c",
+      "vim.-es",
+      "vim.-i",
+      "vim.-n",
+      "vim.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-here-doc": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.here-document",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-here-string": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.here-string",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "wc.-w",
+      "wc.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-stderr": {
+    "features": [
+      "bash.basic",
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stderr",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-fd-merge": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-descriptor-duplication",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-fd-close": {
+    "features": [
+      "cd.basic",
+      "exec.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-descriptor-duplication",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-conditional": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "echo.basic",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-file-test": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "echo.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-bound-vars": {
+    "features": [
+      "bash.basic",
+      "cd.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-array-map": {
+    "features": [
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.for",
+      "shell.indirect-expansion",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.while",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operational-script-assembly-cleanup": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "echo.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-joined-source": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.end",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.iteration",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-backup-hash": {
+    "features": [
+      "cd.basic",
+      "cut.-d",
+      "cut.-f1",
+      "cut.basic",
+      "sha256sum.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tar.-C",
+      "tar.-O",
+      "tar.-c",
+      "tar.-f",
+      "tar.-x",
+      "tar.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-backup-compare": {
+    "features": [
+      "cd.basic",
+      "echo.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "sha256sum.--status",
+      "sha256sum.-c",
+      "sha256sum.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tar.-C",
+      "tar.-c",
+      "tar.-f",
+      "tar.-x",
+      "tar.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-inode-evidence": {
+    "features": [
+      "awk.-v",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "sed.-n",
+      "sed.basic",
+      "sed.edit-script",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-automation-contract": {
+    "features": [
+      "bash.basic",
+      "break.basic",
+      "cd.basic",
+      "printf.basic",
+      "read.-r",
+      "read.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.exit-status",
+      "shell.if",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "shell.while"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-role-policy": {
+    "features": [
+      "cd.basic",
+      "cmp.-s",
+      "cmp.basic",
+      "echo.basic",
+      "exit.basic",
+      "install.-m",
+      "install.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "shell.test",
+      "stat.-c",
+      "stat.basic",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-undeployed": {
+    "features": [
+      "cd.basic",
+      "comm.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.process-substitution",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-u",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-session-write": {
+    "features": [
+      "awk.-F",
+      "awk.arrays",
+      "awk.basic",
+      "awk.fields",
+      "awk.file-record-number",
+      "awk.next",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-css-columns": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.field-count",
+      "awk.record-number",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "operations-capstones-policy-error": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "exit.basic",
+      "mktemp.-d",
+      "mktemp.basic",
+      "sed.basic",
+      "shell.assignment",
+      "shell.command-substitution",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.parameter-expansion",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "systemd-analyze.--man",
+      "systemd-analyze.basic",
+      "systemd-analyze.verify",
+      "trap.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-pipeline-review-rank-clients": {
+    "features": [
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.basic",
+      "uniq.-c",
+      "uniq.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-pipeline-review-status-max": {
+    "features": [
+      "cd.basic",
+      "head.-n",
+      "head.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "sort.-k",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-pipeline-review-normalized-fields": {
+    "features": [
+      "awk.-F",
+      "awk.basic",
+      "awk.fields",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdin",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tr.-d",
+      "tr.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-pipeline-review-binary-log": {
+    "features": [
+      "base64.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.pipeline",
+      "shell.redirect-stdout",
+      "shell.subshell",
+      "tail.-n",
+      "tail.basic"
+    ],
+    "inspection_notes": []
+  },
+  "records-pipeline-review-visible-boundary": {
+    "features": [
+      "cat.-E",
+      "cat.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout",
+      "shell.subshell"
+    ],
+    "inspection_notes": []
+  },
+  "handover-review": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "shell.conditional-list",
+      "shell.quoting"
+    ],
+    "inspection_notes": []
+  },
+  "literal-path-review": {
+    "features": [
+      "cd.basic",
+      "grep.-F",
+      "grep.basic",
+      "shell.conditional-list",
+      "shell.quoting",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "find-link-review": {
+    "features": [
+      "cd.basic",
+      "find.-name",
+      "find.-printf",
+      "find.-type:l",
+      "find.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.pipeline",
+      "shell.quoting",
+      "shell.redirect-stdout",
+      "sort.basic"
+    ],
+    "inspection_notes": []
+  },
+  "review-list-hidden": {
+    "features": [
+      "cd.basic",
+      "ls.-A1",
+      "ls.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-list-suffix": {
+    "features": [
+      "cd.basic",
+      "ls.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-copy-dash": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "shell.conditional-list",
+      "shell.option-terminator"
+    ],
+    "inspection_notes": []
+  },
+  "review-copy-spaces": {
+    "features": [
+      "cd.basic",
+      "cp.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.quoting"
+    ],
+    "inspection_notes": []
+  },
+  "review-cat-concat": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-cat-hidden": {
+    "features": [
+      "cat.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-ls-dir-operand": {
+    "features": [
+      "cd.basic",
+      "ls.-d1",
+      "ls.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-ls-size": {
+    "features": [
+      "cd.basic",
+      "ls.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-ls-classify": {
+    "features": [
+      "cd.basic",
+      "ls.basic",
+      "shell.assignment",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-cat-line-endings": {
+    "features": [
+      "cat.-E",
+      "cat.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-cat-number": {
+    "features": [
+      "cat.-n",
+      "cat.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  },
+  "review-cat-squeeze": {
+    "features": [
+      "cat.-s",
+      "cat.basic",
+      "cd.basic",
+      "shell.conditional-list",
+      "shell.option-terminator",
+      "shell.redirect-stdout"
+    ],
+    "inspection_notes": []
+  }
+}

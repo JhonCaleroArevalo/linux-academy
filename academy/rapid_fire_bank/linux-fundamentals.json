@@ -1,0 +1,903 @@
+[
+  {
+    "id": "RF-0001",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "In Bash, what does pwd -P print after entering a directory through a symbolic link?",
+    "options": [
+      "The saved previous directory",
+      "The physical directory path",
+      "The path typed with cd",
+      "The nearest mount point"
+    ],
+    "answer": 1,
+    "explanation": "Physical mode resolves directory symlinks in the reported path.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0002",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which Bash command reports how the shell resolves cd?",
+    "options": [
+      "which cd",
+      "readlink cd",
+      "whereis cd",
+      "command -v cd"
+    ],
+    "answer": 3,
+    "explanation": "Bash’s command -v reports its own resolution, including shell builtins.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0031",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "In Bash, which startup file is typically read for an interactive non-login shell?",
+    "options": [
+      "~/.bash_profile",
+      "~/.bashrc",
+      "~/.bash_logout",
+      "~/.profile"
+    ],
+    "answer": 1,
+    "explanation": "Bash normally reads ~/.bashrc for an interactive non-login shell unless started with options that suppress or redirect it.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0046",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does - on its own mean as a GNU cat file operand?",
+    "options": [
+      "The working directory",
+      "The previous file",
+      "Standard input",
+      "Standard error"
+    ],
+    "answer": 2,
+    "explanation": "cat reads standard input at the position of that operand.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/cat.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0061",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What is the usual destination of Bash stdout when nothing redirects it in an interactive terminal?",
+    "options": [
+      "The shell history file",
+      "/dev/null",
+      "The terminal",
+      "The system journal"
+    ],
+    "answer": 2,
+    "explanation": "The shell normally inherits standard streams from its controlling terminal.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0062",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which GNU cp option asks before overwriting an existing destination?",
+    "options": [
+      "-v",
+      "-p",
+      "-i",
+      "-a"
+    ],
+    "answer": 2,
+    "explanation": "Interactive mode prompts for an existing destination.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/cp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0063",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which GNU mv option prints the names of moves it performs?",
+    "options": [
+      "-v",
+      "-i",
+      "-f",
+      "-T"
+    ],
+    "answer": 0,
+    "explanation": "Verbose mode prints each move.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/mv.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0064",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which GNU ls option includes entries whose names begin with a dot?",
+    "options": [
+      "-l",
+      "-h",
+      "-a",
+      "-F"
+    ],
+    "answer": 2,
+    "explanation": "All mode includes hidden entries and the dot and dot-dot entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/ls.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0065",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does ls -ld logs show when logs is a directory?",
+    "options": [
+      "Metadata for logs itself",
+      "Only hidden entries in logs",
+      "Every entry inside logs",
+      "Only the directory's size in bytes"
+    ],
+    "answer": 0,
+    "explanation": "The -d option lists the directory as an entry, and -l adds metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/ls.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0066",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does touch existing.txt normally update on an existing regular file?",
+    "options": [
+      "Link target",
+      "File length",
+      "Owner and group",
+      "Access and modification times"
+    ],
+    "answer": 3,
+    "explanation": "With no time selector, touch updates both atime and mtime.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/touch.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0067",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which mkdir option creates missing parent directories?",
+    "options": [
+      "-v",
+      "-m",
+      "-Z",
+      "-p"
+    ],
+    "answer": 3,
+    "explanation": "GNU mkdir -p creates absent ancestors and accepts an existing target directory.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/mkdir.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0068",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "When can rmdir remove an ordinary directory?",
+    "options": [
+      "When it has no regular files",
+      "When it is empty",
+      "When all its files are hidden",
+      "When no process has read it"
+    ],
+    "answer": 1,
+    "explanation": "Removing a directory with rmdir requires that it contain no children.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/rmdir.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0069",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does dirname /srv/apps/index return?",
+    "options": [
+      "index",
+      "/srv/apps/index",
+      "/srv",
+      "/srv/apps"
+    ],
+    "answer": 3,
+    "explanation": "dirname strips the final pathname component.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/dirname.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0070",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does basename /var/log/app.log .log print?",
+    "options": [
+      ".log",
+      "/var/log/app",
+      "app.log",
+      "app"
+    ],
+    "answer": 3,
+    "explanation": "basename removes the directory prefix and the matching suffix.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/basename.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0071",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which utility prints a canonical absolute pathname and normally resolves symbolic links?",
+    "options": [
+      "dirname",
+      "realpath",
+      "pwd",
+      "basename"
+    ],
+    "answer": 1,
+    "explanation": "realpath canonicalizes the supplied path, including symlinks.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/realpath.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0072",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which command safely creates a uniquely named temporary directory?",
+    "options": [
+      "touch -d",
+      "test -d",
+      "mkdir -m",
+      "mktemp -d"
+    ],
+    "answer": 3,
+    "explanation": "mktemp creates an unused pathname; -d requests a directory.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/mktemp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0073",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What evidence does file use to recognize the format of an unknown regular file?",
+    "options": [
+      "Its inode sequence",
+      "Its owner name",
+      "File contents and recognized signatures",
+      "Its last access time"
+    ],
+    "answer": 2,
+    "explanation": "file combines filesystem checks with magic signatures and content tests.",
+    "references": [
+      "https://manpages.debian.org/trixie/file/file.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0074",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "With GNU head, which option changes the number of lines emitted?",
+    "options": [
+      "-z",
+      "-v",
+      "-q",
+      "-n"
+    ],
+    "answer": 3,
+    "explanation": "-n sets the line count.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/head.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0075",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does tail -f normally do after reaching the current end of a log?",
+    "options": [
+      "Waits and prints appended data",
+      "Restarts reading at the beginning",
+      "Stops and truncates the log",
+      "Switches to the previous boot log"
+    ],
+    "answer": 0,
+    "explanation": "Follow mode watches the file for additional content.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/tail.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0076",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does wc -l count in a text stream?",
+    "options": [
+      "Newline characters",
+      "Displayed terminal rows",
+      "Words",
+      "Nonempty records"
+    ],
+    "answer": 0,
+    "explanation": "An unterminated final record adds no newline to the count.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/wc.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0077",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which GNU du option emits a single summary per command-line operand?",
+    "options": [
+      "-h",
+      "-s",
+      "-a",
+      "-c"
+    ],
+    "answer": 1,
+    "explanation": "Summary mode suppresses individual descendant entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/du.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0078",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does df -T add to its ordinary output?",
+    "options": [
+      "Device serial number",
+      "Directory depth",
+      "Filesystem type",
+      "inode number"
+    ],
+    "answer": 2,
+    "explanation": "The option adds a Type column identifying each filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/df.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0079",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which manual section contains system calls?",
+    "options": [
+      "2",
+      "5",
+      "8",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "Section 2 documents the kernel's system call interface.",
+    "references": [
+      "https://manpages.debian.org/trixie/man-db/man.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0080",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which command searches manual page names and short descriptions for a topic?",
+    "options": [
+      "man -k topic",
+      "man 2 topic",
+      "man -f topic",
+      "man -w topic"
+    ],
+    "answer": 0,
+    "explanation": "Keyword search is the apropos function.",
+    "references": [
+      "https://manpages.debian.org/trixie/man-db/man.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0081",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which command prints the path of the manual page file it would read?",
+    "options": [
+      "man -w printf",
+      "man -f printf",
+      "man -k printf",
+      "man --help"
+    ],
+    "answer": 0,
+    "explanation": "The where option reports the source location.",
+    "references": [
+      "https://manpages.debian.org/trixie/man-db/man.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0082",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which character marks the root directory at the start of an absolute Linux path?",
+    "options": [
+      "/",
+      "~",
+      ":",
+      "."
+    ],
+    "answer": 0,
+    "explanation": "A leading slash starts pathname resolution at the current process's root.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0083",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "In ordinary pathname resolution, what does a lone period denote?",
+    "options": [
+      "The process root",
+      "The current directory",
+      "The parent directory",
+      "The user's home"
+    ],
+    "answer": 1,
+    "explanation": "A single dot represents the current directory at its position in the path.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0084",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which env option starts a command with an empty initial environment?",
+    "options": [
+      "-C",
+      "-0",
+      "-i",
+      "-v"
+    ],
+    "answer": 2,
+    "explanation": "env -i discards inherited variables before applying assignments.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/env.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0085",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does id -u print by default?",
+    "options": [
+      "Real user ID",
+      "Effective user ID",
+      "Primary group ID",
+      "Login shell PID"
+    ],
+    "answer": 1,
+    "explanation": "-u selects user ID; GNU id reports the effective value unless -r is used.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/id.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0086",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which uname option prints the running kernel release?",
+    "options": [
+      "-s",
+      "-m",
+      "-n",
+      "-r"
+    ],
+    "answer": 3,
+    "explanation": "-r reports the kernel release string.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/uname.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0087",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which uname option prints the machine hardware name?",
+    "options": [
+      "-n",
+      "-m",
+      "-v",
+      "-r"
+    ],
+    "answer": 1,
+    "explanation": "-m selects the architecture identifier, such as x86_64.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/uname.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0088",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which measurement appears in the ordinary uptime output?",
+    "options": [
+      "Disk model",
+      "Free inode count",
+      "Load averages",
+      "Kernel boot arguments"
+    ],
+    "answer": 2,
+    "explanation": "uptime summarizes running time, login counts and load averages.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/uptime.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0089",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which GNU date option selects UTC?",
+    "options": [
+      "-d",
+      "-I",
+      "-R",
+      "-u"
+    ],
+    "answer": 3,
+    "explanation": "-u sets UTC as the display timezone.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/date.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0090",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does date +%s report?",
+    "options": [
+      "Local UTC offset",
+      "Seconds since the Unix epoch",
+      "Current second of the minute",
+      "Seconds since boot"
+    ],
+    "answer": 1,
+    "explanation": "%s formats a time as seconds since 1970-01-01 UTC.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/date.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0091",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What does tty report when its standard input is attached to a pseudoterminal?",
+    "options": [
+      "Its parent process ID",
+      "The terminal's remote address",
+      "Its shell executable",
+      "Its terminal device path"
+    ],
+    "answer": 3,
+    "explanation": "tty identifies the terminal connected to file descriptor zero.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/tty.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0092",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk option explicitly names the output columns?",
+    "options": [
+      "-o",
+      "-f",
+      "-d",
+      "-n"
+    ],
+    "answer": 0,
+    "explanation": "-o requests a caller-defined column list.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0093",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which GNU stat option accepts a custom output format?",
+    "options": [
+      "-c",
+      "-L",
+      "-f",
+      "-t"
+    ],
+    "answer": 0,
+    "explanation": "The format argument to -c specifies fields and literals.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/stat.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0094",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which utility directly compares two files byte by byte?",
+    "options": [
+      "sort",
+      "paste",
+      "cmp",
+      "comm"
+    ],
+    "answer": 2,
+    "explanation": "cmp locates bytes that differ without interpreting lines or fields.",
+    "references": [
+      "https://manpages.debian.org/trixie/diffutils/cmp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0095",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What is the default step in seq 3 6?",
+    "options": [
+      "3",
+      "1",
+      "6",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "With a first and last value, seq increments by one unless step is supplied.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/seq.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0096",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What is GNU timeout's usual exit status when the command times out with default settings?",
+    "options": [
+      "124",
+      "127",
+      "0",
+      "126"
+    ],
+    "answer": 0,
+    "explanation": "timeout normally returns 124 for expiration unless its status policy or a stronger signal changes the outcome.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/timeout.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0097",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "How does GNU yes end when piped to a consumer that closes its input?",
+    "options": [
+      "A failed pipe write terminates it",
+      "It silently caches output",
+      "It starts a fresh pipe",
+      "It switches output to stderr"
+    ],
+    "answer": 0,
+    "explanation": "A writer cannot continue once its pipe loses its readers.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/pipe.7.en.html",
+      "https://manpages.debian.org/trixie/coreutils/yes.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0098",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "What unit does sleep use for an unadorned numeric duration?",
+    "options": [
+      "Milliseconds",
+      "Seconds",
+      "Clock ticks",
+      "Minutes"
+    ],
+    "answer": 1,
+    "explanation": "A duration without a suffix is interpreted as seconds.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sleep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0099",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which tee option adds output to existing files?",
+    "options": [
+      "-p",
+      "-a",
+      "-i",
+      "--help"
+    ],
+    "answer": 1,
+    "explanation": "Append mode keeps the existing file contents and writes following bytes.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/tee.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0100",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which ln option creates a symbolic link?",
+    "options": [
+      "-s",
+      "-i",
+      "-v",
+      "-f"
+    ],
+    "answer": 0,
+    "explanation": "-s creates a symlink containing a target path.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/ln.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0101",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Without options, what does readlink print for a symbolic link?",
+    "options": [
+      "The stored target text",
+      "The filesystem mount options",
+      "The target inode number",
+      "The link owner's name"
+    ],
+    "answer": 0,
+    "explanation": "The stored text may be relative or name a missing target.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/readlink.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0102",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which sort option reverses the selected comparison order?",
+    "options": [
+      "-r",
+      "-f",
+      "-b",
+      "-u"
+    ],
+    "answer": 0,
+    "explanation": "Reverse mode flips the ordering produced by the rest of the sort options.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sort.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0103",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which utility wraps long input lines to a specified width?",
+    "options": [
+      "expand",
+      "fold",
+      "join",
+      "paste"
+    ],
+    "answer": 1,
+    "explanation": "fold breaks long lines into output lines of the configured width.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/fold.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0104",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "When GNU/Linux date prints a local time, which environment variable can select a different timezone for that process?",
+    "options": [
+      "LANG",
+      "TERM",
+      "PWD",
+      "TZ"
+    ],
+    "answer": 3,
+    "explanation": "TZ controls local timezone interpretation for the command and its descendants.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/date.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0105",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "In GNU printf, which conversion prints one supplied argument as a string?",
+    "options": [
+      "%d",
+      "%s",
+      "%o",
+      "%x"
+    ],
+    "answer": 1,
+    "explanation": "%s outputs textual argument bytes.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/printf.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0106",
+    "revision": 1,
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Does changing a child process's environment change its parent's environment?",
+    "options": [
+      "All processes for the UID share it",
+      "The parent receives it when the child exits",
+      "The change is local to the child and its descendants",
+      "The change reaches the parent through stdout"
+    ],
+    "answer": 2,
+    "explanation": "Processes have separate environments; a child receives an inherited copy.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/environ.7.en.html"
+    ]
+  }
+]

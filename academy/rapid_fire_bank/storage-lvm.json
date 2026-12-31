@@ -1,0 +1,1264 @@
+[
+  {
+    "id": "RF-0017",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which LVM command displays logical volumes?",
+    "options": [
+      "pvs",
+      "vgs",
+      "lvs",
+      "lsblk -f"
+    ],
+    "answer": 2,
+    "explanation": "lvs reports logical volumes. lsblk -f presents filesystem information for block devices.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0018",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "On an lvs row for a thin pool, what does Data% measure?",
+    "options": [
+      "Used share of pool metadata",
+      "Used share of the pool’s data space",
+      "The sum of the virtual LV sizes",
+      "The free share of the host filesystem"
+    ],
+    "answer": 1,
+    "explanation": "Data% reports allocation of the pool’s data space. Meta% reports allocation in its metadata area.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmthin.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0039",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "In a basic LVM layout, which object pools storage supplied by physical volumes?",
+    "options": [
+      "A thin logical volume",
+      "A mount namespace",
+      "A swap file",
+      "A volume group"
+    ],
+    "answer": 3,
+    "explanation": "The volume group combines physical volumes into a pool from which logical volumes can be allocated.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvm.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0054",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "With GNU du, which option reports apparent length for a sparse file?",
+    "options": [
+      "--summarize",
+      "--one-file-system",
+      "--apparent-size",
+      "--count-links"
+    ],
+    "answer": 2,
+    "explanation": "--apparent-size reports the logical byte length. Sparse holes can make this larger than allocated storage.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/du.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0555",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk flag selects filesystem-related columns such as type and UUID?",
+    "options": [
+      "-p",
+      "-f",
+      "-s",
+      "-d"
+    ],
+    "answer": 1,
+    "explanation": "Filesystem mode selects a predefined filesystem inventory.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0556",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk option prints full device paths?",
+    "options": [
+      "-r",
+      "-P",
+      "-p",
+      "-n"
+    ],
+    "answer": 2,
+    "explanation": "--paths displays full device node names.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0557",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk flag hides the column header?",
+    "options": [
+      "-o",
+      "-b",
+      "-d",
+      "-n"
+    ],
+    "answer": 3,
+    "explanation": "--noheadings suppresses header output.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0558",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk option reports sizes in bytes instead of scaled display units?",
+    "options": [
+      "-f",
+      "-b",
+      "-d",
+      "-n"
+    ],
+    "answer": 1,
+    "explanation": "--bytes provides exact byte counts.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0559",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk field lists all known mount points for a device rather than just one?",
+    "options": [
+      "FSAVAIL",
+      "MOUNTPOINT",
+      "MAJ:MIN",
+      "MOUNTPOINTS"
+    ],
+    "answer": 3,
+    "explanation": "MOUNTPOINTS can contain multiple paths.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0560",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk field reports the filesystem label?",
+    "options": [
+      "SERIAL",
+      "MODEL",
+      "PARTLABEL",
+      "LABEL"
+    ],
+    "answer": 3,
+    "explanation": "LABEL belongs to the filesystem; PARTLABEL belongs to the partition record.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0561",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which identifier names a GPT partition independently of its filesystem UUID?",
+    "options": [
+      "LABEL",
+      "TYPE",
+      "PARTUUID",
+      "UUID"
+    ],
+    "answer": 2,
+    "explanation": "PARTUUID comes from partition metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/blkid.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0562",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What is a filesystem LABEL intended to provide?",
+    "options": [
+      "A kernel process identifier",
+      "A human-assigned filesystem name",
+      "An immutable hardware serial number",
+      "A block size in bytes"
+    ],
+    "answer": 1,
+    "explanation": "Labels are friendly names stored in supported filesystem metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/blkid.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0563",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which fdisk option lists partition tables and exits?",
+    "options": [
+      "-x",
+      "-l",
+      "-t",
+      "-u"
+    ],
+    "answer": 1,
+    "explanation": "-l performs noninteractive listing.",
+    "references": [
+      "https://manpages.debian.org/trixie/fdisk/fdisk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0564",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which GPT property distinguishes a partition's role, such as EFI System?",
+    "options": [
+      "Its volume label",
+      "Its access time",
+      "Its type GUID",
+      "Its mount path"
+    ],
+    "answer": 2,
+    "explanation": "A GPT type GUID identifies the expected role.",
+    "references": [
+      "https://manpages.debian.org/trixie/fdisk/fdisk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0565",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which sfdisk option prints a reconstructible partition table description?",
+    "options": [
+      "--dump",
+      "--list",
+      "--verify",
+      "--show-size"
+    ],
+    "answer": 0,
+    "explanation": "--dump emits a textual layout suitable for review.",
+    "references": [
+      "https://manpages.debian.org/trixie/fdisk/sfdisk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0566",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "With no erase options, what information does wipefs show for a device?",
+    "options": [
+      "Detected signature offsets and types",
+      "Complete contents of each file",
+      "Every process using the device",
+      "The current block I/O queue"
+    ],
+    "answer": 0,
+    "explanation": "Its listing mode shows recognized filesystem and partition signatures.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/wipefs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0567",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which blockdev query reports a block device's total size in bytes?",
+    "options": [
+      "--getsize64",
+      "--getpbsz",
+      "--getro",
+      "--getss"
+    ],
+    "answer": 0,
+    "explanation": "--getsize64 returns the byte capacity.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/blockdev.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0568",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which blockdev query reports the logical sector size?",
+    "options": [
+      "--getro",
+      "--getsize64",
+      "--getalignoff",
+      "--getss"
+    ],
+    "answer": 3,
+    "explanation": "--getss returns bytes per logical sector.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/blockdev.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0569",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which blockdev query reports the physical sector size?",
+    "options": [
+      "--getsz",
+      "--getro",
+      "--getss",
+      "--getpbsz"
+    ],
+    "answer": 3,
+    "explanation": "--getpbsz returns the underlying physical sector size.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/blockdev.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0570",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which losetup mode lists existing loop devices and their backing paths?",
+    "options": [
+      "--detach",
+      "--set-capacity",
+      "--direct-io",
+      "--list"
+    ],
+    "answer": 3,
+    "explanation": "Listing reports configured associations.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/losetup.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0571",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "What can back a Linux loop block device?",
+    "options": [
+      "A shell variable",
+      "A regular file",
+      "A kernel PID",
+      "An arbitrary network socket"
+    ],
+    "answer": 1,
+    "explanation": "A loop device presents regular-file contents as a block device.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/losetup.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0572",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "Which option requests partition scanning when configuring a loop device?",
+    "options": [
+      "--partscan",
+      "--read-only",
+      "--direct-io",
+      "--nooverlap"
+    ],
+    "answer": 0,
+    "explanation": "--partscan asks the kernel to examine the partition table.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/losetup.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0573",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which swapon mode summarizes the active swap devices and files?",
+    "options": [
+      "--all",
+      "--priority",
+      "--show",
+      "--discard"
+    ],
+    "answer": 2,
+    "explanation": "--show lists current swap areas and properties.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/swapon.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0574",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Given two usable swap areas with different priorities, which is preferred?",
+    "options": [
+      "The one with lower numeric priority",
+      "The one with higher numeric priority",
+      "The one with earlier alphabetical path",
+      "The one with fewer bytes"
+    ],
+    "answer": 1,
+    "explanation": "Higher-priority swap areas are used first.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/swapon.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0575",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What does mkswap write?",
+    "options": [
+      "An ext4 superblock",
+      "Swap area metadata",
+      "A RAID superblock",
+      "A GPT partition table"
+    ],
+    "answer": 1,
+    "explanation": "mkswap prepares a device or file for later swap activation.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/mkswap.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0576",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which LVM reporting command displays physical volumes?",
+    "options": [
+      "lvs",
+      "vgs",
+      "pvs",
+      "lvscan"
+    ],
+    "answer": 2,
+    "explanation": "pvs reports storage enrolled as physical volumes.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/pvs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0577",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which LVM command reports free capacity in volume groups?",
+    "options": [
+      "lvs --segments",
+      "vgs",
+      "pvs --segments",
+      "lsmod"
+    ],
+    "answer": 1,
+    "explanation": "Volume group reporting includes the VFree field.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/vgs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0578",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which tool gives a detailed report of one LVM physical volume?",
+    "options": [
+      "lsattr",
+      "vgdisplay",
+      "pvdisplay",
+      "lvdisplay"
+    ],
+    "answer": 2,
+    "explanation": "pvdisplay focuses on an individual PV's LVM metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/pvdisplay.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0579",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which command reports a volume group's physical extent size?",
+    "options": [
+      "vgdisplay",
+      "free",
+      "lvs",
+      "blkid"
+    ],
+    "answer": 0,
+    "explanation": "vgdisplay includes the extent sizing used by the group.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/vgdisplay.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0580",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which type of object does lvdisplay describe?",
+    "options": [
+      "A network block protocol",
+      "A kernel module",
+      "A logical volume",
+      "A partition table entry"
+    ],
+    "answer": 2,
+    "explanation": "lvdisplay focuses on logical volume metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvdisplay.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0581",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What is a physical extent in LVM?",
+    "options": [
+      "A RAID array ID",
+      "A filesystem directory",
+      "A mount namespace",
+      "A unit of allocation within a physical volume"
+    ],
+    "answer": 3,
+    "explanation": "LVM allocates storage in units of a group's configured extent size.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvm.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0582",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What does an LVM logical extent map to for a simple linear volume?",
+    "options": [
+      "A virtual CPU",
+      "A physical extent",
+      "A TCP endpoint",
+      "A directory inode"
+    ],
+    "answer": 1,
+    "explanation": "The volume's logical allocation is backed by physical allocation.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvm.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0583",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which layer usually hosts the filesystem in a simple LVM stack?",
+    "options": [
+      "Each physical extent independently",
+      "The LVM process's memory",
+      "The volume group metadata",
+      "The logical volume"
+    ],
+    "answer": 3,
+    "explanation": "The LV exposes a block device on which a filesystem can reside.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvm.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0584",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which LVM reporting option requests structured JSON output?",
+    "options": [
+      "--separator json",
+      "--segments json",
+      "--reportformat json",
+      "--units json"
+    ],
+    "answer": 2,
+    "explanation": "--reportformat selects a machine-readable format.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmreport.7.en.html",
+      "https://manpages.debian.org/trixie/lvm2/pvs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0585",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which pvs field reports available capacity remaining on a physical volume?",
+    "options": [
+      "VFree",
+      "LSize",
+      "Data%",
+      "PFree"
+    ],
+    "answer": 3,
+    "explanation": "PFree is the free allocation on that PV.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmreport.7.en.html",
+      "https://manpages.debian.org/trixie/lvm2/pvs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0586",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lvs field reports a logical volume's size?",
+    "options": [
+      "#PV",
+      "PFree",
+      "LSize",
+      "VFree"
+    ],
+    "answer": 2,
+    "explanation": "LSize shows the logical volume's presented size.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0587",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lvs report option includes internal volumes that are normally hidden?",
+    "options": [
+      "-O",
+      "-H",
+      "-a",
+      "-S"
+    ],
+    "answer": 2,
+    "explanation": "--all includes hidden volumes.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0588",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "Which lvs mode reports each logical volume segment?",
+    "options": [
+      "--nosuffix",
+      "--segments",
+      "--shared",
+      "--readonly"
+    ],
+    "answer": 1,
+    "explanation": "Segment reporting lists the allocated parts of volumes.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0589",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "When does a thin logical volume ordinarily consume pool data space?",
+    "options": [
+      "When a mount point is named",
+      "When a display command runs",
+      "When an empty directory is read",
+      "When blocks are written"
+    ],
+    "answer": 3,
+    "explanation": "Thin provisioning allocates pool data blocks on demand.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmthin.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0590",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What does Meta% mean on an active LVM thin pool report?",
+    "options": [
+      "Percentage of logical volumes mounted",
+      "Free space in the filesystem above the pool",
+      "Share of data blocks compressed",
+      "Share of thin-pool metadata space in use"
+    ],
+    "answer": 3,
+    "explanation": "Metadata use is measured separately from data space.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmthin.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0591",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "In a thin-provisioned pool, can combined virtual sizes exceed physical data capacity?",
+    "options": [
+      "Only when every volume is read-only",
+      "Yes, as allocations occur on demand",
+      "No, virtual sizes must equal physical size",
+      "Only after the pool has no metadata"
+    ],
+    "answer": 1,
+    "explanation": "Thin allocation separates presented size from physical consumption.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmthin.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0592",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "What operation can return unused thin mappings to the pool when the filesystem and device support it?",
+    "options": [
+      "Changing a file's permissions",
+      "Increasing the journal verbosity",
+      "Reading every file with cat",
+      "Discard issued by fstrim"
+    ],
+    "answer": 3,
+    "explanation": "Discard conveys which block ranges are no longer needed.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmthin.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0593",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "What allows a thin snapshot to start with little extra data allocation?",
+    "options": [
+      "Sharing unchanged mapped data blocks",
+      "Disabling pool metadata",
+      "Reformatting the parent filesystem",
+      "Mirroring the entire physical volume"
+    ],
+    "answer": 0,
+    "explanation": "Shared mappings diverge when either volume is written.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmthin.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0594",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "Which LVM feature can attach faster storage as a block cache for a slower logical volume?",
+    "options": [
+      "A discard pass",
+      "LVM cache",
+      "A volume group rename",
+      "A snapshot only"
+    ],
+    "answer": 1,
+    "explanation": "LVM caching places frequently accessed blocks on faster backing storage.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmcache.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0595",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "In write-through caching, when is a write committed from the cache's perspective?",
+    "options": [
+      "Once it reaches both cache and origin",
+      "Once it updates thin metadata alone",
+      "Before it reaches the cache",
+      "Only after the next reboot"
+    ],
+    "answer": 0,
+    "explanation": "Write-through keeps the backing origin current.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmcache.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0596",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What does vgcfgbackup preserve for ordinary LVM volume groups?",
+    "options": [
+      "Each filesystem's user files",
+      "Contents of all physical blocks",
+      "Volume group metadata",
+      "Network paths to remote disks"
+    ],
+    "answer": 2,
+    "explanation": "The backup records LVM layout metadata, not volume contents.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/vgcfgbackup.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0597",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which filesystem type can resize2fs resize?",
+    "options": [
+      "Btrfs",
+      "XFS",
+      "FAT32",
+      "ext4"
+    ],
+    "answer": 3,
+    "explanation": "resize2fs works on ext2, ext3 and ext4.",
+    "references": [
+      "https://manpages.debian.org/trixie/e2fsprogs/resize2fs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0598",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Does growing an ext4 filesystem with resize2fs also enlarge its partition?",
+    "options": [
+      "Only if the system is in single-user mode",
+      "Yes, the partition always follows automatically",
+      "Yes, but only for GPT",
+      "No, the underlying block device is a separate layer"
+    ],
+    "answer": 3,
+    "explanation": "resize2fs changes filesystem geometry, not its container.",
+    "references": [
+      "https://manpages.debian.org/trixie/e2fsprogs/resize2fs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0599",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Does resize2fs also enlarge the block device containing the filesystem?",
+    "options": [
+      "An LVM physical volume",
+      "A swap area",
+      "The partition table's protective MBR",
+      "An existing mounted XFS filesystem"
+    ],
+    "answer": 3,
+    "explanation": "XFS growth happens on an already mounted filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/xfsprogs/xfs_growfs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0600",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What does fstrim communicate for a supported mounted filesystem?",
+    "options": [
+      "Unused blocks that may be discarded",
+      "New partition boundaries",
+      "Every inode's owner",
+      "The kernel's preferred route"
+    ],
+    "answer": 0,
+    "explanation": "FSTRIM identifies free ranges for discard-capable storage.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/fstrim.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0601",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which fstrim option reports how many bytes were passed down for potential discard?",
+    "options": [
+      "-m",
+      "-v",
+      "-a",
+      "-n"
+    ],
+    "answer": 1,
+    "explanation": "Verbose mode prints the reported discarded range size.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/fstrim.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0602",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which mdadm mode reports the live status of an assembled array?",
+    "options": [
+      "--assemble",
+      "--examine",
+      "--detail",
+      "--create"
+    ],
+    "answer": 2,
+    "explanation": "--detail describes the active array device.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/mdadm.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0603",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "Which mdadm mode inspects RAID metadata stored on a component device?",
+    "options": [
+      "--examine",
+      "--monitor",
+      "--manage",
+      "--detail"
+    ],
+    "answer": 0,
+    "explanation": "--examine reads metadata from the member.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/mdadm.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0604",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What does /proc/mdstat summarize?",
+    "options": [
+      "Filesystem extents",
+      "Process memory maps",
+      "Physical CPU topology",
+      "Linux software RAID arrays"
+    ],
+    "answer": 3,
+    "explanation": "mdstat provides array membership and reconstruction status.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/md.4.en.html"
+    ]
+  },
+  {
+    "id": "RF-0605",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What redundancy does ordinary RAID 0 provide?",
+    "options": [
+      "None",
+      "Double parity",
+      "Single parity",
+      "One mirrored copy"
+    ],
+    "answer": 0,
+    "explanation": "RAID 0 stripes for capacity and speed without redundancy.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/md.4.en.html"
+    ]
+  },
+  {
+    "id": "RF-0606",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What layout describes RAID 1?",
+    "options": [
+      "Double distributed parity",
+      "Single distributed parity",
+      "Striping only",
+      "Mirroring"
+    ],
+    "answer": 3,
+    "explanation": "Members keep copies of the data.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/md.4.en.html"
+    ]
+  },
+  {
+    "id": "RF-0607",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "How many member failures can a healthy RAID 5 array ordinarily tolerate?",
+    "options": [
+      "Zero",
+      "Two",
+      "Three",
+      "One"
+    ],
+    "answer": 3,
+    "explanation": "Its single parity scheme protects against one failed member.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/md.4.en.html"
+    ]
+  },
+  {
+    "id": "RF-0608",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "How many member failures can a healthy RAID 6 array ordinarily tolerate?",
+    "options": [
+      "Four",
+      "Two",
+      "One",
+      "Zero"
+    ],
+    "answer": 1,
+    "explanation": "Double parity protects against two failed members.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/md.4.en.html"
+    ]
+  },
+  {
+    "id": "RF-0609",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "intermediate",
+    "prompt": "What does a spare device generally provide to a redundant RAID array?",
+    "options": [
+      "Additional persistent filesystem metadata",
+      "A write cache unrelated to recovery",
+      "A replacement target for rebuilding after a failure",
+      "A boot target only"
+    ],
+    "answer": 2,
+    "explanation": "A spare can replace a failed member during rebuild.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/mdadm.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0610",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "What does a degraded RAID report normally indicate?",
+    "options": [
+      "The array is operating with fewer healthy active members than intended",
+      "All members have been blanked",
+      "More unused space than normal",
+      "A partition table is mounted read-only"
+    ],
+    "answer": 0,
+    "explanation": "The array has lost part of its configured redundancy or membership.",
+    "references": [
+      "https://manpages.debian.org/trixie/mdadm/md.4.en.html"
+    ]
+  },
+  {
+    "id": "RF-0611",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which smartctl flag requests only the drive's overall health self-assessment?",
+    "options": [
+      "-i",
+      "-H",
+      "-t",
+      "-a"
+    ],
+    "answer": 1,
+    "explanation": "-H requests the health status.",
+    "references": [
+      "https://manpages.debian.org/trixie/smartmontools/smartctl.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0612",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which smartctl flag prints drive identity information such as model and serial?",
+    "options": [
+      "-t short",
+      "-l selftest",
+      "-i",
+      "-H"
+    ],
+    "answer": 2,
+    "explanation": "-i reports identification details.",
+    "references": [
+      "https://manpages.debian.org/trixie/smartmontools/smartctl.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0613",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which smartctl option reads the device self-test log?",
+    "options": [
+      "-t short",
+      "-i",
+      "-l selftest",
+      "-H"
+    ],
+    "answer": 2,
+    "explanation": "-l selftest displays recorded test results.",
+    "references": [
+      "https://manpages.debian.org/trixie/smartmontools/smartctl.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0614",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which NVMe CLI command requests a device SMART and health log?",
+    "options": [
+      "nvme list",
+      "nvme flush",
+      "nvme smart-log",
+      "nvme id-ns"
+    ],
+    "answer": 2,
+    "explanation": "smart-log reports controller or namespace health data.",
+    "references": [
+      "https://manpages.debian.org/trixie/nvme-cli/nvme-smart-log.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0615",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which NVMe command reports identify data for a namespace?",
+    "options": [
+      "nvme list-subsys",
+      "nvme id-ns",
+      "nvme smart-log",
+      "nvme id-ctrl"
+    ],
+    "answer": 1,
+    "explanation": "id-ns describes a logical storage namespace.",
+    "references": [
+      "https://manpages.debian.org/trixie/nvme-cli/nvme-id-ns.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0616",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk column indicates whether the kernel treats a device as rotational?",
+    "options": [
+      "RM",
+      "TRAN",
+      "MODEL",
+      "ROTA"
+    ],
+    "answer": 3,
+    "explanation": "ROTA reports the rotational media flag.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0617",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk field indicates a device transport such as SATA or USB?",
+    "options": [
+      "TRAN",
+      "RM",
+      "ROTA",
+      "SIZE"
+    ],
+    "answer": 0,
+    "explanation": "TRAN reports the transport where available.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0618",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which iostat option requests extended device utilization statistics?",
+    "options": [
+      "-c",
+      "-x",
+      "-h",
+      "-V"
+    ],
+    "answer": 1,
+    "explanation": "Extended mode reports additional device I/O metrics.",
+    "references": [
+      "https://manpages.debian.org/trixie/sysstat/iostat.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0619",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which extended iostat field measures average request completion time including queueing?",
+    "options": [
+      "Device",
+      "%idle",
+      "tps",
+      "await"
+    ],
+    "answer": 3,
+    "explanation": "await measures average elapsed time per I/O request in milliseconds.",
+    "references": [
+      "https://manpages.debian.org/trixie/sysstat/iostat.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0620",
+    "revision": 1,
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which iostat field reports transfers per second?",
+    "options": [
+      "tps",
+      "await",
+      "avg-cpu",
+      "kB_read"
+    ],
+    "answer": 0,
+    "explanation": "tps is the I/O transfer rate.",
+    "references": [
+      "https://manpages.debian.org/trixie/sysstat/iostat.1.en.html"
+    ]
+  }
+]

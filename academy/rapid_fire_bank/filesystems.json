@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "RF-0003",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Two hard links name the same regular file on ext4. What must they share?",
+    "options": [
+      "An inode number",
+      "A parent directory",
+      "A filename",
+      "A full path"
+    ],
+    "answer": 0,
+    "explanation": "The two directory entries refer to the same inode within the filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0004",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which GNU df option reports inode totals and usage?",
+    "options": [
+      "-h",
+      "-T",
+      "-i",
+      "-a"
+    ],
+    "answer": 2,
+    "explanation": "df -i reports inode totals and availability.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/df.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0032",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which command identifies the filesystem containing an existing path, even when the path is below its mount point?",
+    "options": [
+      "mountpoint path",
+      "findmnt --target path",
+      "readlink -- path",
+      "stat --format=%i path"
+    ],
+    "answer": 1,
+    "explanation": "findmnt --target resolves the mount that contains the path. mountpoint checks whether the named location itself is a mount point.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/findmnt.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0047",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "A symbolic link names a target that has been removed. Which metadata call reports information on the link itself?",
+    "options": [
+      "lstat",
+      "stat",
+      "statvfs",
+      "fstatvfs"
+    ],
+    "answer": 0,
+    "explanation": "lstat reports metadata for the link itself. stat follows the link and requires a reachable target.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/lstat.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0235",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which inode timestamp changes when file metadata such as permissions changes?",
+    "options": [
+      "atime",
+      "ctime",
+      "mtime",
+      "btime"
+    ],
+    "answer": 1,
+    "explanation": "ctime records the last inode status change.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0236",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which inode timestamp records when file contents were last written?",
+    "options": [
+      "mtime",
+      "btime",
+      "ctime only",
+      "atime"
+    ],
+    "answer": 0,
+    "explanation": "mtime tracks modification of file contents.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0237",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which inode timestamp records the last file access, subject to mount policy?",
+    "options": [
+      "ctime",
+      "mtime",
+      "atime",
+      "btime"
+    ],
+    "answer": 2,
+    "explanation": "Access time can be suppressed or updated conditionally by mount options.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0238",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "What does the link count of a regular file record?",
+    "options": [
+      "Its pathname depth",
+      "Its number of symlink targets",
+      "Its number of hard links",
+      "Its open descriptor count"
+    ],
+    "answer": 2,
+    "explanation": "The count tracks directory entries naming the same inode.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0239",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Where is a relative symlink target interpreted during path resolution?",
+    "options": [
+      "Relative to the caller's home",
+      "Relative to the process root",
+      "Relative to the target's eventual mount",
+      "Relative to the directory containing the symlink"
+    ],
+    "answer": 3,
+    "explanation": "The stored path is resolved from the link's containing directory.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/symlink.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0240",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Can a hard link to a regular file cross filesystem boundaries?",
+    "options": [
+      "Yes, when the link uses an absolute path",
+      "Yes, when both filesystems are ext4",
+      "Yes, when the owner matches",
+      "No, the new name must be on the same filesystem"
+    ],
+    "answer": 3,
+    "explanation": "Inode numbers are local to a filesystem, and link returns EXDEV across mounts.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/link.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0241",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which syscall reads the target string of a symbolic link?",
+    "options": [
+      "rename",
+      "fstat",
+      "link",
+      "readlink"
+    ],
+    "answer": 3,
+    "explanation": "readlink returns the bytes stored as the symlink target.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/readlink.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0242",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does a trailing slash require of the preceding pathname component during resolution?",
+    "options": [
+      "It must be owned by root",
+      "It must be a regular file",
+      "It must resolve to a directory",
+      "It must be mounted separately"
+    ],
+    "answer": 2,
+    "explanation": "The trailing slash forces directory resolution.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0243",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What is the normal meaning of .. inside a pathname?",
+    "options": [
+      "The symlink's inode",
+      "The containing directory's parent",
+      "The process's home",
+      "The next sibling entry"
+    ],
+    "answer": 1,
+    "explanation": "Dot-dot walks upward, subject to the process root boundary.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0244",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which errno indicates the symlink-following limit was exceeded while resolving a path?",
+    "options": [
+      "ELOOP",
+      "ENOSPC",
+      "ENOTTY",
+      "EISDIR"
+    ],
+    "answer": 0,
+    "explanation": "Linux returns ELOOP when resolution follows too many symbolic links.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0245",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does O_CREAT request when opening a pathname that does not exist?",
+    "options": [
+      "Create a regular file",
+      "Follow only the final symlink",
+      "Allocate a pipe",
+      "Create a directory"
+    ],
+    "answer": 0,
+    "explanation": "The flag creates the named file when permitted.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/open.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0246",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does O_CREAT combined with O_EXCL do when the pathname already exists?",
+    "options": [
+      "Removes the entry",
+      "Truncates the existing file",
+      "Appends to the file",
+      "Fails instead of opening it"
+    ],
+    "answer": 3,
+    "explanation": "Exclusive creation fails with EEXIST when the name is occupied.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/open.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0247",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "For a writable regular file, what effect does O_TRUNC have on a successful open?",
+    "options": [
+      "Removes its hard links",
+      "Sets its length to zero",
+      "Resets its owner",
+      "Clears its permissions"
+    ],
+    "answer": 1,
+    "explanation": "The open truncates existing contents.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/open.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0248",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which flag positions each regular-file write at the end of the file?",
+    "options": [
+      "O_APPEND",
+      "O_EXCL",
+      "O_DIRECT",
+      "O_NONBLOCK"
+    ],
+    "answer": 0,
+    "explanation": "Append mode positions writes at the current end as part of the write.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/open.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0249",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which errno usually indicates that O_NOFOLLOW rejected a final symlink?",
+    "options": [
+      "ELOOP",
+      "EXDEV",
+      "EPIPE",
+      "ENOMEM"
+    ],
+    "answer": 0,
+    "explanation": "For an ordinary open, O_NOFOLLOW rejects a final symlink with ELOOP.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/open.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0250",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which flag closes a new descriptor when the process successfully execs another program?",
+    "options": [
+      "O_NOCTTY",
+      "O_CLOEXEC",
+      "O_ASYNC",
+      "O_DIRECTORY"
+    ],
+    "answer": 1,
+    "explanation": "O_CLOEXEC sets the descriptor's close-on-exec flag.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/open.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0251",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which operation can atomically replace a pathname with a staged file on the same filesystem?",
+    "options": [
+      "rename",
+      "chmod",
+      "truncate",
+      "stat"
+    ],
+    "answer": 0,
+    "explanation": "rename replaces the destination entry atomically with the source entry when permitted.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/rename.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0252",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "What does EXDEV commonly indicate after a failed rename?",
+    "options": [
+      "The source inode has two links",
+      "The new name has no suffix",
+      "The source is readable only",
+      "Source and destination lie on different mounted filesystems"
+    ],
+    "answer": 3,
+    "explanation": "rename cannot move an entry across mount boundaries.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/rename.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0253",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "After creating a file, what else may need fsync for its name to survive a crash?",
+    "options": [
+      "The terminal descriptor",
+      "The containing directory",
+      "The process's virtual memory",
+      "The executable's owner field"
+    ],
+    "answer": 1,
+    "explanation": "The directory entry is separate from the file's own data and metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/fsync.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0254",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which sync call can omit metadata that is unnecessary for reading back file data?",
+    "options": [
+      "fdatasync",
+      "fsync",
+      "fallocate",
+      "fstat"
+    ],
+    "answer": 0,
+    "explanation": "fdatasync flushes data and metadata required to retrieve it.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/fsync.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0255",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which interface reports filesystem-level free blocks and free inodes?",
+    "options": [
+      "readlink",
+      "getcwd",
+      "lstat",
+      "statfs"
+    ],
+    "answer": 3,
+    "explanation": "statfs retrieves allocation information for the filesystem containing a path.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/statfs.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0256",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which two ordinary stat fields identify a file among local mounted filesystems?",
+    "options": [
+      "Device ID and inode number",
+      "Length and group",
+      "Modification time and owner",
+      "Mode and block count"
+    ],
+    "answer": 0,
+    "explanation": "The pair distinguishes an inode within its filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/stat.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0257",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which lseek whence requests the next sparse-file hole at or after a given offset?",
+    "options": [
+      "SEEK_CUR",
+      "SEEK_HOLE",
+      "SEEK_END",
+      "SEEK_SET"
+    ],
+    "answer": 1,
+    "explanation": "SEEK_HOLE requests the next reported hole where the filesystem supports it.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/lseek.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0258",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What happens if a regular file is truncated to a length larger than its current size?",
+    "options": [
+      "Its ownership resets",
+      "Its old contents repeat into the extension",
+      "It automatically becomes a symlink",
+      "The added logical area reads as zero bytes"
+    ],
+    "answer": 3,
+    "explanation": "Extending with truncate creates a zero-filled logical region.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/truncate.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0259",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What effect does the ext4 immutable attribute have on an ordinary file?",
+    "options": [
+      "Permits only overwriting existing data",
+      "Makes the file hidden",
+      "Applies read permission to every user",
+      "Blocks changes, deletion and renaming until cleared"
+    ],
+    "answer": 3,
+    "explanation": "The immutable inode flag restricts modification independently of ordinary write bits.",
+    "references": [
+      "https://manpages.debian.org/trixie/e2fsprogs/chattr.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0260",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which utility displays ext-style inode attributes such as immutable?",
+    "options": [
+      "lsmod",
+      "lsns",
+      "lsattr",
+      "lsblk"
+    ],
+    "answer": 2,
+    "explanation": "lsattr shows supported inode flags.",
+    "references": [
+      "https://manpages.debian.org/trixie/e2fsprogs/lsattr.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0261",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does a bind mount provide?",
+    "options": [
+      "A full byte-for-byte copy",
+      "A new user ID mapping by default",
+      "Another location for an existing filesystem subtree",
+      "A new partition table"
+    ],
+    "answer": 2,
+    "explanation": "Binding presents an existing tree at an additional mount point.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/mount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0262",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which mount option requests a read-only filesystem view?",
+    "options": [
+      "ro",
+      "rw",
+      "noatime",
+      "sync"
+    ],
+    "answer": 0,
+    "explanation": "ro makes the mounted view read-only, subject to filesystem details.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/mount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0263",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which option prevents device special files from being interpreted as devices through that mount?",
+    "options": [
+      "nodev",
+      "relatime",
+      "nosuid",
+      "noexec"
+    ],
+    "answer": 0,
+    "explanation": "nodev blocks device access via special nodes on that mount.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/mount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0264",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which mount option disables access-time updates for files on that mount?",
+    "options": [
+      "relatime",
+      "noatime",
+      "nodiratime",
+      "strictatime"
+    ],
+    "answer": 1,
+    "explanation": "noatime suppresses file access-time updates.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/mount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0265",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "How does relatime reduce access-time writes compared with strictatime?",
+    "options": [
+      "It updates only under conditions such as older atime or periodic refresh",
+      "It converts every read into an mtime update",
+      "It sets all access times to the epoch",
+      "It only updates the root directory"
+    ],
+    "answer": 0,
+    "explanation": "relatime uses timestamp relationships and an age threshold to limit writes.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/mount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0266",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does noexec on a mount directly prevent?",
+    "options": [
+      "All file reads",
+      "Reading an interpreted script as data",
+      "Creating symlinks",
+      "Direct execution of files from that mount"
+    ],
+    "answer": 3,
+    "explanation": "noexec denies direct execution; reading the bytes is a separate permission.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/mount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0267",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "How many fields are normally in each /etc/fstab entry?",
+    "options": [
+      "Eight",
+      "Ten",
+      "Six",
+      "Two"
+    ],
+    "answer": 2,
+    "explanation": "Fields cover source, target, type, options, dump and fsck pass.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/fstab.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0268",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which fstab field controls filesystem check ordering at boot?",
+    "options": [
+      "The second field",
+      "The third field",
+      "The sixth field",
+      "The fifth field"
+    ],
+    "answer": 2,
+    "explanation": "The final fs_passno field controls check order or disables boot checking with zero.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/fstab.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0269",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What escaping represents a space inside an fstab mount path?",
+    "options": [
+      "A single colon",
+      "Two slashes",
+      "A leading tilde",
+      "Backslash followed by 040"
+    ],
+    "answer": 3,
+    "explanation": "Whitespace in a field is encoded with its octal escape.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/fstab.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0270",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which findmnt option prints JSON output?",
+    "options": [
+      "-r",
+      "-J",
+      "-s",
+      "-n"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase -J emits JSON.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/findmnt.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0271",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which findmnt option reads /etc/fstab rather than the current kernel mount table?",
+    "options": [
+      "--fstab",
+      "--kernel",
+      "--mtab",
+      "--poll"
+    ],
+    "answer": 0,
+    "explanation": "--fstab uses the static filesystem table.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/findmnt.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0272",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which utility directly checks whether a path itself is a mount point?",
+    "options": [
+      "df",
+      "mountpoint",
+      "basename",
+      "pathchk"
+    ],
+    "answer": 1,
+    "explanation": "mountpoint checks the named path, rather than just identifying its containing filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/mountpoint.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0273",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does lazy unmount do to a busy mount?",
+    "options": [
+      "Keeps the path mounted until an immediate second call",
+      "Detaches it from the namespace and releases it when no longer busy",
+      "Copies its data to another mount",
+      "Forces every reader to exit"
+    ],
+    "answer": 1,
+    "explanation": "Lazy unmount removes the path first and defers resource release.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/umount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0274",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What is a common reason a normal unmount reports that a filesystem is busy?",
+    "options": [
+      "A process holds an open file or working directory on it",
+      "A file has no extension",
+      "The filesystem has a mount UUID",
+      "The filesystem label contains digits"
+    ],
+    "answer": 0,
+    "explanation": "Existing references can keep the mount in use.",
+    "references": [
+      "https://manpages.debian.org/trixie/mount/umount.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0275",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which mountinfo field identifies the parent mount rather than the mounted device?",
+    "options": [
+      "Mount source",
+      "Major:minor",
+      "Filesystem type",
+      "Parent ID"
+    ],
+    "answer": 3,
+    "explanation": "Each mount record includes the parent mount identifier.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_mountinfo.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0276",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "In Linux mount propagation, what is a private subtree's behavior toward other mount peers?",
+    "options": [
+      "It sends events in both directions",
+      "It changes propagation only after remounting read-only",
+      "It neither sends nor receives propagation events",
+      "It always receives but never sends"
+    ],
+    "answer": 2,
+    "explanation": "Private mounts are independent of other propagation groups.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/mount_namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0277",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which propagation mode receives events from its master but does not propagate changes back to it?",
+    "options": [
+      "Shared",
+      "Private",
+      "Unbindable",
+      "Slave"
+    ],
+    "answer": 3,
+    "explanation": "Slave propagation is one-way from the master.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/mount_namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0278",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "Which tool can inspect or adjust tunable ext2, ext3 and ext4 parameters?",
+    "options": [
+      "tune2fs",
+      "mkswap",
+      "xfs_info",
+      "btrfs subvolume"
+    ],
+    "answer": 0,
+    "explanation": "tune2fs works with ext-family superblock settings.",
+    "references": [
+      "https://manpages.debian.org/trixie/e2fsprogs/tune2fs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0279",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which command reports ext-family superblock and block group information?",
+    "options": [
+      "findmnt",
+      "dumpe2fs",
+      "df",
+      "lsattr"
+    ],
+    "answer": 1,
+    "explanation": "dumpe2fs reads filesystem metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/e2fsprogs/dumpe2fs.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0280",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which filesystem family does e2fsck check?",
+    "options": [
+      "FAT only",
+      "ext2, ext3 and ext4",
+      "XFS only",
+      "Btrfs only"
+    ],
+    "answer": 1,
+    "explanation": "e2fsck validates ext-family filesystem structures.",
+    "references": [
+      "https://manpages.debian.org/trixie/e2fsprogs/e2fsck.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0281",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which utility probes filesystem signatures such as TYPE and UUID on block devices?",
+    "options": [
+      "lscpu",
+      "mountpoint",
+      "lsmod",
+      "blkid"
+    ],
+    "answer": 3,
+    "explanation": "blkid identifies supported content signatures on a device.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/blkid.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0282",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which columns identify a block device by major and minor numbers with lsblk?",
+    "options": [
+      "LABEL",
+      "UUID",
+      "FSTYPE",
+      "MAJ:MIN"
+    ],
+    "answer": 3,
+    "explanation": "MAJ:MIN reports the kernel's numeric device identifiers.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0283",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which lsblk option lists devices without their dependencies?",
+    "options": [
+      "-f",
+      "-a",
+      "-m",
+      "-d"
+    ],
+    "answer": 3,
+    "explanation": "The nodeps option suppresses dependent relationships.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lsblk.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0284",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which utility reports XFS geometry without modifying it?",
+    "options": [
+      "tune2fs",
+      "mkfs.xfs",
+      "xfs_repair",
+      "xfs_info"
+    ],
+    "answer": 3,
+    "explanation": "xfs_info reports filesystem layout such as block and allocation group sizes.",
+    "references": [
+      "https://manpages.debian.org/trixie/xfsprogs/xfs_info.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0285",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "What is a Btrfs subvolume snapshot at creation time?",
+    "options": [
+      "A new subvolume initially sharing file extents",
+      "A mount namespace duplicate",
+      "An independent copy of every disk block",
+      "A second physical device"
+    ],
+    "answer": 0,
+    "explanation": "Copy-on-write permits later divergence while unchanged extents remain shared.",
+    "references": [
+      "https://manpages.debian.org/trixie/btrfs-progs/btrfs-subvolume.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0286",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Where is tmpfs data generally stored?",
+    "options": [
+      "Only in disk partitions",
+      "Only in BIOS memory",
+      "Virtual memory, potentially including swap",
+      "In the CPU instruction cache"
+    ],
+    "answer": 2,
+    "explanation": "tmpfs holds its files in virtual memory.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/tmpfs.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0287",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What happens to ordinary tmpfs contents when its last mount is removed?",
+    "options": [
+      "They become hidden files on root",
+      "They are written to the bootloader",
+      "They are copied to /var by the kernel",
+      "They are discarded"
+    ],
+    "answer": 3,
+    "explanation": "The temporary filesystem does not provide durable backing storage.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/tmpfs.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0288",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "In OverlayFS, where is a lower-layer file normally copied when first modified?",
+    "options": [
+      "The writable upper layer",
+      "The swap partition",
+      "The parent mount namespace",
+      "The work directory permanently"
+    ],
+    "answer": 0,
+    "explanation": "A copy-up makes the file writable in the upper layer.",
+    "references": [
+      "https://docs.kernel.org/filesystems/overlayfs.html"
+    ]
+  },
+  {
+    "id": "RF-0289",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "In OverlayFS, what represents deletion of a name still present in a lower layer?",
+    "options": [
+      "A new block device",
+      "A whiteout",
+      "A read-only bind mount",
+      "An extra hard link in the lower layer"
+    ],
+    "answer": 1,
+    "explanation": "The upper-layer whiteout hides the lower name from the merged view.",
+    "references": [
+      "https://docs.kernel.org/filesystems/overlayfs.html"
+    ]
+  },
+  {
+    "id": "RF-0290",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which operand can df use to report space for a containing filesystem?",
+    "options": [
+      "A network interface name",
+      "A pathname on that filesystem",
+      "A process name only",
+      "A numeric UID only"
+    ],
+    "answer": 1,
+    "explanation": "df resolves the filesystem that contains each named operand.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/df.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0291",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Which GNU du option limits traversal to a single filesystem?",
+    "options": [
+      "-L",
+      "-x",
+      "-c",
+      "-b"
+    ],
+    "answer": 1,
+    "explanation": "One-file-system mode avoids crossing onto another filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/du.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0292",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "By default, how does GNU du handle two names for the same hard-linked file in one run?",
+    "options": [
+      "Ignores both names",
+      "Counts that inode once",
+      "Counts only their byte lengths as paths",
+      "Always counts both names separately"
+    ],
+    "answer": 1,
+    "explanation": "Duplicate hard links normally do not contribute storage twice.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/du.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0293",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which GNU stat format reports a regular file's logical length in bytes?",
+    "options": [
+      "%i",
+      "%s",
+      "%b",
+      "%h"
+    ],
+    "answer": 1,
+    "explanation": "%s is total logical size, distinct from allocated blocks.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/stat.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0294",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which GNU stat format reports a file's number of allocated blocks?",
+    "options": [
+      "%d",
+      "%h",
+      "%b",
+      "%s"
+    ],
+    "answer": 2,
+    "explanation": "%b reports blocks; %B reports the size of a reported block.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/stat.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0295",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does cp --reflink=always require from the filesystem?",
+    "options": [
+      "A supported copy-on-write clone",
+      "A fully allocated sparse copy",
+      "A byte stream to stdout",
+      "A symbolic link between files"
+    ],
+    "answer": 0,
+    "explanation": "The operation fails rather than falling back if cloning is unavailable.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/cp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0296",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What is the purpose of the sync utility?",
+    "options": [
+      "Reassign disk mount points",
+      "Clear every filesystem cache",
+      "Compare two directory trees",
+      "Request pending writes be synchronized to persistent storage"
+    ],
+    "answer": 3,
+    "explanation": "sync requests flushing pending writes for its selected scope.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sync.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0297",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "What kind of local object does mkfifo normally create?",
+    "options": [
+      "A named pipe",
+      "A symlink",
+      "A socket listener",
+      "A block device"
+    ],
+    "answer": 0,
+    "explanation": "A FIFO is a filesystem entry used for stream communication.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/mknod.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0298",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "With ordinary blocking semantics, what can happen when opening a FIFO only for writing before any reader opens it?",
+    "options": [
+      "The filename is removed",
+      "The open waits for a reader",
+      "The write automatically targets stdout",
+      "The kernel converts it into a regular file"
+    ],
+    "answer": 1,
+    "explanation": "A blocking writer open needs a counterpart reader.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/fifo.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0299",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "What does /proc/PID/root represent?",
+    "options": [
+      "The process owner's home directory",
+      "The process's view of its filesystem root",
+      "The root user's shell path",
+      "The system EFI partition"
+    ],
+    "answer": 1,
+    "explanation": "The link reflects the process root and mount namespace view.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_root.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0300",
+    "revision": 1,
+    "category": "Filesystems",
+    "difficulty": "advanced",
+    "prompt": "What view does chroot alter for subsequent absolute path resolution in the calling process?",
+    "options": [
+      "The scheduler class",
+      "The root directory",
+      "The current mount propagation type",
+      "The user's effective UID"
+    ],
+    "answer": 1,
+    "explanation": "chroot changes the directory used as slash for pathname lookup.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/chroot.2.en.html"
+    ]
+  }
+]

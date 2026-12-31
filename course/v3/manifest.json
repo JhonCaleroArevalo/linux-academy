@@ -1,0 +1,1196 @@
+{
+  "release": "foundation-v3",
+  "previous_version": "v2",
+  "units": [
+    {
+      "unit": "shell-terminal",
+      "title": "Shell, paths and working output",
+      "theory": [
+        "Bash parses a command line and performs expansions before starting a program. The terminal displays that program's output and sends keyboard input. The working directory supplies the starting point for relative paths. A path beginning with / starts at the filesystem root.",
+        "In the synopsis cat [OPTION]... [FILE]..., brackets mark optional items and an ellipsis means an item can repeat. Run cat FILE to read a text file or cat with no FILE to read standard input. Use less for long files. Use pwd to inspect the current location and cd DIRECTORY to change it. help cd documents the Bash builtin. man cat documents the external program.",
+        "Quote paths containing spaces so Bash passes each path as a single argument. Use cp SOURCE DEST to copy files. A destination that is an existing directory changes where cp places the file. The shell opens destinations for > before starting the command and truncates an existing file. Confirm the destination before writing. Diagnostics usually go to standard error and remain visible when standard output is redirected."
+      ],
+      "examples": [
+        {
+          "command": "pwd; help cd",
+          "explanation": "Identify your current location and read the builtin's synopsis."
+        },
+        {
+          "command": "ls -la /srv/academy/course/site-record/input",
+          "explanation": "List all entries, including names beginning with a dot, with file metadata."
+        },
+        {
+          "command": "cat '/srv/academy/course/quoted-path/input/Duty notes.txt'",
+          "explanation": "Pass the whole pathname to cat as one argument."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "site-record",
+          "title": "Recover the site identifier",
+          "difficulty": "Beginner",
+          "task": "A handover directory contains a hidden site record. Find the record and save its unmodified contents as site.txt in this exercise's work directory.",
+          "artifact": "site.txt",
+          "expected": "site=iad-edge-02\nregion=us-east\n",
+          "fixtures": {
+            ".site-record": "site=iad-edge-02\nregion=us-east\n",
+            "README": "Site records used by the deployment process can be hidden from a default directory listing.\n"
+          },
+          "hints": [
+            "Look for names the shell or file listing might normally hide.",
+            "Use ls to show the directory entries.",
+            "Add -a to include names beginning with a dot.",
+            "Inspect /srv/academy/course/site-record/input with ls -la."
+          ],
+          "solution": "cp /srv/academy/course/site-record/input/.site-record /srv/academy/course/site-record/work/site.txt",
+          "explanation": "The source starts with a dot. Copying it preserves every byte, including the final newline."
+        },
+        {
+          "id": "quoted-path",
+          "title": "Preserve a handover note",
+          "difficulty": "Beginner",
+          "task": "Read the duty note whose filename contains a space. Save its unmodified contents as handover.txt in this exercise's work directory.",
+          "artifact": "handover.txt",
+          "expected": "On-call: platform\nEscalation: after 15 minutes\n",
+          "fixtures": {
+            "Duty notes.txt": "On-call: platform\nEscalation: after 15 minutes\n",
+            "index.txt": "Current document: Duty notes.txt\n"
+          },
+          "hints": [
+            "A pathname can contain whitespace.",
+            "Use cat or cp with a single source pathname.",
+            "Enclose the whole pathname in single quotes.",
+            "Try cat '/srv/academy/course/quoted-path/input/Duty notes.txt' to inspect the source."
+          ],
+          "solution": "cat '/srv/academy/course/quoted-path/input/Duty notes.txt' > /srv/academy/course/quoted-path/work/handover.txt",
+          "explanation": "Quoting preserves the space as part of the path. Redirection writes cat's standard output to the new file."
+        },
+        {
+          "id": "current-config",
+          "title": "Identify the active configuration",
+          "difficulty": "Elementary",
+          "task": "The current entry is a link to the active service configuration. Inspect the directory and save the contents of the active configuration as active.conf in this exercise's work directory.",
+          "artifact": "active.conf",
+          "expected": "listen=127.0.0.1\nport=9071\n",
+          "fixtures": {
+            "service-v1.conf": "listen=127.0.0.1\nport=9010\n",
+            "service-v2.conf": "listen=127.0.0.1\nport=9071\n"
+          },
+          "links": {
+            "current": "service-v2.conf"
+          },
+          "hints": [
+            "A link can point to an entry with another name.",
+            "Use ls and cat to inspect the link and read through it.",
+            "An ls -l listing shows a symbolic link's target after an arrow.",
+            "Compare the listing of current with the file you see when you open current."
+          ],
+          "solution": "cat /srv/academy/course/current-config/input/current > /srv/academy/course/current-config/work/active.conf",
+          "explanation": "cat follows the symbolic link and returns the contents of the active target."
+        },
+        {
+          "id": "deployment-handover",
+          "title": "Mastery Challenge · deployment handover",
+          "difficulty": "Elementary",
+          "mastery": true,
+          "task": "Build report.txt in this exercise's work directory by combining the original site record, duty note and active service configuration in that order. Preserve each source line and use no headings or blank separators. Use the immutable source files from the preceding exercises so the report can be rebuilt even after a reset.",
+          "artifact": "report.txt",
+          "expected": "site=iad-edge-02\nregion=us-east\nOn-call: platform\nEscalation: after 15 minutes\nlisten=127.0.0.1\nport=9071\n",
+          "hints": [
+            "Treat the report as three consecutive sections with exact source bytes.",
+            "A single invocation of cat can read multiple files.",
+            "Supply the files in the order you want them to appear and direct standard output to the report.",
+            "On any two files, run cat FIRST SECOND and inspect the sequence before saving a report."
+          ],
+          "solution": "cat /srv/academy/course/site-record/input/.site-record '/srv/academy/course/quoted-path/input/Duty notes.txt' /srv/academy/course/current-config/input/current > /srv/academy/course/deployment-handover/work/report.txt",
+          "explanation": "cat concatenates the inputs in argument order. The shell sends the resulting stream to report.txt."
+        }
+      ]
+    },
+    {
+      "unit": "shell-streams",
+      "title": "Streams, redirection and pipelines",
+      "theory": [
+        "Programs normally start with three open file descriptors. Standard input (0) supplies data, standard output (1) carries normal results, and standard error (2) carries diagnostics. These channels can point to a terminal, file, pipe or another resource.",
+        "In Bash, command > file redirects standard output, command 2> file redirects standard error, and command < file supplies a file as standard input. Redirection can fail before the program starts. An existing file is truncated by >. The >> operator appends.",
+        "A pipe connects the standard output of the command on its left to the standard input of the command on its right. Standard error still appears in the terminal unless explicitly redirected. To pass both output streams into a pipe use |&. Combining streams can make normal results and diagnostics difficult to distinguish.",
+        "head -n NUMBER and tail -n NUMBER select leading or trailing lines. wc -l counts newline characters. Reading wc from standard input omits the filename from its output. The status of a pipeline normally comes from its last command. With set -o pipefail, Bash reports the status of the rightmost failed command, or zero if all succeed."
+      ],
+      "diagram": "input file → stdin (0) → first process → stdout (1) → pipe → next process → report file\n                              └→ stderr (2) → terminal or separate file",
+      "examples": [
+        {
+          "command": "head -n 2 /srv/academy/course/log-sample/input/deploy.log",
+          "explanation": "Inspect the first two events in the deployment log."
+        },
+        {
+          "command": "grep '^WARN ' /srv/academy/course/log-sample/input/deploy.log | wc -l",
+          "explanation": "Filter complete severity fields before counting the lines that remain."
+        },
+        {
+          "command": "wc -l < /srv/academy/course/log-sample/input/deploy.log",
+          "explanation": "Pass the log on standard input so wc reports the count alone."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "log-sample",
+          "title": "Capture the latest deployment events",
+          "difficulty": "Beginner",
+          "task": "Save the last three lines of input/deploy.log as latest.log in the work directory. Preserve their order and contents.",
+          "artifact": "latest.log",
+          "expected": "WARN cache slow\nINFO ready\nWARN retry queued\n",
+          "fixtures": {
+            "deploy.log": "INFO startup\nWARN invalid header\nINFO health check\nWARN cache slow\nINFO ready\nWARN retry queued\n"
+          },
+          "hints": [
+            "The log is ordered oldest to newest.",
+            "tail can select a suffix of a file.",
+            "The -n option controls how many lines to retain.",
+            "Try tail -n 1 ../input/deploy.log from the work directory to inspect the last event."
+          ],
+          "solution": "tail -n 3 /srv/academy/course/log-sample/input/deploy.log > /srv/academy/course/log-sample/work/latest.log",
+          "explanation": "tail preserves the order of the selected lines. Bash writes its standard output to latest.log."
+        },
+        {
+          "id": "stream-count",
+          "title": "Count warning records",
+          "difficulty": "Elementary",
+          "task": "Count records in input/worker.log whose first field is WARN. Save just the decimal count and a final newline as warnings.txt. Some informational messages contain the same word.",
+          "artifact": "warnings.txt",
+          "expected": "3\n",
+          "fixtures": {
+            "worker.log": "INFO worker started\nWARN delayed delivery\nINFO WARN runbook loaded\nWARN stalled consumer\nINFO WARN threshold restored\nWARN queue pressure\nINFO worker stopped\n"
+          },
+          "hints": [
+            "Distinguish the severity field from words in the message.",
+            "Use grep to isolate matching lines and wc -l to count them.",
+            "The regular expression anchor ^ matches the start of a line.",
+            "Try grep '^WARN ' ../input/worker.log first, then compare the lines with the source."
+          ],
+          "solution": "grep '^WARN ' /srv/academy/course/stream-count/input/worker.log | wc -l > /srv/academy/course/stream-count/work/warnings.txt",
+          "explanation": "grep selects the exact leading severity field. Because wc reads from the pipe, it emits a count without a filename."
+        },
+        {
+          "id": "stream-separation",
+          "title": "Separate diagnostics from normal output",
+          "difficulty": "Elementary",
+          "task": "From the work directory, run /bin/bash ../input/status.sh and capture its standard error in diagnostics.txt. The normal status line belongs on the terminal; the artifact should contain only the diagnostic output.",
+          "artifact": "diagnostics.txt",
+          "expected": "WARN replica is stale\nERROR sync deadline exceeded\n",
+          "fixtures": {
+            "status.sh": "printf '%s\\n' 'replica=primary status=ready'\nprintf '%s\\n' 'WARN replica is stale' 'ERROR sync deadline exceeded' >&2\n"
+          },
+          "hints": [
+            "Normal output and diagnostics can travel on different channels.",
+            "Bash can redirect standard error by descriptor number.",
+            "Standard error is file descriptor 2. Keep the number adjacent to >.",
+            "Try /bin/bash ../input/status.sh 2>/dev/null to observe the status line alone, then choose a real destination."
+          ],
+          "solution": "cd /srv/academy/course/stream-separation/work && /bin/bash ../input/status.sh 2> diagnostics.txt",
+          "explanation": "Redirecting descriptor 2 captures only the script's diagnostics. Descriptor 1 remains attached to the terminal."
+        },
+        {
+          "id": "release-stream-review",
+          "title": "Mastery Challenge · release warning review",
+          "difficulty": "Intermediate",
+          "mastery": true,
+          "task": "A release reviewer wants the two most recent WARN records from the original deployment log used by Capture the latest deployment events. Preserve their original order and contents in review.log. Some non-warning events occur after warning records.",
+          "artifact": "review.log",
+          "expected": "WARN cache slow\nWARN retry queued\n",
+          "hints": [
+            "Find the last two records after narrowing the input to the correct severity.",
+            "Combine a leading-field filter and a command that reads the end of a stream.",
+            "The pipeline order determines whether informational records take up one of the final slots.",
+            "Check the last two matching rows on the terminal before you redirect the stream."
+          ],
+          "solution": "grep '^WARN ' /srv/academy/course/log-sample/input/deploy.log | tail -n 2 > /srv/academy/course/release-stream-review/work/review.log",
+          "explanation": "The first stage filters the original log before tail selects the last two records. The report contains warnings in chronological order."
+        }
+      ],
+      "visualization": {
+        "exercise": "log-sample",
+        "fixture": "deploy.log",
+        "stages": [
+          "warnings",
+          "line-count"
+        ]
+      }
+    },
+    {
+      "unit": "log-filtering",
+      "title": "Log filtering with grep",
+      "theory": [
+        "grep [OPTION]... PATTERN [FILE]... selects matching lines. It normally reads a named file or standard input and writes the matching lines to standard output. grep returns 0 for at least one match, 1 for no matches and 2 for an error in the cases used here.",
+        "Use grep -F when a string is literal. With a regular expression, a dot matches one character and ^ and $ anchor a pattern to the beginning or end of a line. Quote patterns so Bash does not expand shell metacharacters before grep receives them.",
+        "Use grep -E when a pattern needs extended regular expressions such as alternatives with |. Field boundaries prevent partial matches inside a log message. grep -n prefixes matches with their one-based line numbers; grep -c counts matching lines. grep -o emits matching substrings, which requires attention to whether a record can match more than once.",
+        "Choose awk when you need consistent field splitting or structured aggregation. Use grep when selecting complete lines by a well-defined pattern is enough."
+      ],
+      "examples": [
+        {
+          "command": "grep -F '/etc/app.d/limits.conf' /srv/academy/course/literal-path/input/changes.log",
+          "explanation": "Treat both dots as literal characters and inspect the retained records."
+        },
+        {
+          "command": "grep -n ' ERROR ' /srv/academy/course/error-lines/input/worker.log",
+          "explanation": "Compare broad text matches with the placement of the severity field."
+        },
+        {
+          "command": "grep -Ec ' status=50[23] ' /srv/academy/course/gateway-review/input/gateway.log",
+          "explanation": "Count 502 and 503 responses using both field boundaries."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "literal-path",
+          "title": "Match a literal configuration path",
+          "difficulty": "Elementary",
+          "task": "Save each complete change record containing the exact literal string /etc/app.d/limits.conf, in source order, to changes.txt. Similar paths in the log must be excluded.",
+          "artifact": "changes.txt",
+          "expected": "policy adopted path=/etc/app.d/limits.conf\npolicy reloaded path=/etc/app.d/limits.conf\n",
+          "fixtures": {
+            "changes.log": "policy adopted path=/etc/app.d/limits.conf\nnotice path=/etc/appXd/limits.conf\npolicy reloaded path=/etc/app.d/limits.conf\nstatus path=/etc/app.d/network.conf\nnotice alias=/etc/appXd/limitsXconf\n"
+          },
+          "hints": [
+            "The path contains dots that must match themselves.",
+            "grep can interpret a pattern as fixed text.",
+            "The -F option treats the pattern literally.",
+            "Compare grep -F 'app.d' with an unescaped regular expression on this input."
+          ],
+          "solution": "grep -F '/etc/app.d/limits.conf' /srv/academy/course/literal-path/input/changes.log > /srv/academy/course/literal-path/work/changes.txt",
+          "explanation": "Fixed-string matching excludes the lookalike filenames without escaping individual punctuation."
+        },
+        {
+          "id": "error-lines",
+          "title": "Record the locations of error events",
+          "difficulty": "Elementary",
+          "task": "Save complete events whose severity field is ERROR. Prefix each selected line with its original one-based line number and a colon, with no space after the colon. Write errors.txt.",
+          "artifact": "errors.txt",
+          "expected": "2:2026-12-22T02:01:04Z ERROR storage read failed\n5:2026-12-22T02:01:10Z ERROR deadline exceeded\n",
+          "fixtures": {
+            "worker.log": "2026-12-22T02:01:00Z INFO worker initialized\n2026-12-22T02:01:04Z ERROR storage read failed\n2026-12-22T02:01:06Z WARN retry scheduled\n2026-12-22T02:01:07Z INFO previous ERROR acknowledged\n2026-12-22T02:01:10Z ERROR deadline exceeded\n2026-12-22T02:01:11Z INFO worker stopped\n"
+          },
+          "hints": [
+            "Match the second field, since a message can also contain ERROR.",
+            "grep can anchor the date-time field and print source line numbers.",
+            "Use ^ to start at the timestamp and -n to print the line number.",
+            "Try grep -n '^.*Z WARN ' on this log to see the output format."
+          ],
+          "solution": "grep -nE '^[^ ]+ ERROR ' /srv/academy/course/error-lines/input/worker.log > /srv/academy/course/error-lines/work/errors.txt",
+          "explanation": "The anchored first field keeps message text out of the severity match. The -n prefix refers to the unfiltered source."
+        },
+        {
+          "id": "gateway-review",
+          "title": "Filter status codes from a gateway log",
+          "difficulty": "Intermediate",
+          "task": "The gateway log contains 900 requests. Save the complete records whose status field is exactly 502 or 503 to upstream-errors.log in original order. Include every service.",
+          "artifact": "upstream-errors.log",
+          "expected": "seq=0037 service=api-west route=/v1/customers status=503 tenant=tenant-14\nseq=0043 service=auth route=/v1/catalog status=502 tenant=tenant-20\nseq=0074 service=worker route=/metrics status=503 tenant=tenant-05\nseq=0086 service=worker route=/v1/orders status=502 tenant=tenant-17\nseq=0111 service=auth route=/v1/orders status=503 tenant=tenant-19\nseq=0129 service=api-west route=/metrics status=502 tenant=tenant-14\nseq=0148 service=api.east route=/v1/catalog status=503 tenant=tenant-10\nseq=0172 service=api.east route=/v1/customers status=502 tenant=tenant-11\nseq=0185 service=api-west route=/health status=503 tenant=tenant-01\nseq=0215 service=auth route=/health status=502 tenant=tenant-08\nseq=0222 service=worker route=/v1/customers status=503 tenant=tenant-15\nseq=0236 service=apiXeast route=/v1/orders status=502 tenant=tenant-06\nseq=0258 service=worker route=/v1/catalog status=502 tenant=tenant-05\nseq=0259 service=auth route=/metrics status=503 tenant=tenant-06\nseq=0296 service=api.east route=/v1/orders status=503 tenant=tenant-20\nseq=0301 service=api-west route=/v1/orders status=502 tenant=tenant-02\nseq=0333 service=api-west route=/v1/catalog status=503 tenant=tenant-11\nseq=0344 service=api.east route=/metrics status=502 tenant=tenant-22\nseq=0370 service=worker route=/health status=503 tenant=tenant-02\nseq=0387 service=auth route=/v1/customers status=502 tenant=tenant-19\nseq=0407 service=auth route=/v1/customers status=503 tenant=tenant-16\nseq=0430 service=worker route=/health status=502 tenant=tenant-16\nseq=0444 service=api.east route=/metrics status=503 tenant=tenant-07\nseq=0472 service=apiXeast route=/v1/customers status=503 tenant=tenant-12\nseq=0473 service=api-west route=/v1/catalog status=502 tenant=tenant-13\nseq=0481 service=api-west route=/v1/orders status=503 tenant=tenant-21\nseq=0516 service=api.east route=/v1/orders status=502 tenant=tenant-10\nseq=0518 service=worker route=/v1/catalog status=503 tenant=tenant-12\nseq=0555 service=auth route=/health status=503 tenant=tenant-03\nseq=0559 service=auth route=/metrics status=502 tenant=tenant-07\nseq=0592 service=api.east route=/v1/customers status=503 tenant=tenant-17\nseq=0602 service=worker route=/v1/customers status=502 tenant=tenant-04\nseq=0629 service=api-west route=/metrics status=503 tenant=tenant-08\nseq=0645 service=api-west route=/health status=502 tenant=tenant-01\nseq=0666 service=worker route=/v1/orders status=503 tenant=tenant-22\nseq=0688 service=api.east route=/v1/catalog status=502 tenant=tenant-21\nseq=0703 service=auth route=/v1/catalog status=503 tenant=tenant-13\nseq=0731 service=auth route=/v1/orders status=502 tenant=tenant-18\nseq=0740 service=api.east route=/health status=503 tenant=tenant-04\nseq=0774 service=worker route=/metrics status=502 tenant=tenant-15\nseq=0777 service=api-west route=/v1/customers status=503 tenant=tenant-18\nseq=0814 service=worker route=/metrics status=503 tenant=tenant-09\nseq=0817 service=api-west route=/v1/customers status=502 tenant=tenant-12\nseq=0851 service=auth route=/v1/orders status=503 tenant=tenant-00\nseq=0860 service=api.east route=/health status=502 tenant=tenant-09\nseq=0888 service=api.east route=/v1/catalog status=503 tenant=tenant-14\n",
+          "fixtures": {
+            "gateway.log": "seq=0001 service=api-west route=/v1/orders status=200 tenant=tenant-01\nseq=0002 service=worker route=/v1/customers status=200 tenant=tenant-02\nseq=0003 service=auth route=/v1/catalog status=200 tenant=tenant-03\nseq=0004 service=api.east route=/metrics status=200 tenant=tenant-04\nseq=0005 service=api-west route=/health status=200 tenant=tenant-05\nseq=0006 service=worker route=/v1/orders status=200 tenant=tenant-06\nseq=0007 service=auth route=/v1/customers status=200 tenant=tenant-07\nseq=0008 service=api.east route=/v1/catalog status=200 tenant=tenant-08\nseq=0009 service=api-west route=/metrics status=200 tenant=tenant-09\nseq=0010 service=worker route=/health status=200 tenant=tenant-10\nseq=0011 service=auth route=/v1/orders status=200 tenant=tenant-11\nseq=0012 service=api.east route=/v1/customers status=200 tenant=tenant-12\nseq=0013 service=api-west route=/v1/catalog status=200 tenant=tenant-13\nseq=0014 service=worker route=/metrics status=200 tenant=tenant-14\nseq=0015 service=auth route=/health status=200 tenant=tenant-15\nseq=0016 service=api.east route=/v1/orders status=200 tenant=tenant-16\nseq=0017 service=api-west route=/v1/customers status=200 tenant=tenant-17\nseq=0018 service=worker route=/v1/catalog status=200 tenant=tenant-18\nseq=0019 service=auth route=/metrics status=404 tenant=tenant-19\nseq=0020 service=api.east route=/health status=200 tenant=tenant-20\nseq=0021 service=api-west route=/v1/orders status=200 tenant=tenant-21\nseq=0022 service=worker route=/v1/customers status=200 tenant=tenant-22\nseq=0023 service=auth route=/v1/catalog status=200 tenant=tenant-00\nseq=0024 service=api.east route=/metrics status=200 tenant=tenant-01\nseq=0025 service=api-west route=/health status=200 tenant=tenant-02\nseq=0026 service=worker route=/v1/orders status=200 tenant=tenant-03\nseq=0027 service=auth route=/v1/customers status=200 tenant=tenant-04\nseq=0028 service=api.east route=/v1/catalog status=200 tenant=tenant-05\nseq=0029 service=api-west route=/metrics status=200 tenant=tenant-06\nseq=0030 service=worker route=/health status=200 tenant=tenant-07\nseq=0031 service=auth route=/v1/orders status=200 tenant=tenant-08\nseq=0032 service=api.east route=/v1/customers status=200 tenant=tenant-09\nseq=0033 service=api-west route=/v1/catalog status=200 tenant=tenant-10\nseq=0034 service=worker route=/metrics status=200 tenant=tenant-11\nseq=0035 service=auth route=/health status=200 tenant=tenant-12\nseq=0036 service=api.east route=/v1/orders status=200 tenant=tenant-13\nseq=0037 service=api-west route=/v1/customers status=503 tenant=tenant-14\nseq=0038 service=worker route=/v1/catalog status=404 tenant=tenant-15\nseq=0039 service=auth route=/metrics status=200 tenant=tenant-16\nseq=0040 service=api.east route=/health status=200 tenant=tenant-17\nseq=0041 service=api-west route=/v1/orders status=200 tenant=tenant-18\nseq=0042 service=worker route=/v1/customers status=200 tenant=tenant-19\nseq=0043 service=auth route=/v1/catalog status=502 tenant=tenant-20\nseq=0044 service=api.east route=/metrics status=200 tenant=tenant-21\nseq=0045 service=api-west route=/health status=200 tenant=tenant-22\nseq=0046 service=worker route=/v1/orders status=200 tenant=tenant-00\nseq=0047 service=auth route=/v1/customers status=200 tenant=tenant-01\nseq=0048 service=api.east route=/v1/catalog status=200 tenant=tenant-02\nseq=0049 service=api-west route=/metrics status=200 tenant=tenant-03\nseq=0050 service=worker route=/health status=200 tenant=tenant-04\nseq=0051 service=auth route=/v1/orders status=200 tenant=tenant-05\nseq=0052 service=api.east route=/v1/customers status=200 tenant=tenant-06\nseq=0053 service=api-west route=/v1/catalog status=200 tenant=tenant-07\nseq=0054 service=worker route=/metrics status=200 tenant=tenant-08\nseq=0055 service=auth route=/health status=200 tenant=tenant-09\nseq=0056 service=api.east route=/v1/orders status=200 tenant=tenant-10\nseq=0057 service=api-west route=/v1/customers status=404 tenant=tenant-11\nseq=0058 service=worker route=/v1/catalog status=200 tenant=tenant-12\nseq=0059 service=apiXeast route=/metrics status=200 tenant=tenant-13\nseq=0060 service=api.east route=/health status=200 tenant=tenant-14\nseq=0061 service=api-west route=/v1/orders status=200 tenant=tenant-15\nseq=0062 service=worker route=/v1/customers status=200 tenant=tenant-16\nseq=0063 service=auth route=/v1/catalog status=200 tenant=tenant-17\nseq=0064 service=api.east route=/metrics status=200 tenant=tenant-18\nseq=0065 service=api-west route=/health status=200 tenant=tenant-19\nseq=0066 service=worker route=/v1/orders status=200 tenant=tenant-20\nseq=0067 service=auth route=/v1/customers status=200 tenant=tenant-21\nseq=0068 service=api.east route=/v1/catalog status=200 tenant=tenant-22\nseq=0069 service=api-west route=/metrics status=200 tenant=tenant-00\nseq=0070 service=worker route=/health status=200 tenant=tenant-01\nseq=0071 service=auth route=/v1/orders status=200 tenant=tenant-02\nseq=0072 service=api.east route=/v1/customers status=200 tenant=tenant-03\nseq=0073 service=api-west route=/v1/catalog status=200 tenant=tenant-04\nseq=0074 service=worker route=/metrics status=503 tenant=tenant-05\nseq=0075 service=auth route=/health status=200 tenant=tenant-06\nseq=0076 service=api.east route=/v1/orders status=404 tenant=tenant-07\nseq=0077 service=api-west route=/v1/customers status=200 tenant=tenant-08\nseq=0078 service=worker route=/v1/catalog status=200 tenant=tenant-09\nseq=0079 service=auth route=/metrics status=200 tenant=tenant-10\nseq=0080 service=api.east route=/health status=200 tenant=tenant-11\nseq=0081 service=api-west route=/v1/orders status=200 tenant=tenant-12\nseq=0082 service=worker route=/v1/customers status=200 tenant=tenant-13\nseq=0083 service=auth route=/v1/catalog status=200 tenant=tenant-14\nseq=0084 service=api.east route=/metrics status=200 tenant=tenant-15\nseq=0085 service=api-west route=/health status=200 tenant=tenant-16\nseq=0086 service=worker route=/v1/orders status=502 tenant=tenant-17\nseq=0087 service=auth route=/v1/customers status=200 tenant=tenant-18\nseq=0088 service=api.east route=/v1/catalog status=200 tenant=tenant-19\nseq=0089 service=api-west route=/metrics status=200 tenant=tenant-20\nseq=0090 service=worker route=/health status=200 tenant=tenant-21\nseq=0091 service=auth route=/v1/orders status=200 tenant=tenant-22\nseq=0092 service=api.east route=/v1/customers status=200 tenant=tenant-00\nseq=0093 service=api-west route=/v1/catalog status=200 tenant=tenant-01\nseq=0094 service=worker route=/metrics status=200 tenant=tenant-02\nseq=0095 service=auth route=/health status=404 tenant=tenant-03\nseq=0096 service=api.east route=/v1/orders status=200 tenant=tenant-04\nseq=0097 service=api-west route=/v1/customers status=200 tenant=tenant-05\nseq=0098 service=worker route=/v1/catalog status=200 tenant=tenant-06\nseq=0099 service=auth route=/metrics status=200 tenant=tenant-07\nseq=0100 service=api.east route=/health status=200 tenant=tenant-08\nseq=0101 service=api-west route=/v1/orders status=200 tenant=tenant-09\nseq=0102 service=worker route=/v1/customers status=200 tenant=tenant-10\nseq=0103 service=auth route=/v1/catalog status=200 tenant=tenant-11\nseq=0104 service=api.east route=/metrics status=200 tenant=tenant-12\nseq=0105 service=api-west route=/health status=200 tenant=tenant-13\nseq=0106 service=worker route=/v1/orders status=200 tenant=tenant-14\nseq=0107 service=auth route=/v1/customers status=200 tenant=tenant-15\nseq=0108 service=api.east route=/v1/catalog status=200 tenant=tenant-16\nseq=0109 service=api-west route=/metrics status=200 tenant=tenant-17\nseq=0110 service=worker route=/health status=200 tenant=tenant-18\nseq=0111 service=auth route=/v1/orders status=503 tenant=tenant-19\nseq=0112 service=api.east route=/v1/customers status=200 tenant=tenant-20\nseq=0113 service=api-west route=/v1/catalog status=200 tenant=tenant-21\nseq=0114 service=worker route=/metrics status=404 tenant=tenant-22\nseq=0115 service=auth route=/health status=200 tenant=tenant-00\nseq=0116 service=api.east route=/v1/orders status=200 tenant=tenant-01\nseq=0117 service=api-west route=/v1/customers status=200 tenant=tenant-02\nseq=0118 service=apiXeast route=/v1/catalog status=200 tenant=tenant-03\nseq=0119 service=auth route=/metrics status=200 tenant=tenant-04\nseq=0120 service=api.east route=/health status=200 tenant=tenant-05\nseq=0121 service=api-west route=/v1/orders status=200 tenant=tenant-06\nseq=0122 service=worker route=/v1/customers status=200 tenant=tenant-07\nseq=0123 service=auth route=/v1/catalog status=200 tenant=tenant-08\nseq=0124 service=api.east route=/metrics status=200 tenant=tenant-09\nseq=0125 service=api-west route=/health status=200 tenant=tenant-10\nseq=0126 service=worker route=/v1/orders status=200 tenant=tenant-11\nseq=0127 service=auth route=/v1/customers status=200 tenant=tenant-12\nseq=0128 service=api.east route=/v1/catalog status=200 tenant=tenant-13\nseq=0129 service=api-west route=/metrics status=502 tenant=tenant-14\nseq=0130 service=worker route=/health status=200 tenant=tenant-15\nseq=0131 service=auth route=/v1/orders status=200 tenant=tenant-16\nseq=0132 service=api.east route=/v1/customers status=200 tenant=tenant-17\nseq=0133 service=api-west route=/v1/catalog status=404 tenant=tenant-18\nseq=0134 service=worker route=/metrics status=200 tenant=tenant-19\nseq=0135 service=auth route=/health status=200 tenant=tenant-20\nseq=0136 service=api.east route=/v1/orders status=200 tenant=tenant-21\nseq=0137 service=api-west route=/v1/customers status=200 tenant=tenant-22\nseq=0138 service=worker route=/v1/catalog status=200 tenant=tenant-00\nseq=0139 service=auth route=/metrics status=200 tenant=tenant-01\nseq=0140 service=api.east route=/health status=200 tenant=tenant-02\nseq=0141 service=api-west route=/v1/orders status=200 tenant=tenant-03\nseq=0142 service=worker route=/v1/customers status=200 tenant=tenant-04\nseq=0143 service=auth route=/v1/catalog status=200 tenant=tenant-05\nseq=0144 service=api.east route=/metrics status=200 tenant=tenant-06\nseq=0145 service=api-west route=/health status=200 tenant=tenant-07\nseq=0146 service=worker route=/v1/orders status=200 tenant=tenant-08\nseq=0147 service=auth route=/v1/customers status=200 tenant=tenant-09\nseq=0148 service=api.east route=/v1/catalog status=503 tenant=tenant-10\nseq=0149 service=api-west route=/metrics status=200 tenant=tenant-11\nseq=0150 service=worker route=/health status=200 tenant=tenant-12\nseq=0151 service=auth route=/v1/orders status=200 tenant=tenant-13\nseq=0152 service=api.east route=/v1/customers status=404 tenant=tenant-14\nseq=0153 service=api-west route=/v1/catalog status=200 tenant=tenant-15\nseq=0154 service=worker route=/metrics status=200 tenant=tenant-16\nseq=0155 service=auth route=/health status=200 tenant=tenant-17\nseq=0156 service=api.east route=/v1/orders status=200 tenant=tenant-18\nseq=0157 service=api-west route=/v1/customers status=200 tenant=tenant-19\nseq=0158 service=worker route=/v1/catalog status=200 tenant=tenant-20\nseq=0159 service=auth route=/metrics status=200 tenant=tenant-21\nseq=0160 service=api.east route=/health status=200 tenant=tenant-22\nseq=0161 service=api-west route=/v1/orders status=200 tenant=tenant-00\nseq=0162 service=worker route=/v1/customers status=200 tenant=tenant-01\nseq=0163 service=auth route=/v1/catalog status=200 tenant=tenant-02\nseq=0164 service=api.east route=/metrics status=200 tenant=tenant-03\nseq=0165 service=api-west route=/health status=200 tenant=tenant-04\nseq=0166 service=worker route=/v1/orders status=200 tenant=tenant-05\nseq=0167 service=auth route=/v1/customers status=200 tenant=tenant-06\nseq=0168 service=api.east route=/v1/catalog status=200 tenant=tenant-07\nseq=0169 service=api-west route=/metrics status=200 tenant=tenant-08\nseq=0170 service=worker route=/health status=200 tenant=tenant-09\nseq=0171 service=auth route=/v1/orders status=404 tenant=tenant-10\nseq=0172 service=api.east route=/v1/customers status=502 tenant=tenant-11\nseq=0173 service=api-west route=/v1/catalog status=200 tenant=tenant-12\nseq=0174 service=worker route=/metrics status=200 tenant=tenant-13\nseq=0175 service=auth route=/health status=200 tenant=tenant-14\nseq=0176 service=api.east route=/v1/orders status=200 tenant=tenant-15\nseq=0177 service=apiXeast route=/v1/customers status=200 tenant=tenant-16\nseq=0178 service=worker route=/v1/catalog status=200 tenant=tenant-17\nseq=0179 service=auth route=/metrics status=200 tenant=tenant-18\nseq=0180 service=api.east route=/health status=200 tenant=tenant-19\nseq=0181 service=api-west route=/v1/orders status=200 tenant=tenant-20\nseq=0182 service=worker route=/v1/customers status=200 tenant=tenant-21\nseq=0183 service=auth route=/v1/catalog status=200 tenant=tenant-22\nseq=0184 service=api.east route=/metrics status=200 tenant=tenant-00\nseq=0185 service=api-west route=/health status=503 tenant=tenant-01\nseq=0186 service=worker route=/v1/orders status=200 tenant=tenant-02\nseq=0187 service=auth route=/v1/customers status=200 tenant=tenant-03\nseq=0188 service=api.east route=/v1/catalog status=200 tenant=tenant-04\nseq=0189 service=api-west route=/metrics status=200 tenant=tenant-05\nseq=0190 service=worker route=/health status=404 tenant=tenant-06\nseq=0191 service=auth route=/v1/orders status=200 tenant=tenant-07\nseq=0192 service=api.east route=/v1/customers status=200 tenant=tenant-08\nseq=0193 service=api-west route=/v1/catalog status=200 tenant=tenant-09\nseq=0194 service=worker route=/metrics status=200 tenant=tenant-10\nseq=0195 service=auth route=/health status=200 tenant=tenant-11\nseq=0196 service=api.east route=/v1/orders status=200 tenant=tenant-12\nseq=0197 service=api-west route=/v1/customers status=200 tenant=tenant-13\nseq=0198 service=worker route=/v1/catalog status=200 tenant=tenant-14\nseq=0199 service=auth route=/metrics status=200 tenant=tenant-15\nseq=0200 service=api.east route=/health status=200 tenant=tenant-16\nseq=0201 service=api-west route=/v1/orders status=200 tenant=tenant-17\nseq=0202 service=worker route=/v1/customers status=200 tenant=tenant-18\nseq=0203 service=auth route=/v1/catalog status=200 tenant=tenant-19\nseq=0204 service=api.east route=/metrics status=200 tenant=tenant-20\nseq=0205 service=api-west route=/health status=200 tenant=tenant-21\nseq=0206 service=worker route=/v1/orders status=200 tenant=tenant-22\nseq=0207 service=auth route=/v1/customers status=200 tenant=tenant-00\nseq=0208 service=api.east route=/v1/catalog status=200 tenant=tenant-01\nseq=0209 service=api-west route=/metrics status=404 tenant=tenant-02\nseq=0210 service=worker route=/health status=200 tenant=tenant-03\nseq=0211 service=auth route=/v1/orders status=200 tenant=tenant-04\nseq=0212 service=api.east route=/v1/customers status=200 tenant=tenant-05\nseq=0213 service=api-west route=/v1/catalog status=200 tenant=tenant-06\nseq=0214 service=worker route=/metrics status=200 tenant=tenant-07\nseq=0215 service=auth route=/health status=502 tenant=tenant-08\nseq=0216 service=api.east route=/v1/orders status=200 tenant=tenant-09\nseq=0217 service=api-west route=/v1/customers status=200 tenant=tenant-10\nseq=0218 service=worker route=/v1/catalog status=200 tenant=tenant-11\nseq=0219 service=auth route=/metrics status=200 tenant=tenant-12\nseq=0220 service=api.east route=/health status=200 tenant=tenant-13\nseq=0221 service=api-west route=/v1/orders status=200 tenant=tenant-14\nseq=0222 service=worker route=/v1/customers status=503 tenant=tenant-15\nseq=0223 service=auth route=/v1/catalog status=200 tenant=tenant-16\nseq=0224 service=api.east route=/metrics status=200 tenant=tenant-17\nseq=0225 service=api-west route=/health status=200 tenant=tenant-18\nseq=0226 service=worker route=/v1/orders status=200 tenant=tenant-19\nseq=0227 service=auth route=/v1/customers status=200 tenant=tenant-20\nseq=0228 service=api.east route=/v1/catalog status=404 tenant=tenant-21\nseq=0229 service=api-west route=/metrics status=200 tenant=tenant-22\nseq=0230 service=worker route=/health status=200 tenant=tenant-00\nseq=0231 service=auth route=/v1/orders status=200 tenant=tenant-01\nseq=0232 service=api.east route=/v1/customers status=200 tenant=tenant-02\nseq=0233 service=api-west route=/v1/catalog status=200 tenant=tenant-03\nseq=0234 service=worker route=/metrics status=200 tenant=tenant-04\nseq=0235 service=auth route=/health status=200 tenant=tenant-05\nseq=0236 service=apiXeast route=/v1/orders status=502 tenant=tenant-06\nseq=0237 service=api-west route=/v1/customers status=200 tenant=tenant-07\nseq=0238 service=worker route=/v1/catalog status=200 tenant=tenant-08\nseq=0239 service=auth route=/metrics status=200 tenant=tenant-09\nseq=0240 service=api.east route=/health status=200 tenant=tenant-10\nseq=0241 service=api-west route=/v1/orders status=200 tenant=tenant-11\nseq=0242 service=worker route=/v1/customers status=200 tenant=tenant-12\nseq=0243 service=auth route=/v1/catalog status=200 tenant=tenant-13\nseq=0244 service=api.east route=/metrics status=200 tenant=tenant-14\nseq=0245 service=api-west route=/health status=200 tenant=tenant-15\nseq=0246 service=worker route=/v1/orders status=200 tenant=tenant-16\nseq=0247 service=auth route=/v1/customers status=404 tenant=tenant-17\nseq=0248 service=api.east route=/v1/catalog status=200 tenant=tenant-18\nseq=0249 service=api-west route=/metrics status=200 tenant=tenant-19\nseq=0250 service=worker route=/health status=200 tenant=tenant-20\nseq=0251 service=auth route=/v1/orders status=200 tenant=tenant-21\nseq=0252 service=api.east route=/v1/customers status=200 tenant=tenant-22\nseq=0253 service=api-west route=/v1/catalog status=200 tenant=tenant-00\nseq=0254 service=worker route=/metrics status=200 tenant=tenant-01\nseq=0255 service=auth route=/health status=200 tenant=tenant-02\nseq=0256 service=api.east route=/v1/orders status=200 tenant=tenant-03\nseq=0257 service=api-west route=/v1/customers status=200 tenant=tenant-04\nseq=0258 service=worker route=/v1/catalog status=502 tenant=tenant-05\nseq=0259 service=auth route=/metrics status=503 tenant=tenant-06\nseq=0260 service=api.east route=/health status=200 tenant=tenant-07\nseq=0261 service=api-west route=/v1/orders status=200 tenant=tenant-08\nseq=0262 service=worker route=/v1/customers status=200 tenant=tenant-09\nseq=0263 service=auth route=/v1/catalog status=200 tenant=tenant-10\nseq=0264 service=api.east route=/metrics status=200 tenant=tenant-11\nseq=0265 service=api-west route=/health status=200 tenant=tenant-12\nseq=0266 service=worker route=/v1/orders status=404 tenant=tenant-13\nseq=0267 service=auth route=/v1/customers status=200 tenant=tenant-14\nseq=0268 service=api.east route=/v1/catalog status=200 tenant=tenant-15\nseq=0269 service=api-west route=/metrics status=200 tenant=tenant-16\nseq=0270 service=worker route=/health status=200 tenant=tenant-17\nseq=0271 service=auth route=/v1/orders status=200 tenant=tenant-18\nseq=0272 service=api.east route=/v1/customers status=200 tenant=tenant-19\nseq=0273 service=api-west route=/v1/catalog status=200 tenant=tenant-20\nseq=0274 service=worker route=/metrics status=200 tenant=tenant-21\nseq=0275 service=auth route=/health status=200 tenant=tenant-22\nseq=0276 service=api.east route=/v1/orders status=200 tenant=tenant-00\nseq=0277 service=api-west route=/v1/customers status=200 tenant=tenant-01\nseq=0278 service=worker route=/v1/catalog status=200 tenant=tenant-02\nseq=0279 service=auth route=/metrics status=200 tenant=tenant-03\nseq=0280 service=api.east route=/health status=200 tenant=tenant-04\nseq=0281 service=api-west route=/v1/orders status=200 tenant=tenant-05\nseq=0282 service=worker route=/v1/customers status=200 tenant=tenant-06\nseq=0283 service=auth route=/v1/catalog status=200 tenant=tenant-07\nseq=0284 service=api.east route=/metrics status=200 tenant=tenant-08\nseq=0285 service=api-west route=/health status=404 tenant=tenant-09\nseq=0286 service=worker route=/v1/orders status=200 tenant=tenant-10\nseq=0287 service=auth route=/v1/customers status=200 tenant=tenant-11\nseq=0288 service=api.east route=/v1/catalog status=200 tenant=tenant-12\nseq=0289 service=api-west route=/metrics status=200 tenant=tenant-13\nseq=0290 service=worker route=/health status=200 tenant=tenant-14\nseq=0291 service=auth route=/v1/orders status=200 tenant=tenant-15\nseq=0292 service=api.east route=/v1/customers status=200 tenant=tenant-16\nseq=0293 service=api-west route=/v1/catalog status=200 tenant=tenant-17\nseq=0294 service=worker route=/metrics status=200 tenant=tenant-18\nseq=0295 service=apiXeast route=/health status=200 tenant=tenant-19\nseq=0296 service=api.east route=/v1/orders status=503 tenant=tenant-20\nseq=0297 service=api-west route=/v1/customers status=200 tenant=tenant-21\nseq=0298 service=worker route=/v1/catalog status=200 tenant=tenant-22\nseq=0299 service=auth route=/metrics status=200 tenant=tenant-00\nseq=0300 service=api.east route=/health status=200 tenant=tenant-01\nseq=0301 service=api-west route=/v1/orders status=502 tenant=tenant-02\nseq=0302 service=worker route=/v1/customers status=200 tenant=tenant-03\nseq=0303 service=auth route=/v1/catalog status=200 tenant=tenant-04\nseq=0304 service=api.east route=/metrics status=404 tenant=tenant-05\nseq=0305 service=api-west route=/health status=200 tenant=tenant-06\nseq=0306 service=worker route=/v1/orders status=200 tenant=tenant-07\nseq=0307 service=auth route=/v1/customers status=200 tenant=tenant-08\nseq=0308 service=api.east route=/v1/catalog status=200 tenant=tenant-09\nseq=0309 service=api-west route=/metrics status=200 tenant=tenant-10\nseq=0310 service=worker route=/health status=200 tenant=tenant-11\nseq=0311 service=auth route=/v1/orders status=200 tenant=tenant-12\nseq=0312 service=api.east route=/v1/customers status=200 tenant=tenant-13\nseq=0313 service=api-west route=/v1/catalog status=200 tenant=tenant-14\nseq=0314 service=worker route=/metrics status=200 tenant=tenant-15\nseq=0315 service=auth route=/health status=200 tenant=tenant-16\nseq=0316 service=api.east route=/v1/orders status=200 tenant=tenant-17\nseq=0317 service=api-west route=/v1/customers status=200 tenant=tenant-18\nseq=0318 service=worker route=/v1/catalog status=200 tenant=tenant-19\nseq=0319 service=auth route=/metrics status=200 tenant=tenant-20\nseq=0320 service=api.east route=/health status=200 tenant=tenant-21\nseq=0321 service=api-west route=/v1/orders status=200 tenant=tenant-22\nseq=0322 service=worker route=/v1/customers status=200 tenant=tenant-00\nseq=0323 service=auth route=/v1/catalog status=404 tenant=tenant-01\nseq=0324 service=api.east route=/metrics status=200 tenant=tenant-02\nseq=0325 service=api-west route=/health status=200 tenant=tenant-03\nseq=0326 service=worker route=/v1/orders status=200 tenant=tenant-04\nseq=0327 service=auth route=/v1/customers status=200 tenant=tenant-05\nseq=0328 service=api.east route=/v1/catalog status=200 tenant=tenant-06\nseq=0329 service=api-west route=/metrics status=200 tenant=tenant-07\nseq=0330 service=worker route=/health status=200 tenant=tenant-08\nseq=0331 service=auth route=/v1/orders status=200 tenant=tenant-09\nseq=0332 service=api.east route=/v1/customers status=200 tenant=tenant-10\nseq=0333 service=api-west route=/v1/catalog status=503 tenant=tenant-11\nseq=0334 service=worker route=/metrics status=200 tenant=tenant-12\nseq=0335 service=auth route=/health status=200 tenant=tenant-13\nseq=0336 service=api.east route=/v1/orders status=200 tenant=tenant-14\nseq=0337 service=api-west route=/v1/customers status=200 tenant=tenant-15\nseq=0338 service=worker route=/v1/catalog status=200 tenant=tenant-16\nseq=0339 service=auth route=/metrics status=200 tenant=tenant-17\nseq=0340 service=api.east route=/health status=200 tenant=tenant-18\nseq=0341 service=api-west route=/v1/orders status=200 tenant=tenant-19\nseq=0342 service=worker route=/v1/customers status=404 tenant=tenant-20\nseq=0343 service=auth route=/v1/catalog status=200 tenant=tenant-21\nseq=0344 service=api.east route=/metrics status=502 tenant=tenant-22\nseq=0345 service=api-west route=/health status=200 tenant=tenant-00\nseq=0346 service=worker route=/v1/orders status=200 tenant=tenant-01\nseq=0347 service=auth route=/v1/customers status=200 tenant=tenant-02\nseq=0348 service=api.east route=/v1/catalog status=200 tenant=tenant-03\nseq=0349 service=api-west route=/metrics status=200 tenant=tenant-04\nseq=0350 service=worker route=/health status=200 tenant=tenant-05\nseq=0351 service=auth route=/v1/orders status=200 tenant=tenant-06\nseq=0352 service=api.east route=/v1/customers status=200 tenant=tenant-07\nseq=0353 service=api-west route=/v1/catalog status=200 tenant=tenant-08\nseq=0354 service=apiXeast route=/metrics status=200 tenant=tenant-09\nseq=0355 service=auth route=/health status=200 tenant=tenant-10\nseq=0356 service=api.east route=/v1/orders status=200 tenant=tenant-11\nseq=0357 service=api-west route=/v1/customers status=200 tenant=tenant-12\nseq=0358 service=worker route=/v1/catalog status=200 tenant=tenant-13\nseq=0359 service=auth route=/metrics status=200 tenant=tenant-14\nseq=0360 service=api.east route=/health status=200 tenant=tenant-15\nseq=0361 service=api-west route=/v1/orders status=404 tenant=tenant-16\nseq=0362 service=worker route=/v1/customers status=200 tenant=tenant-17\nseq=0363 service=auth route=/v1/catalog status=200 tenant=tenant-18\nseq=0364 service=api.east route=/metrics status=200 tenant=tenant-19\nseq=0365 service=api-west route=/health status=200 tenant=tenant-20\nseq=0366 service=worker route=/v1/orders status=200 tenant=tenant-21\nseq=0367 service=auth route=/v1/customers status=200 tenant=tenant-22\nseq=0368 service=api.east route=/v1/catalog status=200 tenant=tenant-00\nseq=0369 service=api-west route=/metrics status=200 tenant=tenant-01\nseq=0370 service=worker route=/health status=503 tenant=tenant-02\nseq=0371 service=auth route=/v1/orders status=200 tenant=tenant-03\nseq=0372 service=api.east route=/v1/customers status=200 tenant=tenant-04\nseq=0373 service=api-west route=/v1/catalog status=200 tenant=tenant-05\nseq=0374 service=worker route=/metrics status=200 tenant=tenant-06\nseq=0375 service=auth route=/health status=200 tenant=tenant-07\nseq=0376 service=api.east route=/v1/orders status=200 tenant=tenant-08\nseq=0377 service=api-west route=/v1/customers status=200 tenant=tenant-09\nseq=0378 service=worker route=/v1/catalog status=200 tenant=tenant-10\nseq=0379 service=auth route=/metrics status=200 tenant=tenant-11\nseq=0380 service=api.east route=/health status=404 tenant=tenant-12\nseq=0381 service=api-west route=/v1/orders status=200 tenant=tenant-13\nseq=0382 service=worker route=/v1/customers status=200 tenant=tenant-14\nseq=0383 service=auth route=/v1/catalog status=200 tenant=tenant-15\nseq=0384 service=api.east route=/metrics status=200 tenant=tenant-16\nseq=0385 service=api-west route=/health status=200 tenant=tenant-17\nseq=0386 service=worker route=/v1/orders status=200 tenant=tenant-18\nseq=0387 service=auth route=/v1/customers status=502 tenant=tenant-19\nseq=0388 service=api.east route=/v1/catalog status=200 tenant=tenant-20\nseq=0389 service=api-west route=/metrics status=200 tenant=tenant-21\nseq=0390 service=worker route=/health status=200 tenant=tenant-22\nseq=0391 service=auth route=/v1/orders status=200 tenant=tenant-00\nseq=0392 service=api.east route=/v1/customers status=200 tenant=tenant-01\nseq=0393 service=api-west route=/v1/catalog status=200 tenant=tenant-02\nseq=0394 service=worker route=/metrics status=200 tenant=tenant-03\nseq=0395 service=auth route=/health status=200 tenant=tenant-04\nseq=0396 service=api.east route=/v1/orders status=200 tenant=tenant-05\nseq=0397 service=api-west route=/v1/customers status=200 tenant=tenant-06\nseq=0398 service=worker route=/v1/catalog status=200 tenant=tenant-07\nseq=0399 service=auth route=/metrics status=404 tenant=tenant-08\nseq=0400 service=api.east route=/health status=200 tenant=tenant-09\nseq=0401 service=api-west route=/v1/orders status=200 tenant=tenant-10\nseq=0402 service=worker route=/v1/customers status=200 tenant=tenant-11\nseq=0403 service=auth route=/v1/catalog status=200 tenant=tenant-12\nseq=0404 service=api.east route=/metrics status=200 tenant=tenant-13\nseq=0405 service=api-west route=/health status=200 tenant=tenant-14\nseq=0406 service=worker route=/v1/orders status=200 tenant=tenant-15\nseq=0407 service=auth route=/v1/customers status=503 tenant=tenant-16\nseq=0408 service=api.east route=/v1/catalog status=200 tenant=tenant-17\nseq=0409 service=api-west route=/metrics status=200 tenant=tenant-18\nseq=0410 service=worker route=/health status=200 tenant=tenant-19\nseq=0411 service=auth route=/v1/orders status=200 tenant=tenant-20\nseq=0412 service=api.east route=/v1/customers status=200 tenant=tenant-21\nseq=0413 service=apiXeast route=/v1/catalog status=200 tenant=tenant-22\nseq=0414 service=worker route=/metrics status=200 tenant=tenant-00\nseq=0415 service=auth route=/health status=200 tenant=tenant-01\nseq=0416 service=api.east route=/v1/orders status=200 tenant=tenant-02\nseq=0417 service=api-west route=/v1/customers status=200 tenant=tenant-03\nseq=0418 service=worker route=/v1/catalog status=404 tenant=tenant-04\nseq=0419 service=auth route=/metrics status=200 tenant=tenant-05\nseq=0420 service=api.east route=/health status=200 tenant=tenant-06\nseq=0421 service=api-west route=/v1/orders status=200 tenant=tenant-07\nseq=0422 service=worker route=/v1/customers status=200 tenant=tenant-08\nseq=0423 service=auth route=/v1/catalog status=200 tenant=tenant-09\nseq=0424 service=api.east route=/metrics status=200 tenant=tenant-10\nseq=0425 service=api-west route=/health status=200 tenant=tenant-11\nseq=0426 service=worker route=/v1/orders status=200 tenant=tenant-12\nseq=0427 service=auth route=/v1/customers status=200 tenant=tenant-13\nseq=0428 service=api.east route=/v1/catalog status=200 tenant=tenant-14\nseq=0429 service=api-west route=/metrics status=200 tenant=tenant-15\nseq=0430 service=worker route=/health status=502 tenant=tenant-16\nseq=0431 service=auth route=/v1/orders status=200 tenant=tenant-17\nseq=0432 service=api.east route=/v1/customers status=200 tenant=tenant-18\nseq=0433 service=api-west route=/v1/catalog status=200 tenant=tenant-19\nseq=0434 service=worker route=/metrics status=200 tenant=tenant-20\nseq=0435 service=auth route=/health status=200 tenant=tenant-21\nseq=0436 service=api.east route=/v1/orders status=200 tenant=tenant-22\nseq=0437 service=api-west route=/v1/customers status=404 tenant=tenant-00\nseq=0438 service=worker route=/v1/catalog status=200 tenant=tenant-01\nseq=0439 service=auth route=/metrics status=200 tenant=tenant-02\nseq=0440 service=api.east route=/health status=200 tenant=tenant-03\nseq=0441 service=api-west route=/v1/orders status=200 tenant=tenant-04\nseq=0442 service=worker route=/v1/customers status=200 tenant=tenant-05\nseq=0443 service=auth route=/v1/catalog status=200 tenant=tenant-06\nseq=0444 service=api.east route=/metrics status=503 tenant=tenant-07\nseq=0445 service=api-west route=/health status=200 tenant=tenant-08\nseq=0446 service=worker route=/v1/orders status=200 tenant=tenant-09\nseq=0447 service=auth route=/v1/customers status=200 tenant=tenant-10\nseq=0448 service=api.east route=/v1/catalog status=200 tenant=tenant-11\nseq=0449 service=api-west route=/metrics status=200 tenant=tenant-12\nseq=0450 service=worker route=/health status=200 tenant=tenant-13\nseq=0451 service=auth route=/v1/orders status=200 tenant=tenant-14\nseq=0452 service=api.east route=/v1/customers status=200 tenant=tenant-15\nseq=0453 service=api-west route=/v1/catalog status=200 tenant=tenant-16\nseq=0454 service=worker route=/metrics status=200 tenant=tenant-17\nseq=0455 service=auth route=/health status=200 tenant=tenant-18\nseq=0456 service=api.east route=/v1/orders status=404 tenant=tenant-19\nseq=0457 service=api-west route=/v1/customers status=200 tenant=tenant-20\nseq=0458 service=worker route=/v1/catalog status=200 tenant=tenant-21\nseq=0459 service=auth route=/metrics status=200 tenant=tenant-22\nseq=0460 service=api.east route=/health status=200 tenant=tenant-00\nseq=0461 service=api-west route=/v1/orders status=200 tenant=tenant-01\nseq=0462 service=worker route=/v1/customers status=200 tenant=tenant-02\nseq=0463 service=auth route=/v1/catalog status=200 tenant=tenant-03\nseq=0464 service=api.east route=/metrics status=200 tenant=tenant-04\nseq=0465 service=api-west route=/health status=200 tenant=tenant-05\nseq=0466 service=worker route=/v1/orders status=200 tenant=tenant-06\nseq=0467 service=auth route=/v1/customers status=200 tenant=tenant-07\nseq=0468 service=api.east route=/v1/catalog status=200 tenant=tenant-08\nseq=0469 service=api-west route=/metrics status=200 tenant=tenant-09\nseq=0470 service=worker route=/health status=200 tenant=tenant-10\nseq=0471 service=auth route=/v1/orders status=200 tenant=tenant-11\nseq=0472 service=apiXeast route=/v1/customers status=503 tenant=tenant-12\nseq=0473 service=api-west route=/v1/catalog status=502 tenant=tenant-13\nseq=0474 service=worker route=/metrics status=200 tenant=tenant-14\nseq=0475 service=auth route=/health status=404 tenant=tenant-15\nseq=0476 service=api.east route=/v1/orders status=200 tenant=tenant-16\nseq=0477 service=api-west route=/v1/customers status=200 tenant=tenant-17\nseq=0478 service=worker route=/v1/catalog status=200 tenant=tenant-18\nseq=0479 service=auth route=/metrics status=200 tenant=tenant-19\nseq=0480 service=api.east route=/health status=200 tenant=tenant-20\nseq=0481 service=api-west route=/v1/orders status=503 tenant=tenant-21\nseq=0482 service=worker route=/v1/customers status=200 tenant=tenant-22\nseq=0483 service=auth route=/v1/catalog status=200 tenant=tenant-00\nseq=0484 service=api.east route=/metrics status=200 tenant=tenant-01\nseq=0485 service=api-west route=/health status=200 tenant=tenant-02\nseq=0486 service=worker route=/v1/orders status=200 tenant=tenant-03\nseq=0487 service=auth route=/v1/customers status=200 tenant=tenant-04\nseq=0488 service=api.east route=/v1/catalog status=200 tenant=tenant-05\nseq=0489 service=api-west route=/metrics status=200 tenant=tenant-06\nseq=0490 service=worker route=/health status=200 tenant=tenant-07\nseq=0491 service=auth route=/v1/orders status=200 tenant=tenant-08\nseq=0492 service=api.east route=/v1/customers status=200 tenant=tenant-09\nseq=0493 service=api-west route=/v1/catalog status=200 tenant=tenant-10\nseq=0494 service=worker route=/metrics status=404 tenant=tenant-11\nseq=0495 service=auth route=/health status=200 tenant=tenant-12\nseq=0496 service=api.east route=/v1/orders status=200 tenant=tenant-13\nseq=0497 service=api-west route=/v1/customers status=200 tenant=tenant-14\nseq=0498 service=worker route=/v1/catalog status=200 tenant=tenant-15\nseq=0499 service=auth route=/metrics status=200 tenant=tenant-16\nseq=0500 service=api.east route=/health status=200 tenant=tenant-17\nseq=0501 service=api-west route=/v1/orders status=200 tenant=tenant-18\nseq=0502 service=worker route=/v1/customers status=200 tenant=tenant-19\nseq=0503 service=auth route=/v1/catalog status=200 tenant=tenant-20\nseq=0504 service=api.east route=/metrics status=200 tenant=tenant-21\nseq=0505 service=api-west route=/health status=200 tenant=tenant-22\nseq=0506 service=worker route=/v1/orders status=200 tenant=tenant-00\nseq=0507 service=auth route=/v1/customers status=200 tenant=tenant-01\nseq=0508 service=api.east route=/v1/catalog status=200 tenant=tenant-02\nseq=0509 service=api-west route=/metrics status=200 tenant=tenant-03\nseq=0510 service=worker route=/health status=200 tenant=tenant-04\nseq=0511 service=auth route=/v1/orders status=200 tenant=tenant-05\nseq=0512 service=api.east route=/v1/customers status=200 tenant=tenant-06\nseq=0513 service=api-west route=/v1/catalog status=404 tenant=tenant-07\nseq=0514 service=worker route=/metrics status=200 tenant=tenant-08\nseq=0515 service=auth route=/health status=200 tenant=tenant-09\nseq=0516 service=api.east route=/v1/orders status=502 tenant=tenant-10\nseq=0517 service=api-west route=/v1/customers status=200 tenant=tenant-11\nseq=0518 service=worker route=/v1/catalog status=503 tenant=tenant-12\nseq=0519 service=auth route=/metrics status=200 tenant=tenant-13\nseq=0520 service=api.east route=/health status=200 tenant=tenant-14\nseq=0521 service=api-west route=/v1/orders status=200 tenant=tenant-15\nseq=0522 service=worker route=/v1/customers status=200 tenant=tenant-16\nseq=0523 service=auth route=/v1/catalog status=200 tenant=tenant-17\nseq=0524 service=api.east route=/metrics status=200 tenant=tenant-18\nseq=0525 service=api-west route=/health status=200 tenant=tenant-19\nseq=0526 service=worker route=/v1/orders status=200 tenant=tenant-20\nseq=0527 service=auth route=/v1/customers status=200 tenant=tenant-21\nseq=0528 service=api.east route=/v1/catalog status=200 tenant=tenant-22\nseq=0529 service=api-west route=/metrics status=200 tenant=tenant-00\nseq=0530 service=worker route=/health status=200 tenant=tenant-01\nseq=0531 service=apiXeast route=/v1/orders status=200 tenant=tenant-02\nseq=0532 service=api.east route=/v1/customers status=404 tenant=tenant-03\nseq=0533 service=api-west route=/v1/catalog status=200 tenant=tenant-04\nseq=0534 service=worker route=/metrics status=200 tenant=tenant-05\nseq=0535 service=auth route=/health status=200 tenant=tenant-06\nseq=0536 service=api.east route=/v1/orders status=200 tenant=tenant-07\nseq=0537 service=api-west route=/v1/customers status=200 tenant=tenant-08\nseq=0538 service=worker route=/v1/catalog status=200 tenant=tenant-09\nseq=0539 service=auth route=/metrics status=200 tenant=tenant-10\nseq=0540 service=api.east route=/health status=200 tenant=tenant-11\nseq=0541 service=api-west route=/v1/orders status=200 tenant=tenant-12\nseq=0542 service=worker route=/v1/customers status=200 tenant=tenant-13\nseq=0543 service=auth route=/v1/catalog status=200 tenant=tenant-14\nseq=0544 service=api.east route=/metrics status=200 tenant=tenant-15\nseq=0545 service=api-west route=/health status=200 tenant=tenant-16\nseq=0546 service=worker route=/v1/orders status=200 tenant=tenant-17\nseq=0547 service=auth route=/v1/customers status=200 tenant=tenant-18\nseq=0548 service=api.east route=/v1/catalog status=200 tenant=tenant-19\nseq=0549 service=api-west route=/metrics status=200 tenant=tenant-20\nseq=0550 service=worker route=/health status=200 tenant=tenant-21\nseq=0551 service=auth route=/v1/orders status=404 tenant=tenant-22\nseq=0552 service=api.east route=/v1/customers status=200 tenant=tenant-00\nseq=0553 service=api-west route=/v1/catalog status=200 tenant=tenant-01\nseq=0554 service=worker route=/metrics status=200 tenant=tenant-02\nseq=0555 service=auth route=/health status=503 tenant=tenant-03\nseq=0556 service=api.east route=/v1/orders status=200 tenant=tenant-04\nseq=0557 service=api-west route=/v1/customers status=200 tenant=tenant-05\nseq=0558 service=worker route=/v1/catalog status=200 tenant=tenant-06\nseq=0559 service=auth route=/metrics status=502 tenant=tenant-07\nseq=0560 service=api.east route=/health status=200 tenant=tenant-08\nseq=0561 service=api-west route=/v1/orders status=200 tenant=tenant-09\nseq=0562 service=worker route=/v1/customers status=200 tenant=tenant-10\nseq=0563 service=auth route=/v1/catalog status=200 tenant=tenant-11\nseq=0564 service=api.east route=/metrics status=200 tenant=tenant-12\nseq=0565 service=api-west route=/health status=200 tenant=tenant-13\nseq=0566 service=worker route=/v1/orders status=200 tenant=tenant-14\nseq=0567 service=auth route=/v1/customers status=200 tenant=tenant-15\nseq=0568 service=api.east route=/v1/catalog status=200 tenant=tenant-16\nseq=0569 service=api-west route=/metrics status=200 tenant=tenant-17\nseq=0570 service=worker route=/health status=404 tenant=tenant-18\nseq=0571 service=auth route=/v1/orders status=200 tenant=tenant-19\nseq=0572 service=api.east route=/v1/customers status=200 tenant=tenant-20\nseq=0573 service=api-west route=/v1/catalog status=200 tenant=tenant-21\nseq=0574 service=worker route=/metrics status=200 tenant=tenant-22\nseq=0575 service=auth route=/health status=200 tenant=tenant-00\nseq=0576 service=api.east route=/v1/orders status=200 tenant=tenant-01\nseq=0577 service=api-west route=/v1/customers status=200 tenant=tenant-02\nseq=0578 service=worker route=/v1/catalog status=200 tenant=tenant-03\nseq=0579 service=auth route=/metrics status=200 tenant=tenant-04\nseq=0580 service=api.east route=/health status=200 tenant=tenant-05\nseq=0581 service=api-west route=/v1/orders status=200 tenant=tenant-06\nseq=0582 service=worker route=/v1/customers status=200 tenant=tenant-07\nseq=0583 service=auth route=/v1/catalog status=200 tenant=tenant-08\nseq=0584 service=api.east route=/metrics status=200 tenant=tenant-09\nseq=0585 service=api-west route=/health status=200 tenant=tenant-10\nseq=0586 service=worker route=/v1/orders status=200 tenant=tenant-11\nseq=0587 service=auth route=/v1/customers status=200 tenant=tenant-12\nseq=0588 service=api.east route=/v1/catalog status=200 tenant=tenant-13\nseq=0589 service=api-west route=/metrics status=404 tenant=tenant-14\nseq=0590 service=apiXeast route=/health status=200 tenant=tenant-15\nseq=0591 service=auth route=/v1/orders status=200 tenant=tenant-16\nseq=0592 service=api.east route=/v1/customers status=503 tenant=tenant-17\nseq=0593 service=api-west route=/v1/catalog status=200 tenant=tenant-18\nseq=0594 service=worker route=/metrics status=200 tenant=tenant-19\nseq=0595 service=auth route=/health status=200 tenant=tenant-20\nseq=0596 service=api.east route=/v1/orders status=200 tenant=tenant-21\nseq=0597 service=api-west route=/v1/customers status=200 tenant=tenant-22\nseq=0598 service=worker route=/v1/catalog status=200 tenant=tenant-00\nseq=0599 service=auth route=/metrics status=200 tenant=tenant-01\nseq=0600 service=api.east route=/health status=200 tenant=tenant-02\nseq=0601 service=api-west route=/v1/orders status=200 tenant=tenant-03\nseq=0602 service=worker route=/v1/customers status=502 tenant=tenant-04\nseq=0603 service=auth route=/v1/catalog status=200 tenant=tenant-05\nseq=0604 service=api.east route=/metrics status=200 tenant=tenant-06\nseq=0605 service=api-west route=/health status=200 tenant=tenant-07\nseq=0606 service=worker route=/v1/orders status=200 tenant=tenant-08\nseq=0607 service=auth route=/v1/customers status=200 tenant=tenant-09\nseq=0608 service=api.east route=/v1/catalog status=404 tenant=tenant-10\nseq=0609 service=api-west route=/metrics status=200 tenant=tenant-11\nseq=0610 service=worker route=/health status=200 tenant=tenant-12\nseq=0611 service=auth route=/v1/orders status=200 tenant=tenant-13\nseq=0612 service=api.east route=/v1/customers status=200 tenant=tenant-14\nseq=0613 service=api-west route=/v1/catalog status=200 tenant=tenant-15\nseq=0614 service=worker route=/metrics status=200 tenant=tenant-16\nseq=0615 service=auth route=/health status=200 tenant=tenant-17\nseq=0616 service=api.east route=/v1/orders status=200 tenant=tenant-18\nseq=0617 service=api-west route=/v1/customers status=200 tenant=tenant-19\nseq=0618 service=worker route=/v1/catalog status=200 tenant=tenant-20\nseq=0619 service=auth route=/metrics status=200 tenant=tenant-21\nseq=0620 service=api.east route=/health status=200 tenant=tenant-22\nseq=0621 service=api-west route=/v1/orders status=200 tenant=tenant-00\nseq=0622 service=worker route=/v1/customers status=200 tenant=tenant-01\nseq=0623 service=auth route=/v1/catalog status=200 tenant=tenant-02\nseq=0624 service=api.east route=/metrics status=200 tenant=tenant-03\nseq=0625 service=api-west route=/health status=200 tenant=tenant-04\nseq=0626 service=worker route=/v1/orders status=200 tenant=tenant-05\nseq=0627 service=auth route=/v1/customers status=404 tenant=tenant-06\nseq=0628 service=api.east route=/v1/catalog status=200 tenant=tenant-07\nseq=0629 service=api-west route=/metrics status=503 tenant=tenant-08\nseq=0630 service=worker route=/health status=200 tenant=tenant-09\nseq=0631 service=auth route=/v1/orders status=200 tenant=tenant-10\nseq=0632 service=api.east route=/v1/customers status=200 tenant=tenant-11\nseq=0633 service=api-west route=/v1/catalog status=200 tenant=tenant-12\nseq=0634 service=worker route=/metrics status=200 tenant=tenant-13\nseq=0635 service=auth route=/health status=200 tenant=tenant-14\nseq=0636 service=api.east route=/v1/orders status=200 tenant=tenant-15\nseq=0637 service=api-west route=/v1/customers status=200 tenant=tenant-16\nseq=0638 service=worker route=/v1/catalog status=200 tenant=tenant-17\nseq=0639 service=auth route=/metrics status=200 tenant=tenant-18\nseq=0640 service=api.east route=/health status=200 tenant=tenant-19\nseq=0641 service=api-west route=/v1/orders status=200 tenant=tenant-20\nseq=0642 service=worker route=/v1/customers status=200 tenant=tenant-21\nseq=0643 service=auth route=/v1/catalog status=200 tenant=tenant-22\nseq=0644 service=api.east route=/metrics status=200 tenant=tenant-00\nseq=0645 service=api-west route=/health status=502 tenant=tenant-01\nseq=0646 service=worker route=/v1/orders status=404 tenant=tenant-02\nseq=0647 service=auth route=/v1/customers status=200 tenant=tenant-03\nseq=0648 service=api.east route=/v1/catalog status=200 tenant=tenant-04\nseq=0649 service=apiXeast route=/metrics status=200 tenant=tenant-05\nseq=0650 service=worker route=/health status=200 tenant=tenant-06\nseq=0651 service=auth route=/v1/orders status=200 tenant=tenant-07\nseq=0652 service=api.east route=/v1/customers status=200 tenant=tenant-08\nseq=0653 service=api-west route=/v1/catalog status=200 tenant=tenant-09\nseq=0654 service=worker route=/metrics status=200 tenant=tenant-10\nseq=0655 service=auth route=/health status=200 tenant=tenant-11\nseq=0656 service=api.east route=/v1/orders status=200 tenant=tenant-12\nseq=0657 service=api-west route=/v1/customers status=200 tenant=tenant-13\nseq=0658 service=worker route=/v1/catalog status=200 tenant=tenant-14\nseq=0659 service=auth route=/metrics status=200 tenant=tenant-15\nseq=0660 service=api.east route=/health status=200 tenant=tenant-16\nseq=0661 service=api-west route=/v1/orders status=200 tenant=tenant-17\nseq=0662 service=worker route=/v1/customers status=200 tenant=tenant-18\nseq=0663 service=auth route=/v1/catalog status=200 tenant=tenant-19\nseq=0664 service=api.east route=/metrics status=200 tenant=tenant-20\nseq=0665 service=api-west route=/health status=404 tenant=tenant-21\nseq=0666 service=worker route=/v1/orders status=503 tenant=tenant-22\nseq=0667 service=auth route=/v1/customers status=200 tenant=tenant-00\nseq=0668 service=api.east route=/v1/catalog status=200 tenant=tenant-01\nseq=0669 service=api-west route=/metrics status=200 tenant=tenant-02\nseq=0670 service=worker route=/health status=200 tenant=tenant-03\nseq=0671 service=auth route=/v1/orders status=200 tenant=tenant-04\nseq=0672 service=api.east route=/v1/customers status=200 tenant=tenant-05\nseq=0673 service=api-west route=/v1/catalog status=200 tenant=tenant-06\nseq=0674 service=worker route=/metrics status=200 tenant=tenant-07\nseq=0675 service=auth route=/health status=200 tenant=tenant-08\nseq=0676 service=api.east route=/v1/orders status=200 tenant=tenant-09\nseq=0677 service=api-west route=/v1/customers status=200 tenant=tenant-10\nseq=0678 service=worker route=/v1/catalog status=200 tenant=tenant-11\nseq=0679 service=auth route=/metrics status=200 tenant=tenant-12\nseq=0680 service=api.east route=/health status=200 tenant=tenant-13\nseq=0681 service=api-west route=/v1/orders status=200 tenant=tenant-14\nseq=0682 service=worker route=/v1/customers status=200 tenant=tenant-15\nseq=0683 service=auth route=/v1/catalog status=200 tenant=tenant-16\nseq=0684 service=api.east route=/metrics status=404 tenant=tenant-17\nseq=0685 service=api-west route=/health status=200 tenant=tenant-18\nseq=0686 service=worker route=/v1/orders status=200 tenant=tenant-19\nseq=0687 service=auth route=/v1/customers status=200 tenant=tenant-20\nseq=0688 service=api.east route=/v1/catalog status=502 tenant=tenant-21\nseq=0689 service=api-west route=/metrics status=200 tenant=tenant-22\nseq=0690 service=worker route=/health status=200 tenant=tenant-00\nseq=0691 service=auth route=/v1/orders status=200 tenant=tenant-01\nseq=0692 service=api.east route=/v1/customers status=200 tenant=tenant-02\nseq=0693 service=api-west route=/v1/catalog status=200 tenant=tenant-03\nseq=0694 service=worker route=/metrics status=200 tenant=tenant-04\nseq=0695 service=auth route=/health status=200 tenant=tenant-05\nseq=0696 service=api.east route=/v1/orders status=200 tenant=tenant-06\nseq=0697 service=api-west route=/v1/customers status=200 tenant=tenant-07\nseq=0698 service=worker route=/v1/catalog status=200 tenant=tenant-08\nseq=0699 service=auth route=/metrics status=200 tenant=tenant-09\nseq=0700 service=api.east route=/health status=200 tenant=tenant-10\nseq=0701 service=api-west route=/v1/orders status=200 tenant=tenant-11\nseq=0702 service=worker route=/v1/customers status=200 tenant=tenant-12\nseq=0703 service=auth route=/v1/catalog status=503 tenant=tenant-13\nseq=0704 service=api.east route=/metrics status=200 tenant=tenant-14\nseq=0705 service=api-west route=/health status=200 tenant=tenant-15\nseq=0706 service=worker route=/v1/orders status=200 tenant=tenant-16\nseq=0707 service=auth route=/v1/customers status=200 tenant=tenant-17\nseq=0708 service=apiXeast route=/v1/catalog status=200 tenant=tenant-18\nseq=0709 service=api-west route=/metrics status=200 tenant=tenant-19\nseq=0710 service=worker route=/health status=200 tenant=tenant-20\nseq=0711 service=auth route=/v1/orders status=200 tenant=tenant-21\nseq=0712 service=api.east route=/v1/customers status=200 tenant=tenant-22\nseq=0713 service=api-west route=/v1/catalog status=200 tenant=tenant-00\nseq=0714 service=worker route=/metrics status=200 tenant=tenant-01\nseq=0715 service=auth route=/health status=200 tenant=tenant-02\nseq=0716 service=api.east route=/v1/orders status=200 tenant=tenant-03\nseq=0717 service=api-west route=/v1/customers status=200 tenant=tenant-04\nseq=0718 service=worker route=/v1/catalog status=200 tenant=tenant-05\nseq=0719 service=auth route=/metrics status=200 tenant=tenant-06\nseq=0720 service=api.east route=/health status=200 tenant=tenant-07\nseq=0721 service=api-west route=/v1/orders status=200 tenant=tenant-08\nseq=0722 service=worker route=/v1/customers status=404 tenant=tenant-09\nseq=0723 service=auth route=/v1/catalog status=200 tenant=tenant-10\nseq=0724 service=api.east route=/metrics status=200 tenant=tenant-11\nseq=0725 service=api-west route=/health status=200 tenant=tenant-12\nseq=0726 service=worker route=/v1/orders status=200 tenant=tenant-13\nseq=0727 service=auth route=/v1/customers status=200 tenant=tenant-14\nseq=0728 service=api.east route=/v1/catalog status=200 tenant=tenant-15\nseq=0729 service=api-west route=/metrics status=200 tenant=tenant-16\nseq=0730 service=worker route=/health status=200 tenant=tenant-17\nseq=0731 service=auth route=/v1/orders status=502 tenant=tenant-18\nseq=0732 service=api.east route=/v1/customers status=200 tenant=tenant-19\nseq=0733 service=api-west route=/v1/catalog status=200 tenant=tenant-20\nseq=0734 service=worker route=/metrics status=200 tenant=tenant-21\nseq=0735 service=auth route=/health status=200 tenant=tenant-22\nseq=0736 service=api.east route=/v1/orders status=200 tenant=tenant-00\nseq=0737 service=api-west route=/v1/customers status=200 tenant=tenant-01\nseq=0738 service=worker route=/v1/catalog status=200 tenant=tenant-02\nseq=0739 service=auth route=/metrics status=200 tenant=tenant-03\nseq=0740 service=api.east route=/health status=503 tenant=tenant-04\nseq=0741 service=api-west route=/v1/orders status=404 tenant=tenant-05\nseq=0742 service=worker route=/v1/customers status=200 tenant=tenant-06\nseq=0743 service=auth route=/v1/catalog status=200 tenant=tenant-07\nseq=0744 service=api.east route=/metrics status=200 tenant=tenant-08\nseq=0745 service=api-west route=/health status=200 tenant=tenant-09\nseq=0746 service=worker route=/v1/orders status=200 tenant=tenant-10\nseq=0747 service=auth route=/v1/customers status=200 tenant=tenant-11\nseq=0748 service=api.east route=/v1/catalog status=200 tenant=tenant-12\nseq=0749 service=api-west route=/metrics status=200 tenant=tenant-13\nseq=0750 service=worker route=/health status=200 tenant=tenant-14\nseq=0751 service=auth route=/v1/orders status=200 tenant=tenant-15\nseq=0752 service=api.east route=/v1/customers status=200 tenant=tenant-16\nseq=0753 service=api-west route=/v1/catalog status=200 tenant=tenant-17\nseq=0754 service=worker route=/metrics status=200 tenant=tenant-18\nseq=0755 service=auth route=/health status=200 tenant=tenant-19\nseq=0756 service=api.east route=/v1/orders status=200 tenant=tenant-20\nseq=0757 service=api-west route=/v1/customers status=200 tenant=tenant-21\nseq=0758 service=worker route=/v1/catalog status=200 tenant=tenant-22\nseq=0759 service=auth route=/metrics status=200 tenant=tenant-00\nseq=0760 service=api.east route=/health status=404 tenant=tenant-01\nseq=0761 service=api-west route=/v1/orders status=200 tenant=tenant-02\nseq=0762 service=worker route=/v1/customers status=200 tenant=tenant-03\nseq=0763 service=auth route=/v1/catalog status=200 tenant=tenant-04\nseq=0764 service=api.east route=/metrics status=200 tenant=tenant-05\nseq=0765 service=api-west route=/health status=200 tenant=tenant-06\nseq=0766 service=worker route=/v1/orders status=200 tenant=tenant-07\nseq=0767 service=apiXeast route=/v1/customers status=200 tenant=tenant-08\nseq=0768 service=api.east route=/v1/catalog status=200 tenant=tenant-09\nseq=0769 service=api-west route=/metrics status=200 tenant=tenant-10\nseq=0770 service=worker route=/health status=200 tenant=tenant-11\nseq=0771 service=auth route=/v1/orders status=200 tenant=tenant-12\nseq=0772 service=api.east route=/v1/customers status=200 tenant=tenant-13\nseq=0773 service=api-west route=/v1/catalog status=200 tenant=tenant-14\nseq=0774 service=worker route=/metrics status=502 tenant=tenant-15\nseq=0775 service=auth route=/health status=200 tenant=tenant-16\nseq=0776 service=api.east route=/v1/orders status=200 tenant=tenant-17\nseq=0777 service=api-west route=/v1/customers status=503 tenant=tenant-18\nseq=0778 service=worker route=/v1/catalog status=200 tenant=tenant-19\nseq=0779 service=auth route=/metrics status=404 tenant=tenant-20\nseq=0780 service=api.east route=/health status=200 tenant=tenant-21\nseq=0781 service=api-west route=/v1/orders status=200 tenant=tenant-22\nseq=0782 service=worker route=/v1/customers status=200 tenant=tenant-00\nseq=0783 service=auth route=/v1/catalog status=200 tenant=tenant-01\nseq=0784 service=api.east route=/metrics status=200 tenant=tenant-02\nseq=0785 service=api-west route=/health status=200 tenant=tenant-03\nseq=0786 service=worker route=/v1/orders status=200 tenant=tenant-04\nseq=0787 service=auth route=/v1/customers status=200 tenant=tenant-05\nseq=0788 service=api.east route=/v1/catalog status=200 tenant=tenant-06\nseq=0789 service=api-west route=/metrics status=200 tenant=tenant-07\nseq=0790 service=worker route=/health status=200 tenant=tenant-08\nseq=0791 service=auth route=/v1/orders status=200 tenant=tenant-09\nseq=0792 service=api.east route=/v1/customers status=200 tenant=tenant-10\nseq=0793 service=api-west route=/v1/catalog status=200 tenant=tenant-11\nseq=0794 service=worker route=/metrics status=200 tenant=tenant-12\nseq=0795 service=auth route=/health status=200 tenant=tenant-13\nseq=0796 service=api.east route=/v1/orders status=200 tenant=tenant-14\nseq=0797 service=api-west route=/v1/customers status=200 tenant=tenant-15\nseq=0798 service=worker route=/v1/catalog status=404 tenant=tenant-16\nseq=0799 service=auth route=/metrics status=200 tenant=tenant-17\nseq=0800 service=api.east route=/health status=200 tenant=tenant-18\nseq=0801 service=api-west route=/v1/orders status=200 tenant=tenant-19\nseq=0802 service=worker route=/v1/customers status=200 tenant=tenant-20\nseq=0803 service=auth route=/v1/catalog status=200 tenant=tenant-21\nseq=0804 service=api.east route=/metrics status=200 tenant=tenant-22\nseq=0805 service=api-west route=/health status=200 tenant=tenant-00\nseq=0806 service=worker route=/v1/orders status=200 tenant=tenant-01\nseq=0807 service=auth route=/v1/customers status=200 tenant=tenant-02\nseq=0808 service=api.east route=/v1/catalog status=200 tenant=tenant-03\nseq=0809 service=api-west route=/metrics status=200 tenant=tenant-04\nseq=0810 service=worker route=/health status=200 tenant=tenant-05\nseq=0811 service=auth route=/v1/orders status=200 tenant=tenant-06\nseq=0812 service=api.east route=/v1/customers status=200 tenant=tenant-07\nseq=0813 service=api-west route=/v1/catalog status=200 tenant=tenant-08\nseq=0814 service=worker route=/metrics status=503 tenant=tenant-09\nseq=0815 service=auth route=/health status=200 tenant=tenant-10\nseq=0816 service=api.east route=/v1/orders status=200 tenant=tenant-11\nseq=0817 service=api-west route=/v1/customers status=502 tenant=tenant-12\nseq=0818 service=worker route=/v1/catalog status=200 tenant=tenant-13\nseq=0819 service=auth route=/metrics status=200 tenant=tenant-14\nseq=0820 service=api.east route=/health status=200 tenant=tenant-15\nseq=0821 service=api-west route=/v1/orders status=200 tenant=tenant-16\nseq=0822 service=worker route=/v1/customers status=200 tenant=tenant-17\nseq=0823 service=auth route=/v1/catalog status=200 tenant=tenant-18\nseq=0824 service=api.east route=/metrics status=200 tenant=tenant-19\nseq=0825 service=api-west route=/health status=200 tenant=tenant-20\nseq=0826 service=apiXeast route=/v1/orders status=200 tenant=tenant-21\nseq=0827 service=auth route=/v1/customers status=200 tenant=tenant-22\nseq=0828 service=api.east route=/v1/catalog status=200 tenant=tenant-00\nseq=0829 service=api-west route=/metrics status=200 tenant=tenant-01\nseq=0830 service=worker route=/health status=200 tenant=tenant-02\nseq=0831 service=auth route=/v1/orders status=200 tenant=tenant-03\nseq=0832 service=api.east route=/v1/customers status=200 tenant=tenant-04\nseq=0833 service=api-west route=/v1/catalog status=200 tenant=tenant-05\nseq=0834 service=worker route=/metrics status=200 tenant=tenant-06\nseq=0835 service=auth route=/health status=200 tenant=tenant-07\nseq=0836 service=api.east route=/v1/orders status=404 tenant=tenant-08\nseq=0837 service=api-west route=/v1/customers status=200 tenant=tenant-09\nseq=0838 service=worker route=/v1/catalog status=200 tenant=tenant-10\nseq=0839 service=auth route=/metrics status=200 tenant=tenant-11\nseq=0840 service=api.east route=/health status=200 tenant=tenant-12\nseq=0841 service=api-west route=/v1/orders status=200 tenant=tenant-13\nseq=0842 service=worker route=/v1/customers status=200 tenant=tenant-14\nseq=0843 service=auth route=/v1/catalog status=200 tenant=tenant-15\nseq=0844 service=api.east route=/metrics status=200 tenant=tenant-16\nseq=0845 service=api-west route=/health status=200 tenant=tenant-17\nseq=0846 service=worker route=/v1/orders status=200 tenant=tenant-18\nseq=0847 service=auth route=/v1/customers status=200 tenant=tenant-19\nseq=0848 service=api.east route=/v1/catalog status=200 tenant=tenant-20\nseq=0849 service=api-west route=/metrics status=200 tenant=tenant-21\nseq=0850 service=worker route=/health status=200 tenant=tenant-22\nseq=0851 service=auth route=/v1/orders status=503 tenant=tenant-00\nseq=0852 service=api.east route=/v1/customers status=200 tenant=tenant-01\nseq=0853 service=api-west route=/v1/catalog status=200 tenant=tenant-02\nseq=0854 service=worker route=/metrics status=200 tenant=tenant-03\nseq=0855 service=auth route=/health status=404 tenant=tenant-04\nseq=0856 service=api.east route=/v1/orders status=200 tenant=tenant-05\nseq=0857 service=api-west route=/v1/customers status=200 tenant=tenant-06\nseq=0858 service=worker route=/v1/catalog status=200 tenant=tenant-07\nseq=0859 service=auth route=/metrics status=200 tenant=tenant-08\nseq=0860 service=api.east route=/health status=502 tenant=tenant-09\nseq=0861 service=api-west route=/v1/orders status=200 tenant=tenant-10\nseq=0862 service=worker route=/v1/customers status=200 tenant=tenant-11\nseq=0863 service=auth route=/v1/catalog status=200 tenant=tenant-12\nseq=0864 service=api.east route=/metrics status=200 tenant=tenant-13\nseq=0865 service=api-west route=/health status=200 tenant=tenant-14\nseq=0866 service=worker route=/v1/orders status=200 tenant=tenant-15\nseq=0867 service=auth route=/v1/customers status=200 tenant=tenant-16\nseq=0868 service=api.east route=/v1/catalog status=200 tenant=tenant-17\nseq=0869 service=api-west route=/metrics status=200 tenant=tenant-18\nseq=0870 service=worker route=/health status=200 tenant=tenant-19\nseq=0871 service=auth route=/v1/orders status=200 tenant=tenant-20\nseq=0872 service=api.east route=/v1/customers status=200 tenant=tenant-21\nseq=0873 service=api-west route=/v1/catalog status=200 tenant=tenant-22\nseq=0874 service=worker route=/metrics status=404 tenant=tenant-00\nseq=0875 service=auth route=/health status=200 tenant=tenant-01\nseq=0876 service=api.east route=/v1/orders status=200 tenant=tenant-02\nseq=0877 service=api-west route=/v1/customers status=200 tenant=tenant-03\nseq=0878 service=worker route=/v1/catalog status=200 tenant=tenant-04\nseq=0879 service=auth route=/metrics status=200 tenant=tenant-05\nseq=0880 service=api.east route=/health status=200 tenant=tenant-06\nseq=0881 service=api-west route=/v1/orders status=200 tenant=tenant-07\nseq=0882 service=worker route=/v1/customers status=200 tenant=tenant-08\nseq=0883 service=auth route=/v1/catalog status=200 tenant=tenant-09\nseq=0884 service=api.east route=/metrics status=200 tenant=tenant-10\nseq=0885 service=apiXeast route=/health status=200 tenant=tenant-11\nseq=0886 service=worker route=/v1/orders status=200 tenant=tenant-12\nseq=0887 service=auth route=/v1/customers status=200 tenant=tenant-13\nseq=0888 service=api.east route=/v1/catalog status=503 tenant=tenant-14\nseq=0889 service=api-west route=/metrics status=200 tenant=tenant-15\nseq=0890 service=worker route=/health status=200 tenant=tenant-16\nseq=0891 service=auth route=/v1/orders status=200 tenant=tenant-17\nseq=0892 service=api.east route=/v1/customers status=200 tenant=tenant-18\nseq=0893 service=api-west route=/v1/catalog status=404 tenant=tenant-19\nseq=0894 service=worker route=/metrics status=200 tenant=tenant-20\nseq=0895 service=auth route=/health status=200 tenant=tenant-21\nseq=0896 service=api.east route=/v1/orders status=200 tenant=tenant-22\nseq=0897 service=api-west route=/v1/customers status=200 tenant=tenant-00\nseq=0898 service=worker route=/v1/catalog status=200 tenant=tenant-01\nseq=0899 service=auth route=/metrics status=200 tenant=tenant-02\nseq=0900 service=api.east route=/health status=200 tenant=tenant-03\n"
+          },
+          "hints": [
+            "Inspect a few records to learn how the status field is bounded.",
+            "An extended regular expression can express two status values.",
+            "Use a character class for the final digit or group two alternatives.",
+            "Try grep -E ' status=(200|404) ' on a short sample to check the field boundaries."
+          ],
+          "solution": "grep -E ' status=50[23] ' /srv/academy/course/gateway-review/input/gateway.log > /srv/academy/course/gateway-review/work/upstream-errors.log",
+          "explanation": "The surrounding spaces and status field name limit the alternation to the complete status value."
+        },
+        {
+          "id": "gateway-incident-count",
+          "title": "Mastery Challenge · isolate an affected gateway service",
+          "difficulty": "Intermediate",
+          "mastery": true,
+          "task": "Use the original gateway log from Filter status codes from a gateway log. Count requests for the service named exactly api.east whose status is 502 or 503. Reports for other services and similar service names are excluded. Save only the count and final newline as affected.txt.",
+          "artifact": "affected.txt",
+          "expected": "11\n",
+          "hints": [
+            "Both conditions must hold for the same record.",
+            "Filter by service name and by status before counting.",
+            "The dot in the service name is literal. Check field boundaries in both filters.",
+            "On a short sample, inspect the records after each filter before replacing the final output with a count."
+          ],
+          "solution": "grep -F ' service=api.east ' /srv/academy/course/gateway-review/input/gateway.log | grep -Ec ' status=50[23] ' > /srv/academy/course/gateway-incident-count/work/affected.txt",
+          "explanation": "The first filter matches the service field literally. The second selects and counts matching status records."
+        }
+      ]
+    },
+    {
+      "unit": "find",
+      "title": "File searches with find",
+      "theory": [
+        "The GNU synopsis is find [starting-point...] [expression]. A starting point establishes the tree to walk. Tests such as -type f and -name PATTERN evaluate each entry. An action such as -print or -printf emits results. Verify the starting point and the expected depth before searching a large filesystem.",
+        "Quote shell patterns such as \"*.conf\" so Bash does not expand them before find sees them. -name matches the basename. -path matches the path as find sees it. By default find inspects symbolic links as links; use -type l when those are the objects you want.",
+        "Adjacent tests are joined with AND. AND binds tighter than -o (OR). Group alternatives with escaped parentheses when a later filter or action applies to both. To skip a subtree, use -path PATH -prune -o EXPRESSION. The root of a starting point is depth zero, and -maxdepth limits how far find descends.",
+        "The default traversal order is not a report sort order. Use -printf to choose fields, %P for a path relative to the starting directory, and LC_ALL=C sort for deterministic byte order. With -size +64c, the unit c is bytes and + means strictly greater than the threshold."
+      ],
+      "examples": [
+        {
+          "command": "find /srv/academy/course/find-configs/input -type f -name '*.conf' -printf '%P\\n' | LC_ALL=C sort",
+          "explanation": "Search recursively for regular files and report paths relative to the starting directory."
+        },
+        {
+          "command": "find /srv/academy/course/find-depth/input -maxdepth 2 -type f -printf '%P\\n'",
+          "explanation": "Compare the available paths with an unrestricted traversal."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "find-configs",
+          "title": "Inventory configuration files",
+          "difficulty": "Elementary",
+          "task": "Write the relative paths of all regular .conf files in ../input to configs.txt, one per line in C-locale sort order. Include hidden matches and leave out symbolic links.",
+          "artifact": "configs.txt",
+          "expected": "east/.hidden.conf\neast/app.conf\neast/cache.conf\nwest/proxy.conf\n",
+          "fixtures": {
+            "east/app.conf": "enabled=true\n",
+            "east/cache.conf": "ttl=45\n",
+            "west/proxy.conf": "upstream=primary\n",
+            "west/README": "Storage integration.\n",
+            "old.conf/note.txt": "Archived configuration notes.\n",
+            "east/.hidden.conf": "profile=legacy\n"
+          },
+          "solution": "cd /srv/academy/course/find-configs/work && find ../input -type f -name '*.conf' -printf '%P\\n' | LC_ALL=C sort > configs.txt",
+          "explanation": "A basename pattern selects configuration suffixes. The file-type test excludes directories and links.",
+          "hints": [
+            "Consider hidden entries in nested directories.",
+            "Use find with both a type test and a name test.",
+            "Quote the pattern and use %P for relative paths.",
+            "Sort the results with LC_ALL=C sort before writing."
+          ],
+          "links": {
+            "east/current.conf": "east/app.conf"
+          }
+        },
+        {
+          "id": "find-depth",
+          "title": "Limit a monitoring sweep",
+          "difficulty": "Elementary",
+          "task": "Write relative paths to health.txt files that are at most two levels below ../input. Use one path per line in C-locale sort order in health-files.txt.",
+          "artifact": "health-files.txt",
+          "expected": "floor-01/health.txt\nfloor-02/health.txt\n",
+          "fixtures": {
+            "floor-01/health.txt": "ready\n",
+            "floor-02/health.txt": "degraded\n",
+            "floor-01/service/health.txt": "detailed check\n",
+            "README": "Site monitoring.\n"
+          },
+          "solution": "cd /srv/academy/course/find-depth/work && find ../input -maxdepth 2 -type f -name health.txt -printf '%P\\n' | LC_ALL=C sort > health-files.txt",
+          "explanation": "The start is depth zero, each floor is depth one and the direct health checks are depth two.",
+          "hints": [
+            "Count levels from ../input.",
+            "Use a maximum traversal depth.",
+            "The starting directory is depth zero.",
+            "First run the search without a depth limit and compare the extra path."
+          ]
+        },
+        {
+          "id": "find-size",
+          "title": "Flag oversized notes",
+          "difficulty": "Elementary",
+          "task": "Report the relative paths to regular files larger than 64 bytes under ../input, sorted in the C locale. Save oversized.txt.",
+          "artifact": "oversized.txt",
+          "expected": "alerts/error.log\nsessions/chunks.log\n",
+          "fixtures": {
+            "alerts/error.log": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "alerts/boundary.log": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n",
+            "sessions/chunks.log": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n",
+            "README": "Archive review.\n"
+          },
+          "solution": "cd /srv/academy/course/find-size/work && find ../input -type f -size +64c -printf '%P\\n' | LC_ALL=C sort > oversized.txt",
+          "explanation": "The c suffix changes the size unit to bytes. +64 excludes a file that is exactly 64 bytes.",
+          "hints": [
+            "The threshold is strict.",
+            "find provides a file-size test.",
+            "Use c for bytes and + for strictly greater.",
+            "The final newline is one byte. Verify sizes with wc -c if needed."
+          ]
+        },
+        {
+          "id": "find-formats",
+          "title": "Combine configuration suffixes",
+          "difficulty": "Elementary",
+          "task": "List regular .conf or .ini files in ../input, in C-locale order, as relative paths in formats.txt. Ignore files with other suffixes and directories that happen to share a suffix.",
+          "artifact": "formats.txt",
+          "expected": "legacy/runtime.ini\nmain/service.conf\n",
+          "fixtures": {
+            "legacy/runtime.ini": "mode=test\n",
+            "legacy/runtime.ini.bak": "mode=old\n",
+            "main/service.conf": "enabled=true\n",
+            "data.ini/readme.txt": "Unrelated.\n"
+          },
+          "solution": "cd /srv/academy/course/find-formats/work && find ../input -type f \\( -name '*.conf' -o -name '*.ini' \\) -printf '%P\\n' | LC_ALL=C sort > formats.txt",
+          "explanation": "The grouped OR applies inside the regular-file expression. The output action applies to both matches.",
+          "hints": [
+            "Two suffix conditions apply to the same file-type rule.",
+            "Use -o to combine alternatives.",
+            "Escape parentheses or quote them so Bash passes them to find.",
+            "Test each suffix on its own before grouping."
+          ]
+        },
+        {
+          "id": "find-active-services",
+          "title": "Mastery Challenge · select active service files",
+          "difficulty": "Intermediate",
+          "task": "From the 240-file deployment snapshot in ../input, report regular .service files larger than 100 bytes. Exclude everything in the top-level archive directory. Save C-locale sorted relative paths in active-services.txt.",
+          "artifact": "active-services.txt",
+          "expected": "east/node-008/config-048.service\neast/node-008/config-052.service\neast/node-009/config-056.service\neast/node-010/config-064.service\neast/node-011/config-068.service\neast/node-012/config-072.service\neast/node-012/config-076.service\neast/node-014/config-084.service\neast/node-014/config-088.service\neast/node-015/config-092.service\neast/node-016/config-096.service\neast/node-024/config-144.service\neast/node-024/config-148.service\neast/node-025/config-152.service\neast/node-026/config-156.service\neast/node-027/config-164.service\neast/node-028/config-168.service\neast/node-028/config-172.service\neast/node-029/config-176.service\neast/node-030/config-184.service\neast/node-031/config-188.service\neast/node-032/config-192.service\ntest/node-009/config-054.service\ntest/node-009/config-058.service\ntest/node-010/config-062.service\ntest/node-011/config-066.service\ntest/node-012/config-074.service\ntest/node-013/config-078.service\ntest/node-013/config-082.service\ntest/node-014/config-086.service\ntest/node-015/config-094.service\ntest/node-024/config-146.service\ntest/node-025/config-154.service\ntest/node-026/config-158.service\ntest/node-027/config-162.service\ntest/node-027/config-166.service\ntest/node-029/config-174.service\ntest/node-029/config-178.service\ntest/node-030/config-182.service\ntest/node-031/config-186.service\nwest/node-008/config-049.service\nwest/node-008/config-053.service\nwest/node-009/config-057.service\nwest/node-010/config-061.service\nwest/node-011/config-069.service\nwest/node-012/config-073.service\nwest/node-012/config-077.service\nwest/node-013/config-081.service\nwest/node-014/config-089.service\nwest/node-015/config-093.service\nwest/node-024/config-149.service\nwest/node-025/config-153.service\nwest/node-026/config-157.service\nwest/node-026/config-161.service\nwest/node-028/config-169.service\nwest/node-028/config-173.service\nwest/node-029/config-177.service\nwest/node-030/config-181.service\nwest/node-031/config-189.service\nwest/node-032/config-193.service\n",
+          "fixtures": {
+            "east/node-000/config-000.note": "[Service]\nDescription=Synthetic deployment entry 000\n\n",
+            "west/node-000/config-001.service": "[Service]\nDescription=Synthetic deployment entry 001\nx\n",
+            "test/node-000/config-002.service": "[Service]\nDescription=Synthetic deployment entry 002\nxx\n",
+            "archive/node-000/config-003.service": "[Service]\nDescription=Synthetic deployment entry 003\nxxx\n",
+            "east/node-000/config-004.service": "[Service]\nDescription=Synthetic deployment entry 004\nxxxx\n",
+            "west/node-000/config-005.note": "[Service]\nDescription=Synthetic deployment entry 005\nxxxxx\n",
+            "test/node-001/config-006.service": "[Service]\nDescription=Synthetic deployment entry 006\nxxxxxx\n",
+            "archive/node-001/config-007.service": "[Service]\nDescription=Synthetic deployment entry 007\nxxxxxxx\n",
+            "east/node-001/config-008.service": "[Service]\nDescription=Synthetic deployment entry 008\nxxxxxxxx\n",
+            "west/node-001/config-009.service": "[Service]\nDescription=Synthetic deployment entry 009\nxxxxxxxxx\n",
+            "test/node-001/config-010.note": "[Service]\nDescription=Synthetic deployment entry 010\nxxxxxxxxxx\n",
+            "archive/node-001/config-011.service": "[Service]\nDescription=Synthetic deployment entry 011\nxxxxxxxxxxx\n",
+            "east/node-002/config-012.service": "[Service]\nDescription=Synthetic deployment entry 012\nxxxxxxxxxxxx\n",
+            "west/node-002/config-013.service": "[Service]\nDescription=Synthetic deployment entry 013\nxxxxxxxxxxxxx\n",
+            "test/node-002/config-014.service": "[Service]\nDescription=Synthetic deployment entry 014\nxxxxxxxxxxxxxx\n",
+            "archive/node-002/config-015.note": "[Service]\nDescription=Synthetic deployment entry 015\nxxxxxxxxxxxxxxx\n",
+            "east/node-002/config-016.service": "[Service]\nDescription=Synthetic deployment entry 016\nxxxxxxxxxxxxxxxx\n",
+            "west/node-002/config-017.service": "[Service]\nDescription=Synthetic deployment entry 017\nxxxxxxxxxxxxxxxxx\n",
+            "test/node-003/config-018.service": "[Service]\nDescription=Synthetic deployment entry 018\nxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-003/config-019.service": "[Service]\nDescription=Synthetic deployment entry 019\nxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-003/config-020.note": "[Service]\nDescription=Synthetic deployment entry 020\nxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-003/config-021.service": "[Service]\nDescription=Synthetic deployment entry 021\nxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-003/config-022.service": "[Service]\nDescription=Synthetic deployment entry 022\nxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-003/config-023.service": "[Service]\nDescription=Synthetic deployment entry 023\nxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-004/config-024.service": "[Service]\nDescription=Synthetic deployment entry 024\nxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-004/config-025.note": "[Service]\nDescription=Synthetic deployment entry 025\nxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-004/config-026.service": "[Service]\nDescription=Synthetic deployment entry 026\nxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-004/config-027.service": "[Service]\nDescription=Synthetic deployment entry 027\nxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-004/config-028.service": "[Service]\nDescription=Synthetic deployment entry 028\nxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-004/config-029.service": "[Service]\nDescription=Synthetic deployment entry 029\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-005/config-030.note": "[Service]\nDescription=Synthetic deployment entry 030\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-005/config-031.service": "[Service]\nDescription=Synthetic deployment entry 031\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-005/config-032.service": "[Service]\nDescription=Synthetic deployment entry 032\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-005/config-033.service": "[Service]\nDescription=Synthetic deployment entry 033\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-005/config-034.service": "[Service]\nDescription=Synthetic deployment entry 034\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-005/config-035.note": "[Service]\nDescription=Synthetic deployment entry 035\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-006/config-036.service": "[Service]\nDescription=Synthetic deployment entry 036\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-006/config-037.service": "[Service]\nDescription=Synthetic deployment entry 037\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-006/config-038.service": "[Service]\nDescription=Synthetic deployment entry 038\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-006/config-039.service": "[Service]\nDescription=Synthetic deployment entry 039\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-006/config-040.note": "[Service]\nDescription=Synthetic deployment entry 040\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-006/config-041.service": "[Service]\nDescription=Synthetic deployment entry 041\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-007/config-042.service": "[Service]\nDescription=Synthetic deployment entry 042\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-007/config-043.service": "[Service]\nDescription=Synthetic deployment entry 043\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-007/config-044.service": "[Service]\nDescription=Synthetic deployment entry 044\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-007/config-045.note": "[Service]\nDescription=Synthetic deployment entry 045\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-007/config-046.service": "[Service]\nDescription=Synthetic deployment entry 046\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-007/config-047.service": "[Service]\nDescription=Synthetic deployment entry 047\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-008/config-048.service": "[Service]\nDescription=Synthetic deployment entry 048\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-008/config-049.service": "[Service]\nDescription=Synthetic deployment entry 049\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-008/config-050.note": "[Service]\nDescription=Synthetic deployment entry 050\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-008/config-051.service": "[Service]\nDescription=Synthetic deployment entry 051\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-008/config-052.service": "[Service]\nDescription=Synthetic deployment entry 052\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-008/config-053.service": "[Service]\nDescription=Synthetic deployment entry 053\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-009/config-054.service": "[Service]\nDescription=Synthetic deployment entry 054\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-009/config-055.note": "[Service]\nDescription=Synthetic deployment entry 055\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-009/config-056.service": "[Service]\nDescription=Synthetic deployment entry 056\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-009/config-057.service": "[Service]\nDescription=Synthetic deployment entry 057\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-009/config-058.service": "[Service]\nDescription=Synthetic deployment entry 058\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-009/config-059.service": "[Service]\nDescription=Synthetic deployment entry 059\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-010/config-060.note": "[Service]\nDescription=Synthetic deployment entry 060\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-010/config-061.service": "[Service]\nDescription=Synthetic deployment entry 061\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-010/config-062.service": "[Service]\nDescription=Synthetic deployment entry 062\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-010/config-063.service": "[Service]\nDescription=Synthetic deployment entry 063\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-010/config-064.service": "[Service]\nDescription=Synthetic deployment entry 064\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-010/config-065.note": "[Service]\nDescription=Synthetic deployment entry 065\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-011/config-066.service": "[Service]\nDescription=Synthetic deployment entry 066\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-011/config-067.service": "[Service]\nDescription=Synthetic deployment entry 067\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-011/config-068.service": "[Service]\nDescription=Synthetic deployment entry 068\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-011/config-069.service": "[Service]\nDescription=Synthetic deployment entry 069\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-011/config-070.note": "[Service]\nDescription=Synthetic deployment entry 070\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-011/config-071.service": "[Service]\nDescription=Synthetic deployment entry 071\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-012/config-072.service": "[Service]\nDescription=Synthetic deployment entry 072\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-012/config-073.service": "[Service]\nDescription=Synthetic deployment entry 073\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-012/config-074.service": "[Service]\nDescription=Synthetic deployment entry 074\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-012/config-075.note": "[Service]\nDescription=Synthetic deployment entry 075\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-012/config-076.service": "[Service]\nDescription=Synthetic deployment entry 076\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-012/config-077.service": "[Service]\nDescription=Synthetic deployment entry 077\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-013/config-078.service": "[Service]\nDescription=Synthetic deployment entry 078\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-013/config-079.service": "[Service]\nDescription=Synthetic deployment entry 079\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-013/config-080.note": "[Service]\nDescription=Synthetic deployment entry 080\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-013/config-081.service": "[Service]\nDescription=Synthetic deployment entry 081\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-013/config-082.service": "[Service]\nDescription=Synthetic deployment entry 082\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-013/config-083.service": "[Service]\nDescription=Synthetic deployment entry 083\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-014/config-084.service": "[Service]\nDescription=Synthetic deployment entry 084\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-014/config-085.note": "[Service]\nDescription=Synthetic deployment entry 085\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-014/config-086.service": "[Service]\nDescription=Synthetic deployment entry 086\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-014/config-087.service": "[Service]\nDescription=Synthetic deployment entry 087\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-014/config-088.service": "[Service]\nDescription=Synthetic deployment entry 088\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-014/config-089.service": "[Service]\nDescription=Synthetic deployment entry 089\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-015/config-090.note": "[Service]\nDescription=Synthetic deployment entry 090\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-015/config-091.service": "[Service]\nDescription=Synthetic deployment entry 091\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-015/config-092.service": "[Service]\nDescription=Synthetic deployment entry 092\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-015/config-093.service": "[Service]\nDescription=Synthetic deployment entry 093\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-015/config-094.service": "[Service]\nDescription=Synthetic deployment entry 094\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-015/config-095.note": "[Service]\nDescription=Synthetic deployment entry 095\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-016/config-096.service": "[Service]\nDescription=Synthetic deployment entry 096\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-016/config-097.service": "[Service]\nDescription=Synthetic deployment entry 097\n\n",
+            "test/node-016/config-098.service": "[Service]\nDescription=Synthetic deployment entry 098\nx\n",
+            "archive/node-016/config-099.service": "[Service]\nDescription=Synthetic deployment entry 099\nxx\n",
+            "east/node-016/config-100.note": "[Service]\nDescription=Synthetic deployment entry 100\nxxx\n",
+            "west/node-016/config-101.service": "[Service]\nDescription=Synthetic deployment entry 101\nxxxx\n",
+            "test/node-017/config-102.service": "[Service]\nDescription=Synthetic deployment entry 102\nxxxxx\n",
+            "archive/node-017/config-103.service": "[Service]\nDescription=Synthetic deployment entry 103\nxxxxxx\n",
+            "east/node-017/config-104.service": "[Service]\nDescription=Synthetic deployment entry 104\nxxxxxxx\n",
+            "west/node-017/config-105.note": "[Service]\nDescription=Synthetic deployment entry 105\nxxxxxxxx\n",
+            "test/node-017/config-106.service": "[Service]\nDescription=Synthetic deployment entry 106\nxxxxxxxxx\n",
+            "archive/node-017/config-107.service": "[Service]\nDescription=Synthetic deployment entry 107\nxxxxxxxxxx\n",
+            "east/node-018/config-108.service": "[Service]\nDescription=Synthetic deployment entry 108\nxxxxxxxxxxx\n",
+            "west/node-018/config-109.service": "[Service]\nDescription=Synthetic deployment entry 109\nxxxxxxxxxxxx\n",
+            "test/node-018/config-110.note": "[Service]\nDescription=Synthetic deployment entry 110\nxxxxxxxxxxxxx\n",
+            "archive/node-018/config-111.service": "[Service]\nDescription=Synthetic deployment entry 111\nxxxxxxxxxxxxxx\n",
+            "east/node-018/config-112.service": "[Service]\nDescription=Synthetic deployment entry 112\nxxxxxxxxxxxxxxx\n",
+            "west/node-018/config-113.service": "[Service]\nDescription=Synthetic deployment entry 113\nxxxxxxxxxxxxxxxx\n",
+            "test/node-019/config-114.service": "[Service]\nDescription=Synthetic deployment entry 114\nxxxxxxxxxxxxxxxxx\n",
+            "archive/node-019/config-115.note": "[Service]\nDescription=Synthetic deployment entry 115\nxxxxxxxxxxxxxxxxxx\n",
+            "east/node-019/config-116.service": "[Service]\nDescription=Synthetic deployment entry 116\nxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-019/config-117.service": "[Service]\nDescription=Synthetic deployment entry 117\nxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-019/config-118.service": "[Service]\nDescription=Synthetic deployment entry 118\nxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-019/config-119.service": "[Service]\nDescription=Synthetic deployment entry 119\nxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-020/config-120.note": "[Service]\nDescription=Synthetic deployment entry 120\nxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-020/config-121.service": "[Service]\nDescription=Synthetic deployment entry 121\nxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-020/config-122.service": "[Service]\nDescription=Synthetic deployment entry 122\nxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-020/config-123.service": "[Service]\nDescription=Synthetic deployment entry 123\nxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-020/config-124.service": "[Service]\nDescription=Synthetic deployment entry 124\nxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-020/config-125.note": "[Service]\nDescription=Synthetic deployment entry 125\nxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-021/config-126.service": "[Service]\nDescription=Synthetic deployment entry 126\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-021/config-127.service": "[Service]\nDescription=Synthetic deployment entry 127\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-021/config-128.service": "[Service]\nDescription=Synthetic deployment entry 128\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-021/config-129.service": "[Service]\nDescription=Synthetic deployment entry 129\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-021/config-130.note": "[Service]\nDescription=Synthetic deployment entry 130\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-021/config-131.service": "[Service]\nDescription=Synthetic deployment entry 131\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-022/config-132.service": "[Service]\nDescription=Synthetic deployment entry 132\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-022/config-133.service": "[Service]\nDescription=Synthetic deployment entry 133\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-022/config-134.service": "[Service]\nDescription=Synthetic deployment entry 134\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-022/config-135.note": "[Service]\nDescription=Synthetic deployment entry 135\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-022/config-136.service": "[Service]\nDescription=Synthetic deployment entry 136\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-022/config-137.service": "[Service]\nDescription=Synthetic deployment entry 137\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-023/config-138.service": "[Service]\nDescription=Synthetic deployment entry 138\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-023/config-139.service": "[Service]\nDescription=Synthetic deployment entry 139\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-023/config-140.note": "[Service]\nDescription=Synthetic deployment entry 140\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-023/config-141.service": "[Service]\nDescription=Synthetic deployment entry 141\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-023/config-142.service": "[Service]\nDescription=Synthetic deployment entry 142\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-023/config-143.service": "[Service]\nDescription=Synthetic deployment entry 143\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-024/config-144.service": "[Service]\nDescription=Synthetic deployment entry 144\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-024/config-145.note": "[Service]\nDescription=Synthetic deployment entry 145\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-024/config-146.service": "[Service]\nDescription=Synthetic deployment entry 146\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-024/config-147.service": "[Service]\nDescription=Synthetic deployment entry 147\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-024/config-148.service": "[Service]\nDescription=Synthetic deployment entry 148\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-024/config-149.service": "[Service]\nDescription=Synthetic deployment entry 149\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-025/config-150.note": "[Service]\nDescription=Synthetic deployment entry 150\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-025/config-151.service": "[Service]\nDescription=Synthetic deployment entry 151\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-025/config-152.service": "[Service]\nDescription=Synthetic deployment entry 152\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-025/config-153.service": "[Service]\nDescription=Synthetic deployment entry 153\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-025/config-154.service": "[Service]\nDescription=Synthetic deployment entry 154\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-025/config-155.note": "[Service]\nDescription=Synthetic deployment entry 155\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-026/config-156.service": "[Service]\nDescription=Synthetic deployment entry 156\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-026/config-157.service": "[Service]\nDescription=Synthetic deployment entry 157\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-026/config-158.service": "[Service]\nDescription=Synthetic deployment entry 158\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-026/config-159.service": "[Service]\nDescription=Synthetic deployment entry 159\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-026/config-160.note": "[Service]\nDescription=Synthetic deployment entry 160\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-026/config-161.service": "[Service]\nDescription=Synthetic deployment entry 161\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-027/config-162.service": "[Service]\nDescription=Synthetic deployment entry 162\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-027/config-163.service": "[Service]\nDescription=Synthetic deployment entry 163\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-027/config-164.service": "[Service]\nDescription=Synthetic deployment entry 164\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-027/config-165.note": "[Service]\nDescription=Synthetic deployment entry 165\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-027/config-166.service": "[Service]\nDescription=Synthetic deployment entry 166\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-027/config-167.service": "[Service]\nDescription=Synthetic deployment entry 167\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-028/config-168.service": "[Service]\nDescription=Synthetic deployment entry 168\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-028/config-169.service": "[Service]\nDescription=Synthetic deployment entry 169\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-028/config-170.note": "[Service]\nDescription=Synthetic deployment entry 170\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-028/config-171.service": "[Service]\nDescription=Synthetic deployment entry 171\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-028/config-172.service": "[Service]\nDescription=Synthetic deployment entry 172\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-028/config-173.service": "[Service]\nDescription=Synthetic deployment entry 173\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-029/config-174.service": "[Service]\nDescription=Synthetic deployment entry 174\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-029/config-175.note": "[Service]\nDescription=Synthetic deployment entry 175\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-029/config-176.service": "[Service]\nDescription=Synthetic deployment entry 176\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-029/config-177.service": "[Service]\nDescription=Synthetic deployment entry 177\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-029/config-178.service": "[Service]\nDescription=Synthetic deployment entry 178\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-029/config-179.service": "[Service]\nDescription=Synthetic deployment entry 179\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-030/config-180.note": "[Service]\nDescription=Synthetic deployment entry 180\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-030/config-181.service": "[Service]\nDescription=Synthetic deployment entry 181\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-030/config-182.service": "[Service]\nDescription=Synthetic deployment entry 182\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-030/config-183.service": "[Service]\nDescription=Synthetic deployment entry 183\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-030/config-184.service": "[Service]\nDescription=Synthetic deployment entry 184\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-030/config-185.note": "[Service]\nDescription=Synthetic deployment entry 185\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-031/config-186.service": "[Service]\nDescription=Synthetic deployment entry 186\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-031/config-187.service": "[Service]\nDescription=Synthetic deployment entry 187\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-031/config-188.service": "[Service]\nDescription=Synthetic deployment entry 188\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-031/config-189.service": "[Service]\nDescription=Synthetic deployment entry 189\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-031/config-190.note": "[Service]\nDescription=Synthetic deployment entry 190\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-031/config-191.service": "[Service]\nDescription=Synthetic deployment entry 191\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-032/config-192.service": "[Service]\nDescription=Synthetic deployment entry 192\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-032/config-193.service": "[Service]\nDescription=Synthetic deployment entry 193\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-032/config-194.service": "[Service]\nDescription=Synthetic deployment entry 194\n\n",
+            "archive/node-032/config-195.note": "[Service]\nDescription=Synthetic deployment entry 195\nx\n",
+            "east/node-032/config-196.service": "[Service]\nDescription=Synthetic deployment entry 196\nxx\n",
+            "west/node-032/config-197.service": "[Service]\nDescription=Synthetic deployment entry 197\nxxx\n",
+            "test/node-033/config-198.service": "[Service]\nDescription=Synthetic deployment entry 198\nxxxx\n",
+            "archive/node-033/config-199.service": "[Service]\nDescription=Synthetic deployment entry 199\nxxxxx\n",
+            "east/node-033/config-200.note": "[Service]\nDescription=Synthetic deployment entry 200\nxxxxxx\n",
+            "west/node-033/config-201.service": "[Service]\nDescription=Synthetic deployment entry 201\nxxxxxxx\n",
+            "test/node-033/config-202.service": "[Service]\nDescription=Synthetic deployment entry 202\nxxxxxxxx\n",
+            "archive/node-033/config-203.service": "[Service]\nDescription=Synthetic deployment entry 203\nxxxxxxxxx\n",
+            "east/node-034/config-204.service": "[Service]\nDescription=Synthetic deployment entry 204\nxxxxxxxxxx\n",
+            "west/node-034/config-205.note": "[Service]\nDescription=Synthetic deployment entry 205\nxxxxxxxxxxx\n",
+            "test/node-034/config-206.service": "[Service]\nDescription=Synthetic deployment entry 206\nxxxxxxxxxxxx\n",
+            "archive/node-034/config-207.service": "[Service]\nDescription=Synthetic deployment entry 207\nxxxxxxxxxxxxx\n",
+            "east/node-034/config-208.service": "[Service]\nDescription=Synthetic deployment entry 208\nxxxxxxxxxxxxxx\n",
+            "west/node-034/config-209.service": "[Service]\nDescription=Synthetic deployment entry 209\nxxxxxxxxxxxxxxx\n",
+            "test/node-035/config-210.note": "[Service]\nDescription=Synthetic deployment entry 210\nxxxxxxxxxxxxxxxx\n",
+            "archive/node-035/config-211.service": "[Service]\nDescription=Synthetic deployment entry 211\nxxxxxxxxxxxxxxxxx\n",
+            "east/node-035/config-212.service": "[Service]\nDescription=Synthetic deployment entry 212\nxxxxxxxxxxxxxxxxxx\n",
+            "west/node-035/config-213.service": "[Service]\nDescription=Synthetic deployment entry 213\nxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-035/config-214.service": "[Service]\nDescription=Synthetic deployment entry 214\nxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-035/config-215.note": "[Service]\nDescription=Synthetic deployment entry 215\nxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-036/config-216.service": "[Service]\nDescription=Synthetic deployment entry 216\nxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-036/config-217.service": "[Service]\nDescription=Synthetic deployment entry 217\nxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-036/config-218.service": "[Service]\nDescription=Synthetic deployment entry 218\nxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-036/config-219.service": "[Service]\nDescription=Synthetic deployment entry 219\nxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-036/config-220.note": "[Service]\nDescription=Synthetic deployment entry 220\nxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-036/config-221.service": "[Service]\nDescription=Synthetic deployment entry 221\nxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-037/config-222.service": "[Service]\nDescription=Synthetic deployment entry 222\nxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-037/config-223.service": "[Service]\nDescription=Synthetic deployment entry 223\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-037/config-224.service": "[Service]\nDescription=Synthetic deployment entry 224\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-037/config-225.note": "[Service]\nDescription=Synthetic deployment entry 225\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-037/config-226.service": "[Service]\nDescription=Synthetic deployment entry 226\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-037/config-227.service": "[Service]\nDescription=Synthetic deployment entry 227\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-038/config-228.service": "[Service]\nDescription=Synthetic deployment entry 228\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-038/config-229.service": "[Service]\nDescription=Synthetic deployment entry 229\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-038/config-230.note": "[Service]\nDescription=Synthetic deployment entry 230\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-038/config-231.service": "[Service]\nDescription=Synthetic deployment entry 231\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-038/config-232.service": "[Service]\nDescription=Synthetic deployment entry 232\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-038/config-233.service": "[Service]\nDescription=Synthetic deployment entry 233\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-039/config-234.service": "[Service]\nDescription=Synthetic deployment entry 234\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-039/config-235.note": "[Service]\nDescription=Synthetic deployment entry 235\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "east/node-039/config-236.service": "[Service]\nDescription=Synthetic deployment entry 236\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "west/node-039/config-237.service": "[Service]\nDescription=Synthetic deployment entry 237\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "test/node-039/config-238.service": "[Service]\nDescription=Synthetic deployment entry 238\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+            "archive/node-039/config-239.service": "[Service]\nDescription=Synthetic deployment entry 239\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+          },
+          "solution": "cd /srv/academy/course/find-active-services/work && find ../input -path ../input/archive -prune -o -type f -name '*.service' -size +100c -printf '%P\\n' | LC_ALL=C sort > active-services.txt",
+          "explanation": "Pruning prevents visiting the archive. Tests on the right select only regular service files beyond the threshold.",
+          "hints": [
+            "Tune one predicate at a time, then check the combined report.",
+            "Use pruning to exclude the archive branch.",
+            "The prune branch needs an alternative for all other paths.",
+            "Use a search limited to one zone to inspect file sizes before checking the full report."
+          ],
+          "mastery": true
+        }
+      ]
+    },
+    {
+      "unit": "xargs",
+      "title": "Safe argument lists with xargs",
+      "theory": [
+        "The GNU synopsis is xargs [OPTION...] [COMMAND [INITIAL-ARGUMENTS]]. xargs reads standard input and builds one or more argument lists for another command. It is useful when the receiver expects filenames or values as arguments rather than as standard input.",
+        "By default GNU xargs treats whitespace as separators and interprets quotes and backslashes. That is suitable only for controlled text. To pass arbitrary filenames, use a NUL-delimited producer such as find -print0 and xargs -0. Preserve the delimiter through intermediate tools, for example with sort -z.",
+        "Use -n to cap the number of input arguments per invocation. GNU xargs normally invokes the command once even with empty input. Use -r when an empty input should produce no invocation. For simple per-file actions, find -exec COMMAND {} + can avoid encoding filenames in a stream.",
+        "Give the receiver -- where it supports that convention, or pass paths prefixed with a directory to avoid option-like names. xargs does not run a shell unless you explicitly invoke one. Observe the downstream command’s exit behavior rather than assuming each item succeeded."
+      ],
+      "examples": [
+        {
+          "command": "printf 'edge-01 east edge-02 west\\n' | xargs -n 2 printf '%s|%s\\n'",
+          "explanation": "Limit each call to a controlled pair of fields."
+        },
+        {
+          "command": "find /srv/academy/course/batch-concatenate/input -type f -name '*.txt' -print0 | LC_ALL=C sort -z | xargs -0 -r cat --",
+          "explanation": "Sort path records without losing NUL delimiters."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "batch-pairs",
+          "title": "Build a host-to-zone mapping",
+          "difficulty": "Elementary",
+          "task": "The tokens in ../input/hosts.txt are host-and-zone pairs. Write one host|zone line per pair to hosts.map, preserving source order.",
+          "artifact": "hosts.map",
+          "expected": "edge-01|east\nedge-02|west\nworker-03|east\n",
+          "fixtures": {
+            "hosts.txt": "edge-01 east edge-02 west worker-03 east\n"
+          },
+          "solution": "cd /srv/academy/course/batch-pairs/work && xargs -n 2 printf '%s|%s\\n' < ../input/hosts.txt > hosts.map",
+          "explanation": "The input uses whitespace-delimited tokens by design. Each invocation takes exactly one pair.",
+          "hints": [
+            "The input alternates two kinds of tokens.",
+            "xargs can group a bounded number of arguments.",
+            "Use -n 2 to build pairs.",
+            "Preview with printf before saving the mapping."
+          ]
+        },
+        {
+          "id": "batch-concatenate",
+          "title": "Collect check results across paths",
+          "difficulty": "Elementary",
+          "task": "Concatenate the contents of all regular .txt files beneath ../input in C-locale pathname order, writing checks.txt. Some filenames contain spaces.",
+          "artifact": "checks.txt",
+          "expected": "config=ok\nnetwork=ok\nstorage=review\n",
+          "fixtures": {
+            "app/base config.txt": "config=ok\n",
+            "app/site network.txt": "network=ok\n",
+            "ops/storage check.txt": "storage=review\n",
+            "ops/README": "Ignore this note.\n"
+          },
+          "solution": "cd /srv/academy/course/batch-concatenate/work && find ../input -type f -name '*.txt' -print0 | LC_ALL=C sort -z | xargs -0 -r cat -- > checks.txt",
+          "explanation": "NUL delimiters preserve spaces while sorting and feeding cat.",
+          "hints": [
+            "A plain whitespace list changes these filenames.",
+            "Use find -print0 and xargs -0.",
+            "Intermediate sorting must also use a NUL delimiter.",
+            "Try a small NUL-delimited input before concatenating the reports."
+          ]
+        },
+        {
+          "id": "batch-empty",
+          "title": "Handle an empty batch",
+          "difficulty": "Elementary",
+          "task": "List regular .sig filenames under ../input and pass them to a reporting command. No entries are expected. Save a zero-byte file called signatures.txt without emitting a placeholder line.",
+          "artifact": "signatures.txt",
+          "expected": "",
+          "fixtures": {
+            "verified.txt": "All services healthy.\n",
+            "README": "No signature records for this snapshot.\n"
+          },
+          "solution": "cd /srv/academy/course/batch-empty/work && find ../input -type f -name '*.sig' -print0 | xargs -0 -r printf '%s\\n' > signatures.txt",
+          "explanation": "GNU xargs -r skips printf completely, so redirection creates a file containing no bytes.",
+          "hints": [
+            "An empty stream is different from a blank line.",
+            "Check what GNU xargs does when no records arrive.",
+            "Use -r to suppress an invocation on empty input.",
+            "Inspect wc -c signatures.txt after creating the report."
+          ]
+        },
+        {
+          "id": "batch-receipts",
+          "title": "Mastery Challenge · collect current receipts",
+          "difficulty": "Intermediate",
+          "task": "Combine the contents of all regular .txt files beneath ../input in C-locale pathname order, except files in archive. Save receipts.txt. Filenames include a leading dash, spaces, an apostrophe and an embedded newline.",
+          "artifact": "receipts.txt",
+          "expected": "REF-082\nREF-399\nREF-104\nREF-119\nREF-210\nREF-301\n",
+          "fixtures": {
+            "-leading.txt": "REF-082\n",
+            "route A.txt": "REF-104\nREF-119\n",
+            "route B.txt": "REF-210\n",
+            "team's notes.txt": "REF-301\n",
+            "first\nsecond.txt": "REF-399\n",
+            "archive/skipped.txt": "REF-000\n",
+            "README": "One reference per line.\n"
+          },
+          "solution": "cd /srv/academy/course/batch-receipts/work && find ../input -path ../input/archive -prune -o -type f -name '*.txt' -print0 | LC_ALL=C sort -z | xargs -0 -r cat -- > receipts.txt",
+          "explanation": "A NUL-delimited pipeline preserves every filename exactly. Pruning removes the archive before sorting.",
+          "hints": [
+            "Keep the filename boundary intact from the first stage to the last.",
+            "Combine find pruning, NUL-aware sorting and xargs.",
+            "A literal newline can be part of a file name, so do not treat lines as filename records.",
+            "Try previewing each argument through a per-item command on a small subset."
+          ],
+          "mastery": true
+        }
+      ]
+    },
+    {
+      "unit": "text-fields",
+      "title": "Field extraction with cut and tr",
+      "theory": [
+        "cut selects bytes, characters, or delimited fields. In cut -d DELIM -f LIST FILE, the delimiter is one character and LIST can contain individual positions and ranges. cut emits selected fields in input order, even if the list is written in another order.",
+        "Without -d, field selection uses a tab. With -s, lines missing the delimiter are skipped. A missing delimiter is different from an empty field: consecutive separators preserve an empty field position.",
+        "tr reads standard input and writes standard output. With two sets it translates characters. -d deletes characters and -s squeezes runs of selected characters. Quote bracket classes such as [:lower:] so Bash does not interpret them as filename patterns.",
+        "Use tr for character-level changes across the stream. Use a field-aware tool when only one column should change, and use a parser for quoted CSV with embedded commas. Set LC_ALL=C when the exercise requires ASCII byte-oriented behavior."
+      ],
+      "examples": [
+        {
+          "command": "cut -d '|' -f 1,3 /srv/academy/course/field-inventory/input/inventory.txt",
+          "explanation": "Select identifiers and owners using the pipe delimiter."
+        },
+        {
+          "command": "LC_ALL=C tr -d '\\r' < /srv/academy/course/field-line-endings/input/status.txt",
+          "explanation": "Remove carriage returns from line endings while retaining LF characters."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "field-inventory",
+          "title": "Extract service IDs and owners",
+          "difficulty": "Elementary",
+          "task": "From ../input/inventory.txt extract columns 1 and 3, preserving the pipe delimiter and source order. Save owners.txt.",
+          "artifact": "owners.txt",
+          "expected": "edge-01|platform\nworker-02|storage\nauth-03|identity\n",
+          "fixtures": {
+            "inventory.txt": "edge-01|active|platform|iad\nworker-02|draining|storage|fra\nauth-03|active|identity|iad\n"
+          },
+          "solution": "cd /srv/academy/course/field-inventory/work && cut -d '|' -f 1,3 ../input/inventory.txt > owners.txt",
+          "explanation": "cut retains the delimiter between the two selected fields.",
+          "hints": [
+            "The delimiter is part of the input format.",
+            "Use cut in field mode.",
+            "Quote the delimiter and select fields 1 and 3.",
+            "Try extracting field 1 alone before combining the field positions."
+          ]
+        },
+        {
+          "id": "field-empty",
+          "title": "Preserve empty ownership fields",
+          "difficulty": "Elementary",
+          "task": "Extract columns 1 and 3 from the pipe-delimited records in ../input/handover.txt. Skip the undelimited header note. Keep the delimiter even for the record with an empty owner. Save handover.txt.",
+          "artifact": "handover.txt",
+          "expected": "edge-01|platform\nworker-02|\nauth-03|identity\n",
+          "fixtures": {
+            "handover.txt": "Handover exported by regional operations\nedge-01|active|platform\nworker-02|pending|\nauth-03|active|identity\n"
+          },
+          "solution": "cd /srv/academy/course/field-empty/work && cut -s -d '|' -f 1,3 ../input/handover.txt > handover.txt",
+          "explanation": "The -s flag skips the note because it has no delimiter. The trailing delimiter still represents a valid empty field.",
+          "hints": [
+            "A line without a delimiter is different from a delimited line with an empty field.",
+            "cut has a switch for suppressing lines without a delimiter.",
+            "Use -s alongside the same delimiter and field list.",
+            "Compare the exported note with the worker record, which contains separators."
+          ]
+        },
+        {
+          "id": "field-line-endings",
+          "title": "Normalize line endings",
+          "difficulty": "Elementary",
+          "task": "Convert ../input/status.txt from CRLF to Unix LF line endings as status.txt. Keep all status text and the final newline.",
+          "artifact": "status.txt",
+          "expected": "edge=ready\nworker=draining\n",
+          "fixtures": {
+            "status.txt": "edge=ready\r\nworker=draining\r\n"
+          },
+          "solution": "cd /srv/academy/course/field-line-endings/work && LC_ALL=C tr -d '\\r' < ../input/status.txt > status.txt",
+          "explanation": "The known fixture has CR only before LF. Deleting CR leaves the record separators and content intact.",
+          "hints": [
+            "Unix line feeds do not require carriage returns.",
+            "tr can delete a character from standard input.",
+            "Use -d with the carriage-return escape, not the newline escape.",
+            "View the bytes with od -c if the carriage returns are invisible in the terminal."
+          ]
+        },
+        {
+          "id": "field-normalize",
+          "title": "Mastery Challenge · normalize node labels",
+          "difficulty": "Intermediate",
+          "task": "From tab-delimited ../input/export.tsv extract column 2 from ACTIVE records only. Lowercase those labels, keep their original order, and write active-labels.txt. The status field is column 1.",
+          "artifact": "active-labels.txt",
+          "expected": "edge-01\nauth-01\nworker-03\n",
+          "fixtures": {
+            "export.tsv": "ACTIVE\tEDGE-01\tplatform\nIDLE\tWORKER-01\tstorage\nACTIVE\tAUTH-01\tidentity\nINACTIVE\tEDGE-02\tplatform\nACTIVE\tWORKER-03\tstorage\n"
+          },
+          "solution": "cd /srv/academy/course/field-normalize/work && grep -E '^ACTIVE[[:blank:]]' ../input/export.tsv | cut -f 2 | LC_ALL=C tr '[:upper:]' '[:lower:]' > active-labels.txt",
+          "explanation": "The first stage matches the exact leading status, cut uses the default tab delimiter, and tr normalizes the selected labels.",
+          "hints": [
+            "Filter records before extracting labels.",
+            "Combine an anchored filter, tab-delimited field extraction and translation.",
+            "An unanchored ACTIVE match also finds INACTIVE.",
+            "Inspect each intermediate stream before saving the result."
+          ],
+          "mastery": true
+        }
+      ]
+    },
+    {
+      "unit": "text-counts",
+      "title": "Sorting, grouping and counting records",
+      "theory": [
+        "sort orders complete lines unless you specify a key. LC_ALL=C makes output independent of the user locale. Use -k to choose fields, and apply n or r to an individual key when only that key should be numeric or reverse.",
+        "uniq checks adjacent equal lines. With -c it prefixes each adjacent group with its count, and with -d it reports only groups with duplicates. When equal records are scattered, sort first. sort -u emits unique records but does not report each group size.",
+        "wc -l counts newline bytes. It is useful after a filter and can differ from the apparent line count if the last record lacks a newline. Reading on standard input suppresses the input filename in the report.",
+        "For a top-N report, choose the records first, extract the key, count equal keys, sort by the numeric count, choose a deterministic tie-breaker, and then apply head. Truncating early changes what can be counted."
+      ],
+      "examples": [
+        {
+          "command": "LC_ALL=C sort /srv/academy/course/count-services/input/services.txt | uniq -c",
+          "explanation": "Group duplicate service names before counting."
+        },
+        {
+          "command": "LC_ALL=C sort -k1,1nr -k2,2 /srv/academy/course/count-rank/input/counts.txt",
+          "explanation": "Rank by descending count, then by ascending name."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "count-services",
+          "title": "Count service occurrences",
+          "difficulty": "Elementary",
+          "task": "Group equal service names in ../input/services.txt. Write each count followed by its service name, in C-locale service-name order, to service-counts.txt. Alignment spaces are optional.",
+          "artifact": "service-counts.txt",
+          "expected": "2 api\n2 cache\n1 metrics\n3 worker\n",
+          "fixtures": {
+            "services.txt": "worker\napi\ncache\nworker\nmetrics\napi\nworker\ncache\n"
+          },
+          "solution": "cd /srv/academy/course/count-services/work && LC_ALL=C sort ../input/services.txt | uniq -c > service-counts.txt",
+          "explanation": "Sorting makes duplicate service names adjacent. uniq -c then emits one row per distinct name.",
+          "hints": [
+            "Equal service names are scattered across the file.",
+            "Use sort to group them before uniq.",
+            "The -c flag emits a count for each adjacent group.",
+            "Compare uniq -c by itself with the sorted pipeline."
+          ],
+          "comparison": "fields"
+        },
+        {
+          "id": "count-distinct",
+          "title": "Count distinct target hosts",
+          "difficulty": "Elementary",
+          "task": "Count distinct host names in ../input/targets.txt. Save just the decimal count and a final newline in distinct.txt.",
+          "artifact": "distinct.txt",
+          "expected": "5\n",
+          "fixtures": {
+            "targets.txt": "alpha\nbeta\nalpha\nedge\nworker\nbeta\nedge\napi\n"
+          },
+          "solution": "cd /srv/academy/course/count-distinct/work && LC_ALL=C sort -u ../input/targets.txt | wc -l > distinct.txt",
+          "explanation": "sort -u retains one line per hostname, and wc -l counts those lines.",
+          "hints": [
+            "Repeated hosts must contribute only once.",
+            "Use a unique sorted stream and count its records.",
+            "sort -u combines the first two steps.",
+            "Inspect the intermediate unique list before piping it to wc."
+          ]
+        },
+        {
+          "id": "count-rank",
+          "title": "Rank counts with deterministic ties",
+          "difficulty": "Elementary",
+          "task": "Sort ../input/counts.txt by descending numeric count. Break ties by ascending service name in the C locale. Preserve the rows and write ranking.txt.",
+          "artifact": "ranking.txt",
+          "expected": "34 worker\n12 api\n12 edge\n9 cache\n2 auth\n",
+          "fixtures": {
+            "counts.txt": "9 cache\n12 edge\n2 auth\n34 worker\n12 api\n"
+          },
+          "solution": "cd /srv/academy/course/count-rank/work && LC_ALL=C sort -k1,1nr -k2,2 ../input/counts.txt > ranking.txt",
+          "explanation": "The reverse numeric suffix applies only to the first field. The second key is textual and ascending.",
+          "hints": [
+            "Compare counts numerically so 12 precedes 9.",
+            "Use two sort keys.",
+            "-k1,1nr reverses numeric comparison for the first field only.",
+            "A global -r also reverses ties. Use a key-specific modifier instead."
+          ]
+        },
+        {
+          "id": "count-404-sources",
+          "title": "Mastery Challenge · rank HTTP 404 sources",
+          "difficulty": "Intermediate",
+          "task": "The gateway log in ../input/access.tsv contains 1,001 TSV records with client IP, HTTP status and route, in that order. Produce the top ten IPs by number of HTTP 404 responses. Each row must contain count then IP. Sort counts descending and break ties by IP text in the C locale. Save top404.txt. A route that contains 404 is not evidence of a 404 response.",
+          "artifact": "top404.txt",
+          "expected": "24 192.0.2.2\n23 192.0.2.3\n20 192.0.2.4\n19 192.0.2.5\n17 192.0.2.6\n14 192.0.2.7\n14 192.0.2.8\n12 192.0.2.9\n10 192.0.2.10\n9 192.0.2.11\n",
+          "fixtures": {
+            "access.tsv": "192.0.2.1\t503\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t200\t/api/orders\n192.0.2.8\t200\t/assets/styles.css\n192.0.2.7\t200\t/health\n192.0.2.6\t200\t/v2/404-docs\n192.0.2.5\t200\t/api/orders\n192.0.2.4\t200\t/assets/styles.css\n192.0.2.3\t200\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t503\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t200\t/assets/styles.css\n192.0.2.9\t200\t/health\n192.0.2.8\t200\t/v2/404-docs\n192.0.2.7\t200\t/api/orders\n192.0.2.6\t200\t/assets/styles.css\n192.0.2.5\t200\t/health\n192.0.2.4\t200\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t503\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t200\t/api/orders\n192.0.2.8\t200\t/assets/styles.css\n192.0.2.7\t200\t/health\n192.0.2.6\t200\t/v2/404-docs\n192.0.2.5\t200\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t503\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t200\t/assets/styles.css\n192.0.2.9\t200\t/health\n192.0.2.8\t200\t/v2/404-docs\n192.0.2.7\t200\t/api/orders\n192.0.2.6\t200\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t404\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t503\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t200\t/api/orders\n192.0.2.8\t200\t/assets/styles.css\n192.0.2.7\t200\t/health\n192.0.2.6\t404\t/v2/404-docs\n192.0.2.5\t404\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t503\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t200\t/assets/styles.css\n192.0.2.9\t200\t/health\n192.0.2.8\t200\t/v2/404-docs\n192.0.2.7\t404\t/api/orders\n192.0.2.6\t404\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t404\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t503\t/api/orders\n192.0.2.8\t404\t/assets/styles.css\n192.0.2.7\t404\t/health\n192.0.2.6\t404\t/v2/404-docs\n192.0.2.5\t404\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t200\t/assets/styles.css\n192.0.2.9\t404\t/health\n192.0.2.8\t404\t/v2/404-docs\n192.0.2.7\t404\t/api/orders\n192.0.2.6\t404\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t503\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t404\t/v2/404-docs\n192.0.2.9\t404\t/api/orders\n192.0.2.8\t404\t/assets/styles.css\n192.0.2.7\t404\t/health\n192.0.2.6\t404\t/v2/404-docs\n192.0.2.5\t404\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t503\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t404\t/api/orders\n192.0.2.10\t404\t/assets/styles.css\n192.0.2.9\t404\t/health\n192.0.2.8\t404\t/v2/404-docs\n192.0.2.7\t404\t/api/orders\n192.0.2.6\t404\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t404\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t503\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t404\t/assets/styles.css\n192.0.2.11\t404\t/health\n192.0.2.10\t404\t/v2/404-docs\n192.0.2.9\t404\t/api/orders\n192.0.2.8\t404\t/assets/styles.css\n192.0.2.7\t404\t/health\n192.0.2.6\t404\t/v2/404-docs\n192.0.2.5\t404\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t503\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t404\t/health\n192.0.2.12\t404\t/v2/404-docs\n192.0.2.11\t404\t/api/orders\n192.0.2.10\t404\t/assets/styles.css\n192.0.2.9\t404\t/health\n192.0.2.8\t404\t/v2/404-docs\n192.0.2.7\t404\t/api/orders\n192.0.2.6\t404\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t404\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t503\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t404\t/v2/404-docs\n192.0.2.13\t404\t/api/orders\n192.0.2.12\t404\t/assets/styles.css\n192.0.2.11\t404\t/health\n192.0.2.10\t404\t/v2/404-docs\n192.0.2.9\t404\t/api/orders\n192.0.2.8\t404\t/assets/styles.css\n192.0.2.7\t404\t/health\n192.0.2.6\t404\t/v2/404-docs\n192.0.2.5\t404\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t503\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t404\t/api/orders\n192.0.2.14\t404\t/assets/styles.css\n192.0.2.13\t404\t/health\n192.0.2.12\t404\t/v2/404-docs\n192.0.2.11\t404\t/api/orders\n192.0.2.10\t404\t/assets/styles.css\n192.0.2.9\t404\t/health\n192.0.2.8\t404\t/v2/404-docs\n192.0.2.7\t404\t/api/orders\n192.0.2.6\t404\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t404\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t404\t/assets/styles.css\n192.0.2.15\t404\t/health\n192.0.2.14\t404\t/v2/404-docs\n192.0.2.13\t404\t/api/orders\n192.0.2.12\t503\t/assets/styles.css\n192.0.2.11\t404\t/health\n192.0.2.10\t404\t/v2/404-docs\n192.0.2.9\t404\t/api/orders\n192.0.2.8\t404\t/assets/styles.css\n192.0.2.7\t404\t/health\n192.0.2.6\t404\t/v2/404-docs\n192.0.2.5\t404\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t404\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t404\t/health\n192.0.2.16\t404\t/v2/404-docs\n192.0.2.15\t404\t/api/orders\n192.0.2.14\t404\t/assets/styles.css\n192.0.2.13\t404\t/health\n192.0.2.12\t404\t/v2/404-docs\n192.0.2.11\t404\t/api/orders\n192.0.2.10\t404\t/assets/styles.css\n192.0.2.9\t404\t/health\n192.0.2.8\t404\t/v2/404-docs\n192.0.2.7\t503\t/api/orders\n192.0.2.6\t404\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t404\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t404\t/v2/404-docs\n192.0.2.17\t404\t/api/orders\n192.0.2.16\t404\t/assets/styles.css\n192.0.2.15\t404\t/health\n192.0.2.14\t404\t/v2/404-docs\n192.0.2.13\t404\t/api/orders\n192.0.2.12\t404\t/assets/styles.css\n192.0.2.11\t404\t/health\n192.0.2.10\t404\t/v2/404-docs\n192.0.2.9\t404\t/api/orders\n192.0.2.8\t404\t/assets/styles.css\n192.0.2.7\t404\t/health\n192.0.2.6\t404\t/v2/404-docs\n192.0.2.5\t404\t/api/orders\n192.0.2.4\t404\t/assets/styles.css\n192.0.2.3\t404\t/health\n192.0.2.2\t503\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t200\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t404\t/api/orders\n192.0.2.18\t404\t/assets/styles.css\n192.0.2.17\t404\t/health\n192.0.2.16\t404\t/v2/404-docs\n192.0.2.15\t404\t/api/orders\n192.0.2.14\t404\t/assets/styles.css\n192.0.2.13\t404\t/health\n192.0.2.12\t404\t/v2/404-docs\n192.0.2.11\t404\t/api/orders\n192.0.2.10\t404\t/assets/styles.css\n192.0.2.9\t404\t/health\n192.0.2.8\t404\t/v2/404-docs\n192.0.2.7\t404\t/api/orders\n192.0.2.6\t404\t/assets/styles.css\n192.0.2.5\t404\t/health\n192.0.2.4\t404\t/v2/404-docs\n192.0.2.3\t404\t/api/orders\n192.0.2.2\t404\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t503\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t200\t/v2/404-docs\n192.0.2.2\t200\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t200\t/api/orders\n192.0.2.8\t200\t/assets/styles.css\n192.0.2.7\t200\t/health\n192.0.2.6\t200\t/v2/404-docs\n192.0.2.5\t200\t/api/orders\n192.0.2.4\t200\t/assets/styles.css\n192.0.2.3\t200\t/health\n192.0.2.2\t200\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t503\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t200\t/api/orders\n192.0.2.3\t200\t/assets/styles.css\n192.0.2.2\t404\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t200\t/assets/styles.css\n192.0.2.9\t200\t/health\n192.0.2.8\t200\t/v2/404-docs\n192.0.2.7\t200\t/api/orders\n192.0.2.6\t200\t/assets/styles.css\n192.0.2.5\t200\t/health\n192.0.2.4\t200\t/v2/404-docs\n192.0.2.3\t200\t/api/orders\n192.0.2.2\t200\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t503\t/api/orders\n192.0.2.5\t200\t/assets/styles.css\n192.0.2.4\t200\t/health\n192.0.2.3\t404\t/v2/404-docs\n192.0.2.2\t404\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t200\t/api/orders\n192.0.2.8\t200\t/assets/styles.css\n192.0.2.7\t200\t/health\n192.0.2.6\t200\t/v2/404-docs\n192.0.2.5\t200\t/api/orders\n192.0.2.4\t200\t/assets/styles.css\n192.0.2.3\t200\t/health\n192.0.2.2\t200\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t200\t/health\n192.0.2.5\t200\t/v2/404-docs\n192.0.2.4\t404\t/api/orders\n192.0.2.3\t404\t/assets/styles.css\n192.0.2.2\t404\t/health\n192.0.2.1\t503\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t200\t/assets/styles.css\n192.0.2.9\t200\t/health\n192.0.2.8\t200\t/v2/404-docs\n192.0.2.7\t200\t/api/orders\n192.0.2.6\t200\t/assets/styles.css\n192.0.2.5\t200\t/health\n192.0.2.4\t200\t/v2/404-docs\n192.0.2.3\t200\t/api/orders\n192.0.2.2\t200\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t200\t/v2/404-docs\n192.0.2.6\t200\t/api/orders\n192.0.2.5\t404\t/assets/styles.css\n192.0.2.4\t404\t/health\n192.0.2.3\t404\t/v2/404-docs\n192.0.2.2\t404\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t503\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t200\t/api/orders\n192.0.2.8\t200\t/assets/styles.css\n192.0.2.7\t200\t/health\n192.0.2.6\t200\t/v2/404-docs\n192.0.2.5\t200\t/api/orders\n192.0.2.4\t200\t/assets/styles.css\n192.0.2.3\t200\t/health\n192.0.2.2\t200\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t200\t/api/orders\n192.0.2.7\t200\t/assets/styles.css\n192.0.2.6\t404\t/health\n192.0.2.5\t404\t/v2/404-docs\n192.0.2.4\t404\t/api/orders\n192.0.2.3\t404\t/assets/styles.css\n192.0.2.2\t404\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t503\t/assets/styles.css\n192.0.2.9\t200\t/health\n192.0.2.8\t200\t/v2/404-docs\n192.0.2.7\t200\t/api/orders\n192.0.2.6\t200\t/assets/styles.css\n192.0.2.5\t200\t/health\n192.0.2.4\t200\t/v2/404-docs\n192.0.2.3\t200\t/api/orders\n192.0.2.2\t200\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t200\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t200\t/assets/styles.css\n192.0.2.8\t200\t/health\n192.0.2.7\t404\t/v2/404-docs\n192.0.2.6\t404\t/api/orders\n192.0.2.5\t404\t/assets/styles.css\n192.0.2.4\t404\t/health\n192.0.2.3\t404\t/v2/404-docs\n192.0.2.2\t404\t/api/orders\n192.0.2.1\t200\t/assets/styles.css\n192.0.2.19\t200\t/health\n192.0.2.18\t200\t/v2/404-docs\n192.0.2.17\t200\t/api/orders\n192.0.2.16\t200\t/assets/styles.css\n192.0.2.15\t200\t/health\n192.0.2.14\t200\t/v2/404-docs\n192.0.2.13\t200\t/api/orders\n192.0.2.12\t200\t/assets/styles.css\n192.0.2.11\t200\t/health\n192.0.2.10\t200\t/v2/404-docs\n192.0.2.9\t200\t/api/orders\n192.0.2.8\t200\t/assets/styles.css\n192.0.2.7\t200\t/health\n192.0.2.6\t200\t/v2/404-docs\n192.0.2.5\t503\t/api/orders\n192.0.2.4\t200\t/assets/styles.css\n192.0.2.3\t200\t/health\n192.0.2.2\t200\t/v2/404-docs\n192.0.2.1\t200\t/api/orders\n192.0.2.19\t200\t/assets/styles.css\n192.0.2.18\t200\t/health\n192.0.2.17\t200\t/v2/404-docs\n192.0.2.16\t200\t/api/orders\n192.0.2.15\t200\t/assets/styles.css\n192.0.2.14\t200\t/health\n192.0.2.13\t200\t/v2/404-docs\n192.0.2.12\t200\t/api/orders\n192.0.2.11\t200\t/assets/styles.css\n192.0.2.10\t200\t/health\n192.0.2.9\t200\t/v2/404-docs\n192.0.2.8\t404\t/api/orders\n192.0.2.7\t404\t/assets/styles.css\n192.0.2.6\t404\t/health\n192.0.2.5\t404\t/v2/404-docs\n192.0.2.4\t404\t/api/orders\n192.0.2.3\t404\t/assets/styles.css\n192.0.2.2\t404\t/health\n192.0.2.1\t200\t/v2/404-docs\n192.0.2.19\t200\t/api/orders\n192.0.2.18\t200\t/assets/styles.css\n192.0.2.17\t200\t/health\n192.0.2.16\t200\t/v2/404-docs\n192.0.2.15\t200\t/api/orders\n192.0.2.14\t200\t/assets/styles.css\n192.0.2.13\t200\t/health\n192.0.2.12\t200\t/v2/404-docs\n192.0.2.11\t200\t/api/orders\n192.0.2.10\t200\t/assets/styles.css\n192.0.2.9\t200\t/health\n192.0.2.8\t200\t/v2/404-docs\n192.0.2.7\t200\t/api/orders\n192.0.2.6\t200\t/assets/styles.css\n192.0.2.5\t200\t/health\n192.0.2.4\t200\t/v2/404-docs\n192.0.2.3\t200\t/api/orders\n192.0.2.2\t200\t/assets/styles.css\n192.0.2.1\t200\t/health\n192.0.2.19\t503\t/v2/404-docs\n192.0.2.18\t200\t/api/orders\n192.0.2.17\t200\t/assets/styles.css\n192.0.2.16\t200\t/health\n192.0.2.15\t200\t/v2/404-docs\n192.0.2.14\t200\t/api/orders\n192.0.2.13\t200\t/assets/styles.css\n192.0.2.12\t200\t/health\n192.0.2.11\t200\t/v2/404-docs\n192.0.2.10\t200\t/api/orders\n192.0.2.9\t404\t/assets/styles.css\n192.0.2.8\t404\t/health\n"
+          },
+          "solution": "cd /srv/academy/course/count-404-sources/work && grep $'\\t404\\t' ../input/access.tsv | cut -f 1 | LC_ALL=C sort | uniq -c | LC_ALL=C sort -k1,1nr -k2,2 | head -n 10 > top404.txt",
+          "explanation": "The first stage checks the status field. The pipeline groups client IPs, ranks counts consistently, and limits the final ranking to ten rows.",
+          "hints": [
+            "Separate the HTTP status field from the route.",
+            "Use tab boundaries and inspect the resulting records before extracting IPs.",
+            "Sort IPs before counting duplicates, then sort the totals numerically.",
+            "Apply head only to the final ranking and use a second key for ties."
+          ],
+          "mastery": true,
+          "comparison": "fields"
+        }
+      ]
+    }
+  ],
+  "topics": {
+    "site-record": [
+      "ls",
+      "cp"
+    ],
+    "quoted-path": [
+      "quoting",
+      "redirection"
+    ],
+    "current-config": [
+      "symbolic links",
+      "cat"
+    ],
+    "deployment-handover": [
+      "quoting",
+      "cat",
+      "redirection"
+    ],
+    "log-sample": [
+      "tail",
+      "redirection"
+    ],
+    "stream-count": [
+      "grep",
+      "wc",
+      "pipes"
+    ],
+    "stream-separation": [
+      "file descriptors",
+      "redirection"
+    ],
+    "release-stream-review": [
+      "grep",
+      "tail",
+      "pipes"
+    ],
+    "literal-path": [
+      "grep"
+    ],
+    "error-lines": [
+      "grep",
+      "regular expressions"
+    ],
+    "gateway-review": [
+      "grep",
+      "regular expressions"
+    ],
+    "gateway-incident-count": [
+      "grep",
+      "regular expressions",
+      "pipes"
+    ],
+    "find-configs": [
+      "find",
+      "sort"
+    ],
+    "find-depth": [
+      "find"
+    ],
+    "find-size": [
+      "find"
+    ],
+    "find-formats": [
+      "find",
+      "shell quoting"
+    ],
+    "find-active-services": [
+      "find",
+      "sort"
+    ],
+    "batch-pairs": [
+      "xargs",
+      "printf"
+    ],
+    "batch-concatenate": [
+      "find",
+      "xargs",
+      "pipes"
+    ],
+    "batch-empty": [
+      "xargs",
+      "redirection"
+    ],
+    "batch-receipts": [
+      "find",
+      "xargs",
+      "sort"
+    ],
+    "field-inventory": [
+      "cut"
+    ],
+    "field-empty": [
+      "cut"
+    ],
+    "field-line-endings": [
+      "tr"
+    ],
+    "field-normalize": [
+      "grep",
+      "cut",
+      "tr"
+    ],
+    "count-services": [
+      "sort",
+      "uniq"
+    ],
+    "count-distinct": [
+      "sort",
+      "wc"
+    ],
+    "count-rank": [
+      "sort"
+    ],
+    "count-404-sources": [
+      "grep",
+      "cut",
+      "sort",
+      "uniq",
+      "head"
+    ]
+  },
+  "reviews": [
+    {
+      "id": "handover-review",
+      "parent": "quoted-path",
+      "title": "Review · preserve a maintenance note",
+      "difficulty": "Beginner",
+      "task": "Copy the unchanged text from ../input/Maintenance notes.txt into maintenance.txt in the work folder.",
+      "artifact": "maintenance.txt",
+      "expected": "Window: Sunday 02:00 UTC\nOwner: storage\n",
+      "fixtures": {
+        "Maintenance notes.txt": "Window: Sunday 02:00 UTC\nOwner: storage\n"
+      },
+      "hints": [
+        "Preserve every byte.",
+        "Use cp or use cat with redirection.",
+        "Put the source path in quotes.",
+        "From the work folder, try ls -l ../input first."
+      ],
+      "solution": "cd /srv/academy/course/handover-review/work && cp '../input/Maintenance notes.txt' maintenance.txt",
+      "explanation": "Quoting preserves the space in the source filename."
+    },
+    {
+      "id": "literal-path-review",
+      "parent": "literal-path",
+      "title": "Review · verify a literal match",
+      "difficulty": "Elementary",
+      "task": "Save the complete records that contain the literal string /srv/app.v2/config.ini as matches.txt. Then enter the grep options and pattern you used below. The academy runs grep on the same input to check your approach.",
+      "artifact": "matches.txt",
+      "expected": "read /srv/app.v2/config.ini\nreload /srv/app.v2/config.ini\n",
+      "fixtures": {
+        "audit.log": "read /srv/app.v2/config.ini\nread /srv/appXv2/config.ini\nreload /srv/app.v2/config.ini\n"
+      },
+      "assessment": {
+        "fixture": "audit.log",
+        "pattern": "/srv/app.v2/config.ini"
+      },
+      "hints": [
+        "The periods are literal filename characters.",
+        "Use grep in fixed-string mode.",
+        "Use -F or --fixed-strings before the pattern. The check supplies the source file.",
+        "grep -F 'example.txt' sample.log reads sample.log and treats the dot literally. Enter only the options and pattern below."
+      ],
+      "solution": "cd /srv/academy/course/literal-path-review/work && grep -F '/srv/app.v2/config.ini' ../input/audit.log > matches.txt",
+      "explanation": "Fixed-string matching avoids the false positive from the lookalike path."
+    },
+    {
+      "id": "find-link-review",
+      "parent": "find-configs",
+      "title": "Review · distinguish deployment links",
+      "difficulty": "Elementary",
+      "task": "List the relative paths to symbolic links with a .conf suffix under ../input. Include nested matches, exclude their regular-file targets, and write links.txt in C-locale sorted order.",
+      "artifact": "links.txt",
+      "expected": "east/current.conf\nwest/next.conf\n",
+      "fixtures": {
+        "east/v1.conf": "port=9071\n",
+        "west/v2.conf": "port=9072\n"
+      },
+      "links": {
+        "east/current.conf": "east/v1.conf",
+        "west/next.conf": "west/v2.conf",
+        "latest": "west/v2.conf"
+      },
+      "hints": [
+        "The report describes links themselves, not the files they refer to.",
+        "Use find to combine a link-type test with a basename test.",
+        "-type l selects symbolic links; avoid following links while walking the tree.",
+        "Try listing all links first, then narrow the suffix."
+      ],
+      "solution": "cd /srv/academy/course/find-link-review/work && find ../input -type l -name '*.conf' -printf '%P\\n' | LC_ALL=C sort > links.txt",
+      "explanation": "The default traversal does not follow the link entries. The -type l test selects the references instead of their targets."
+    }
+  ]
+}

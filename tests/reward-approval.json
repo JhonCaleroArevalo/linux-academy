@@ -1,0 +1,202 @@
+{
+  "mastery.first": [
+    1,
+    "Available"
+  ],
+  "mastery.25": [
+    2,
+    "Available"
+  ],
+  "mastery.50": [
+    3,
+    "Available"
+  ],
+  "mastery.100": [
+    4,
+    "Available"
+  ],
+  "mastery.200": [
+    7,
+    "Available"
+  ],
+  "mastery.400": [
+    14,
+    "Available"
+  ],
+  "mastery.800": [
+    22,
+    "Future"
+  ],
+  "mastery.1600": [
+    35,
+    "Future"
+  ],
+  "hardcore.first": [
+    2,
+    "Available"
+  ],
+  "hardcore.5": [
+    1,
+    "Available"
+  ],
+  "hardcore.15": [
+    2,
+    "Available"
+  ],
+  "hardcore.30": [
+    4,
+    "Available"
+  ],
+  "hardcore.50": [
+    10,
+    "Available"
+  ],
+  "hardcore.100": [
+    16,
+    "Available"
+  ],
+  "hardcore.200": [
+    25,
+    "Available"
+  ],
+  "hardcore.perfect-100": [
+    22,
+    "Available"
+  ],
+  "hardcore.five-chapters": [
+    7,
+    "Available"
+  ],
+  "speed.first-half": [
+    1,
+    "Available"
+  ],
+  "speed.five-30": [
+    4,
+    "Available"
+  ],
+  "speed.ten-50": [
+    4,
+    "Available"
+  ],
+  "speed.twenty-40": [
+    12,
+    "Available"
+  ],
+  "speed.difficult-20": [
+    4,
+    "Available"
+  ],
+  "speed.four-chapters": [
+    6,
+    "Available"
+  ],
+  "speed.five-difficult-30": [
+    12,
+    "Available"
+  ],
+  "independence.5": [
+    1,
+    "Available"
+  ],
+  "independence.15": [
+    3,
+    "Available"
+  ],
+  "independence.30": [
+    7,
+    "Available"
+  ],
+  "independence.50": [
+    12,
+    "Available"
+  ],
+  "independence.100": [
+    20,
+    "Available"
+  ],
+  "independence.difficult-20": [
+    10,
+    "Available"
+  ],
+  "dedication.3": [
+    1,
+    "Available"
+  ],
+  "dedication.5": [
+    2,
+    "Available"
+  ],
+  "dedication.7": [
+    3,
+    "Available"
+  ],
+  "dedication.15": [
+    5,
+    "Available"
+  ],
+  "dedication.30": [
+    10,
+    "Available"
+  ],
+  "dedication.90": [
+    16,
+    "Available"
+  ],
+  "dedication.365": [
+    30,
+    "Available"
+  ],
+  "resilience.clean-20": [
+    4,
+    "Available"
+  ],
+  "resilience.clean-difficult-10": [
+    5,
+    "Available"
+  ],
+  "resilience.clean-eight-chapters": [
+    12,
+    "Available"
+  ],
+  "resilience.difficult-five-days": [
+    6,
+    "Available"
+  ],
+  "resilience.service-reliability": [
+    5,
+    "Available"
+  ],
+  "resilience.incident-15": [
+    10,
+    "Available"
+  ],
+  "resilience.platform-4": [
+    7,
+    "Available"
+  ],
+  "legacy.perfect-20": [
+    5,
+    "Available"
+  ],
+  "legacy.perfect-50": [
+    12,
+    "Available"
+  ],
+  "legacy.dual-50": [
+    16,
+    "Available"
+  ],
+  "legacy.complete": [
+    25,
+    "Available"
+  ],
+  "legacy.root": [
+    12,
+    "Available"
+  ],
+  "legacy.root-complete": [
+    30,
+    "Available"
+  ]
+}

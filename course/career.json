@@ -1,0 +1,279 @@
+{
+  "chapters": [
+    {
+      "id": "onboarding",
+      "role": "IT Trainee",
+      "title": "Infrastructure Onboarding",
+      "responsibility": "Find operating records, inspect files, and produce accurate evidence for supervised handovers.",
+      "card": "Jacnix Technologies is growing and has hired you for your curiosity and analytical skills. As an IT Trainee, you’ll learn your way around Linux and support shift handovers with accurate records. As colleagues come to rely on your work, you’ll take on more responsibility and have a path to leading critical infrastructure operations.",
+      "units": [
+        "shell-terminal",
+        "shell-streams",
+        "log-filtering",
+        "find",
+        "xargs",
+        "text-fields",
+        "text-counts"
+      ],
+      "image": "career-onboarding.png"
+    },
+    {
+      "id": "operations-support",
+      "role": "IT Operations Technician",
+      "title": "Operations Support",
+      "responsibility": "Triage log and file requests, consult local documentation, and handle working copies for operations tickets.",
+      "card": "Your handovers have earned you a place on the operations desk. As an IT Operations Technician, you’ll take first ownership of tickets, check logs and file metadata, and consult local documentation. The next shift should be able to act on your findings without repeating your investigation.",
+      "units": [
+        "grep-investigation",
+        "shell-discovery",
+        "manual-navigation",
+        "file-metadata",
+        "file-mutations",
+        "file-inspection"
+      ]
+    },
+    {
+      "id": "operations-automation",
+      "role": "Operations Automation Technician",
+      "title": "Operations Automation",
+      "responsibility": "Reconcile inventories, compose dependable pipelines, and build scripts with explicit inputs and outputs.",
+      "card": "The desk now depends on reports that can be reproduced across shifts. As an Operations Automation Technician, you’ll reconcile operational records and automate small jobs in Bash. Your teammates need scripts with clear inputs, predictable results, and failures they can interpret.",
+      "units": [
+        "text-awk",
+        "manual-search",
+        "text-sed",
+        "text-comparison",
+        "text-joins",
+        "file-content-encoding",
+        "shell-pipeline-status",
+        "find-advanced",
+        "shell-navigation-practice",
+        "shell-script-input",
+        "script-interface"
+      ]
+    },
+    {
+      "id": "system-administration",
+      "role": "Junior Linux Administrator",
+      "title": "System Administration",
+      "responsibility": "Inspect permissions and platform state, verify backups, and diagnose bounded service and network issues before escalation.",
+      "card": "You’re joining the Linux administration rotation as a Junior Linux Administrator. Own bounded cases across permissions, hosts, services, storage, and networks. You’ll learn which checks you can complete independently and what evidence a colleague needs when you escalate.",
+      "units": [
+        "identity-permissions",
+        "process-lifecycle",
+        "process-observability",
+        "system-observation",
+        "linux-system-views",
+        "storage-usage",
+        "archive-restore",
+        "debian-package-query",
+        "service-evidence",
+        "network-observation",
+        "network-http",
+        "tls-diagnostics",
+        "defensive-file-integrity",
+        "vim-config",
+        "diagnostic-evidence"
+      ]
+    },
+    {
+      "id": "service-reliability",
+      "role": "Linux Systems Administrator",
+      "title": "Service Reliability",
+      "responsibility": "Verify maintenance artifacts, platform capacity and local package state. Preserve exact file and record boundaries in multi-step work.",
+      "card": "As a Linux Systems Administrator, you’ll own reliability checks before maintenance and handovers. Check that artifacts can be recovered, that inventories reflect platform capacity and package state, and that your records preserve the details the next administrator will need.",
+      "units": [
+        "archive-formats",
+        "unit-verification",
+        "inventory-kernel",
+        "dns-private",
+        "script-repeatable",
+        "package-offline",
+        "ops-packages",
+        "kernel-runtime",
+        "ops-platform",
+        "telemetry-correlation",
+        "ssh-public-inventory",
+        "pattern-workbench",
+        "file-tree-predicates",
+        "records-projection",
+        "tabular-reconciliation",
+        "byte-records",
+        "storage-scratch"
+      ]
+    },
+    {
+      "id": "operational-assurance",
+      "role": "Senior Linux Systems Administrator",
+      "title": "Operational Assurance",
+      "responsibility": "Review worker behavior, service and timer evidence, and operational contracts. Corroborate findings across system views.",
+      "card": "As a Senior Linux Systems Administrator, other administrators will turn to you when recorded policy and observed behavior disagree. Review workers, services, and operational contracts. Corroborate your findings across system views before signing off on a handover.",
+      "units": [
+        "shell-job-practice",
+        "ops-processes",
+        "bash-input-contracts",
+        "config-service-audit",
+        "ops-services",
+        "compressed-artifacts",
+        "local-system-views",
+        "udp-tcp-local",
+        "local-platform-observations"
+      ]
+    },
+    {
+      "id": "infrastructure-incidents",
+      "role": "Linux Infrastructure Engineer",
+      "title": "Infrastructure Incident Response",
+      "responsibility": "Correlate incidents across infrastructure, validate working changes, and produce repeatable release and handover checks.",
+      "card": "As a Linux Infrastructure Engineer, you’ll take the lead when an incident crosses service boundaries. Reconstruct what happened from telemetry and release records, verify proposed changes, and leave checks the next responder can run independently.",
+      "units": [
+        "service-metrics",
+        "batch-incident-ledger",
+        "safe-filename-processing",
+        "release-accounts-metadata",
+        "editor-composition",
+        "operational-script-assembly",
+        "operations-capstones",
+        "records-pipeline-review"
+      ]
+    },
+    {
+      "id": "platform-assurance",
+      "role": "Senior Infrastructure Engineer",
+      "title": "Platform Assurance",
+      "responsibility": "Lead platform assurance across storage policy, routing and name resolution, kernel isolation, and local configuration.",
+      "card": "As a Senior Infrastructure Engineer, you’ll lead assurance across storage, networking, kernel isolation, and configuration. Teams will rely on your judgment to reconcile platform policy with observed behavior and leave evidence that supports decisions about critical infrastructure.",
+      "units": [
+        "ops-storage",
+        "ops-networking",
+        "ops-internals",
+        "ops-configuration"
+      ]
+    }
+  ],
+  "placements": {
+    "ops-host-identity": {
+      "unit": "text-awk",
+      "after": "text-awk-fields"
+    },
+    "ops-account-group": {
+      "unit": "identity-permissions",
+      "after": "identity-permissions-identity"
+    },
+    "ops-process-tree": {
+      "unit": "process-lifecycle",
+      "after": "process-lifecycle-parent"
+    },
+    "ops-signal-selection": {
+      "unit": "process-observability",
+      "after": "process-observability-name"
+    },
+    "ops-descriptor-kind": {
+      "unit": "process-observability",
+      "after": "process-observability-fd"
+    },
+    "ops-worker-limits": {
+      "unit": "system-observation",
+      "after": "system-observation-limit"
+    },
+    "ops-cpu-entitlement": {
+      "unit": "system-observation",
+      "after": "system-observation-load"
+    },
+    "ops-memory-pressure": {
+      "unit": "system-observation",
+      "after": "ops-cpu-entitlement"
+    },
+    "ops-uptime-load": {
+      "unit": "system-observation",
+      "after": "ops-memory-pressure"
+    },
+    "ops-distribution-identity": {
+      "unit": "linux-system-views",
+      "after": "linux-system-views-host"
+    },
+    "ops-directory-allocation": {
+      "unit": "storage-usage",
+      "after": "storage-usage-sparse"
+    },
+    "ops-filesystem-properties": {
+      "unit": "storage-usage",
+      "after": "ops-directory-allocation"
+    },
+    "ops-volume-admission": {
+      "unit": "storage-usage",
+      "after": "storage-usage-fstab"
+    },
+    "ops-kernel-filesystems": {
+      "unit": "storage-usage",
+      "after": "ops-volume-admission"
+    },
+    "ops-package-payload": {
+      "unit": "debian-package-query",
+      "after": "debian-package-query-owners"
+    },
+    "ops-package-architecture": {
+      "unit": "debian-package-query",
+      "after": "debian-package-query-status"
+    },
+    "ops-apt-metadata": {
+      "unit": "debian-package-query",
+      "after": "ops-package-architecture"
+    },
+    "ops-service-dependencies": {
+      "unit": "service-evidence",
+      "after": "service-evidence-dependency"
+    },
+    "ops-service-failure": {
+      "unit": "service-evidence",
+      "after": "service-evidence-journal"
+    },
+    "ops-link-readiness": {
+      "unit": "network-observation",
+      "after": "network-observation-link"
+    },
+    "ops-default-route": {
+      "unit": "network-observation",
+      "after": "network-observation-routes"
+    },
+    "ops-service-port-registry": {
+      "unit": "network-observation",
+      "after": "ops-default-route"
+    },
+    "ops-neighbor-state": {
+      "unit": "local-system-views",
+      "after": "local-system-views-loopback-neighbors"
+    },
+    "ops-unix-listener": {
+      "unit": "udp-tcp-local",
+      "after": "udp-tcp-local-separate-sockets"
+    },
+    "ops-traffic-deltas": {
+      "unit": "service-metrics",
+      "after": "service-metrics-sum-bytes"
+    }
+  },
+  "intro_boundary": "field-empty",
+  "protected_intro": [
+    "site-record",
+    "quoted-path",
+    "log-sample",
+    "stream-count",
+    "stream-separation",
+    "release-stream-review",
+    "literal-path",
+    "error-lines",
+    "gateway-review",
+    "gateway-incident-count",
+    "find-configs",
+    "find-depth",
+    "find-size",
+    "find-formats",
+    "find-active-services",
+    "batch-pairs",
+    "batch-concatenate",
+    "batch-empty",
+    "batch-receipts",
+    "field-inventory"
+  ]
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Bounded Linux Academy learner storage
+
+[Mount]
+What=/var/lib/linux-academy-storage/home.ext4
+Where=/srv/academy
+Type=ext4
+Options=loop,nodev,nosuid

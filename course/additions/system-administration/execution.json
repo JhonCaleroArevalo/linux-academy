@@ -1,0 +1,1202 @@
+{
+  "ops-cpu-topology": {
+    "reference_fingerprint": "7c27e614c276df7a7cb0f57e1bf69bba04966976c98eb80c98eca791a4212c6b",
+    "guided_examples_verified": true,
+    "position": [
+      70,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-cpu-entitlement": {
+    "reference_fingerprint": "523b4e214bb0604f588f984a89c761d385ea62c0700bd23af5b9d764662d4dc6",
+    "guided_examples_verified": true,
+    "position": [
+      70,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-memory-pressure": {
+    "reference_fingerprint": "cbb4f0ee2ee8e6a9803e92c7d4baff34929de140f059b06bb66f488327fdf275",
+    "guided_examples_verified": true,
+    "position": [
+      70,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-host-identity": {
+    "reference_fingerprint": "992047c573802019bd8fd7a4b504e83891fe56d5e15704ee48c4f05b68aeca3c",
+    "guided_examples_verified": true,
+    "position": [
+      70,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-uptime-load": {
+    "reference_fingerprint": "0c2098c764d0d0b5eecc649168894ceaf248f71aa06e98794401cc883df916da",
+    "guided_examples_verified": true,
+    "position": [
+      70,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-page-size": {
+    "reference_fingerprint": "71e5b6ec3ab5c4a2e429402460bedc5c3a4d3cf1cb58c880de76d3b2dce73ba5",
+    "guided_examples_verified": true,
+    "position": [
+      70,
+      6,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-time-locale-virt": {
+    "reference_fingerprint": "a98ae07e6dd495a98f518de8e96071a6e1124b14d88fc8ffbebec0b3b1c8ec69",
+    "guided_examples_verified": true,
+    "position": [
+      70,
+      7,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-block-parent": {
+    "reference_fingerprint": "f5a6913e8a8d85b59a39a5f6c60b52ab1a21d184d56377bdc64a2176403a58ff",
+    "guided_examples_verified": true,
+    "position": [
+      71,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-volume-admission": {
+    "reference_fingerprint": "0739ea7907310cabd0559fadc3b2cc24745c79b1ea97b58cf338bf873facacfe",
+    "guided_examples_verified": true,
+    "position": [
+      71,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-directory-allocation": {
+    "reference_fingerprint": "652d168ba5368a09a82f195a0ae7e70de7e004e524b953147a10e1a6f365961f",
+    "guided_examples_verified": true,
+    "position": [
+      71,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-mount-access": {
+    "reference_fingerprint": "322ce688f2b51817c61ee809af8ee7069fcb85795ee5e8113702be12eaec9444",
+    "guided_examples_verified": true,
+    "position": [
+      71,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-filesystem-properties": {
+    "reference_fingerprint": "9f0abdb27b4a139108195acf9f4dffbab410b31a2b18140be0a18c454026901e",
+    "guided_examples_verified": true,
+    "position": [
+      71,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-mount-drift": {
+    "reference_fingerprint": "03c553e0031bc7903ab753a171af9b3dc6fd67713bf70ccd09251944667e1d27",
+    "guided_examples_verified": true,
+    "position": [
+      71,
+      6,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-process-tree": {
+    "reference_fingerprint": "13327604d751808aa5f4dbd850531aa0dfb7ac163715d5c71d23d3fec175a6fb",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-owned-signal": {
+    "reference_fingerprint": "858b3c397db571fefcbc57ab3888f2503a091ebe9753484b01d3caa030e4dd14",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      12,
+      15
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-signal-selection": {
+    "reference_fingerprint": "a4bf85cf72f84739c10bc1d38ffcecc38634d29036efe8e00882c599c990e2d9",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-job-control": {
+    "reference_fingerprint": "437ab407479b354809da3b3f93ef361c5a995e0e77618b89271fd9b4ff256ed5",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-hangup-result": {
+    "reference_fingerprint": "3019d0ea34a1b304459dc215ac8162e62965ff50ac63db3f9a7f1e3c77fc46fb",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      7,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-worker-niceness": {
+    "reference_fingerprint": "c136807393568b8c1efc62143a1b151f89769cd8d4d546007b0a10db5ce9a9f7",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      6,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      12,
+      12
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-worker-limits": {
+    "reference_fingerprint": "666528cfd54685345a0e9fecab85225b3f54cfc73f1f24868a8e7e67fe9bed01",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      7,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      38,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-performance-samples": {
+    "reference_fingerprint": "89fcabd5904ee1dc375867de937e17758c671015424da3469355ea1263d6a4f7",
+    "guided_examples_verified": true,
+    "position": [
+      72,
+      8,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-link-readiness": {
+    "reference_fingerprint": "d0b11e18aad0ce49dd2103d17fb0fda8292bc2faea11faf3249d31f7a60193cb",
+    "guided_examples_verified": true,
+    "position": [
+      73,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-default-route": {
+    "reference_fingerprint": "595762ec122905d4da5e6454a0faa7b306f64513ec28284d4f17fe240c1256d7",
+    "guided_examples_verified": true,
+    "position": [
+      73,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      32
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-route-policy": {
+    "reference_fingerprint": "8e6dc44d968d3ddb34879f0976954245579585dd5b8d8a10e0c3bd6629eef2f3",
+    "guided_examples_verified": true,
+    "position": [
+      73,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-neighbor-state": {
+    "reference_fingerprint": "1c7c6e47f44d8f440038d24ff839a2d50fc5d32e3fa69a3c2e218cbaf8f384fb",
+    "guided_examples_verified": true,
+    "position": [
+      73,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-traffic-deltas": {
+    "reference_fingerprint": "aad1de61f2be5497ec0e65aafbe232457ed874b4186ddbd4eb8c476e87dbf201",
+    "guided_examples_verified": true,
+    "position": [
+      73,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-unix-listener": {
+    "reference_fingerprint": "bb38d56c2bf466e45926fc9072d5ad76769bf68eb8bc239faa2cea7ede29819d",
+    "guided_examples_verified": true,
+    "position": [
+      73,
+      6,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      67,
+      62
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-nss-local-result": {
+    "reference_fingerprint": "a1153c8470dfaf3e6c63b4861f98fca8351074d06cf7a26fc1dba32f7340f8c1",
+    "guided_examples_verified": true,
+    "position": [
+      73,
+      7,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-service-failure": {
+    "reference_fingerprint": "463a4aacf8a90fef722b88b680da8617f53f48ca95e633487de519163b6808d4",
+    "guided_examples_verified": true,
+    "position": [
+      74,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      4
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-loaded-enabled": {
+    "reference_fingerprint": "05e3fb75a16c8f3b214708a149debcdb7a544162d413e93216bd1866e1ca1c13",
+    "guided_examples_verified": true,
+    "position": [
+      74,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      23,
+      17
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-service-dependencies": {
+    "reference_fingerprint": "183cf43653042a1fb3f878db5c7861b9a85471c2e733107a5e17decc0d2cb55b",
+    "guided_examples_verified": true,
+    "position": [
+      74,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-timer-target": {
+    "reference_fingerprint": "798218a64070a76b4683ee215c986ddaaa9bf71ed4d224ea615b491386e06352",
+    "guided_examples_verified": true,
+    "position": [
+      74,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-default-target": {
+    "reference_fingerprint": "74e0b4239a7ad42a90f6d50c07d7f1fffcdc52d93392934e807e654b46b9a410",
+    "guided_examples_verified": true,
+    "position": [
+      74,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      11,
+      39
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-package-payload": {
+    "reference_fingerprint": "05b971a565b71dd3d71b301e48431f328e627733d8106b443cd13393a123ca9d",
+    "guided_examples_verified": true,
+    "position": [
+      75,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      12,
+      12
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-package-architecture": {
+    "reference_fingerprint": "aadf6d321c424883847580a0ca64b3d172a5432201a3f9dcc026219bff308370",
+    "guided_examples_verified": true,
+    "position": [
+      75,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      4
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-apt-policy": {
+    "reference_fingerprint": "764d5ff3d9a6941e4137a3eef58deab9642f321627c48feb4b60d18207196b6d",
+    "guided_examples_verified": true,
+    "position": [
+      75,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-apt-metadata": {
+    "reference_fingerprint": "63d229621d6d9695c5687244235728c16e865c89a28c54528d22283572c48bf4",
+    "guided_examples_verified": true,
+    "position": [
+      75,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-apt-marks": {
+    "reference_fingerprint": "4cc5d951ae488a882e70c6d25f62629ef0b303b890e48f50e07d0f2d528bd6cb",
+    "guided_examples_verified": true,
+    "position": [
+      75,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      8,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-offline-package-handover": {
+    "reference_fingerprint": "a493ef733bcfe0e16f7ae53f027852e133f523bf88a86f6baa249006558eb23e",
+    "guided_examples_verified": true,
+    "position": [
+      75,
+      6,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-kernel-filesystems": {
+    "reference_fingerprint": "f89755afc6adde06f9fc5d9c1a176273c8558765ce9e9f35f59023084759528c",
+    "guided_examples_verified": true,
+    "position": [
+      76,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      4
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-kernel-boot-scope": {
+    "reference_fingerprint": "22444206aeb658f5132fc70eb9c5ea5830daff31552881acca28abf349d42e2b",
+    "guided_examples_verified": true,
+    "position": [
+      76,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-descriptor-kind": {
+    "reference_fingerprint": "e6dc20c3c92109ff06d77b48d73e95259c91752256b2f4a224136659f10022c7",
+    "guided_examples_verified": true,
+    "position": [
+      76,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      4,
+      4
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-memory-map": {
+    "reference_fingerprint": "a4123d6b223ea3d88375f407229cc691ecc6bc1ba83ed3e2f30834923613e817",
+    "guided_examples_verified": true,
+    "position": [
+      76,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      7,
+      35
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-process-scope": {
+    "reference_fingerprint": "b5c9d9bf495ca3a699f6642a1059f194e944e0e9e065398acd02de72f0978cf5",
+    "guided_examples_verified": true,
+    "position": [
+      76,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-kernel-resource-scope": {
+    "reference_fingerprint": "6db2f31536096dadeb1abf24c65f3e61cf70b844df93b6e8c7e1eff577abd118",
+    "guided_examples_verified": true,
+    "position": [
+      76,
+      6,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-distribution-identity": {
+    "reference_fingerprint": "8f961137b63ef93f0e00acb4e6cf2635da13b6c5454d724f8c65339dc61929f3",
+    "guided_examples_verified": true,
+    "position": [
+      77,
+      1,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-account-group": {
+    "reference_fingerprint": "b55981de67bce5ec1f9ccaee9c2ac622cc3d45e5fcb0a384833db5cb18ae235a",
+    "guided_examples_verified": true,
+    "position": [
+      77,
+      2,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      5
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-account-defaults": {
+    "reference_fingerprint": "7cffd38576b3d709314494efccd4a3f88ba67154daeb11f7e909155f60218e53",
+    "guided_examples_verified": true,
+    "position": [
+      77,
+      3,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-service-port-registry": {
+    "reference_fingerprint": "6ce6831486fffae14b2fedc8f01b8fa6b30859e374e282ca739a37c501186788",
+    "guided_examples_verified": true,
+    "position": [
+      77,
+      4,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      6,
+      6
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  },
+  "ops-resolver-policy": {
+    "reference_fingerprint": "9533d31d8beef935b0de0a062683256fd2b95f7ba2c0d86ae1e27fbeb7b9d6f9",
+    "guided_examples_verified": true,
+    "position": [
+      77,
+      5,
+      0
+    ],
+    "artifact": "report.txt",
+    "cleanup": "remove_verified_output",
+    "validator": "validate",
+    "pinned_work": true,
+    "initial_state_rejected": true,
+    "reference_elapsed_ms": [
+      5,
+      33
+    ],
+    "reference_runs": 2,
+    "restoration_repeated": true,
+    "automatic_finish": true,
+    "unrelated_entry_preserved": true,
+    "incorrect_result_rejected": true,
+    "originals_verified_after_suite": true
+  }
+}

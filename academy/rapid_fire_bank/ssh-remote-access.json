@@ -1,0 +1,722 @@
+[
+  {
+    "id": "RF-0025",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which OpenSSH client setting disables interactive prompts for a scheduled job?",
+    "options": [
+      "RequestTTY no",
+      "IdentitiesOnly yes",
+      "BatchMode yes",
+      "ControlMaster no"
+    ],
+    "answer": 2,
+    "explanation": "Batch mode disables user interaction such as password and host-key confirmation prompts.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0026",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "With StrictHostKeyChecking yes, what does OpenSSH do for a host with no trusted key?",
+    "options": [
+      "Accept the key for this run",
+      "Refuse to connect",
+      "Save the key automatically",
+      "Ask before saving the key"
+    ],
+    "answer": 1,
+    "explanation": "This mode requires a trusted host key in advance. New trusted keys must be configured in advance.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0043",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which OpenSSH client file normally stores host keys trusted for later connections by that user?",
+    "options": [
+      "~/.ssh/config",
+      "~/.ssh/authorized_keys",
+      "~/.ssh/id_ed25519",
+      "~/.ssh/known_hosts"
+    ],
+    "answer": 3,
+    "explanation": "known_hosts records server host keys. authorized_keys controls which client public keys may authenticate to an account.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0058",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "What does OpenSSH ssh -N request?",
+    "options": [
+      "Execute no remote command",
+      "Allocate a remote terminal",
+      "Use a new known-hosts file",
+      "Skip both authentication methods"
+    ],
+    "answer": 0,
+    "explanation": "-N requests no remote command. It is useful for sessions that only need forwarding.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0107",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh option chooses a destination TCP port?",
+    "options": [
+      "-p",
+      "-oN",
+      "-L",
+      "-P"
+    ],
+    "answer": 0,
+    "explanation": "Lowercase -p takes the server port.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0108",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh option chooses a private identity file?",
+    "options": [
+      "-S",
+      "-i",
+      "-F",
+      "-l"
+    ],
+    "answer": 1,
+    "explanation": "-i selects an identity to try for public-key authentication.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0109",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "In ssh analyst@server, which part supplies the remote account?",
+    "options": [
+      "The local hostname",
+      "server",
+      "analyst",
+      "@server"
+    ],
+    "answer": 2,
+    "explanation": "The value before the at sign is the remote username.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0110",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh option runs the client with an alternate configuration file?",
+    "options": [
+      "-f",
+      "-F",
+      "-c",
+      "-a"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase -F sets the user configuration file for this invocation.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0111",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh mode prints the effective client configuration without connecting?",
+    "options": [
+      "-G",
+      "-T",
+      "-n",
+      "-g"
+    ],
+    "answer": 0,
+    "explanation": "-G evaluates configuration and prints the resulting settings.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0112",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh option increases diagnostic verbosity?",
+    "options": [
+      "-v",
+      "-q",
+      "-V",
+      "-N"
+    ],
+    "answer": 0,
+    "explanation": "-v enables diagnostic logging and can be repeated for more detail.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0113",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh option disables allocation of a remote pseudo-terminal?",
+    "options": [
+      "-x",
+      "-t",
+      "-n",
+      "-T"
+    ],
+    "answer": 3,
+    "explanation": "Uppercase -T disables pseudo-terminal allocation.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0114",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh option forces IPv6 address resolution and connections?",
+    "options": [
+      "-M",
+      "-6",
+      "-A",
+      "-4"
+    ],
+    "answer": 1,
+    "explanation": "-6 restricts the client to IPv6.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0115",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "What does a Host block in ssh_config normally match?",
+    "options": [
+      "The client's effective user ID",
+      "The client program's working directory",
+      "The hostname or alias used for the destination",
+      "The remote kernel release"
+    ],
+    "answer": 2,
+    "explanation": "Host patterns determine whether the following options apply.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0116",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which setting replaces a convenient SSH alias with the real server name?",
+    "options": [
+      "HostKeyAlias",
+      "BindAddress",
+      "HostName",
+      "IdentityAgent"
+    ],
+    "answer": 2,
+    "explanation": "HostName supplies the actual destination name or address.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0117",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which setting supplies the default username for a matching Host block?",
+    "options": [
+      "RemoteCommand",
+      "LocalCommand",
+      "User",
+      "HostKeyAlias"
+    ],
+    "answer": 2,
+    "explanation": "User defines the remote account used for authentication.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0118",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which configured value normally wins when multiple matching Host blocks set a scalar option?",
+    "options": [
+      "The value in the longest block",
+      "The first obtained value",
+      "A randomly chosen value",
+      "The last obtained value"
+    ],
+    "answer": 1,
+    "explanation": "OpenSSH normally uses the first value, so general defaults belong after specific entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0119",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which client directive reads other configuration files at its location?",
+    "options": [
+      "LocalCommand",
+      "Match",
+      "Include",
+      "Host"
+    ],
+    "answer": 2,
+    "explanation": "Include loads the named files, including supported wildcard paths.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0120",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "What does IdentitiesOnly yes restrict?",
+    "options": [
+      "The addresses the server listens on",
+      "The host keys trusted by the client",
+      "The identities offered for authentication",
+      "The remote users who can sign in"
+    ],
+    "answer": 2,
+    "explanation": "It limits offers to configured identity and certificate files, even when an agent advertises more.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0121",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which setting selects the socket used by the SSH authentication agent?",
+    "options": [
+      "HostName",
+      "IdentityFile",
+      "ControlPath",
+      "IdentityAgent"
+    ],
+    "answer": 3,
+    "explanation": "IdentityAgent specifies the agent socket and can override SSH_AUTH_SOCK.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0122",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh-add option lists fingerprints of identities currently held by the agent?",
+    "options": [
+      "-l",
+      "-t",
+      "-d",
+      "-D"
+    ],
+    "answer": 0,
+    "explanation": "Lowercase -l lists the fingerprints of the current agent identities.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh-add.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0123",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh-keygen flag displays the fingerprint of a key read with -f?",
+    "options": [
+      "-R",
+      "-A",
+      "-p",
+      "-l"
+    ],
+    "answer": 3,
+    "explanation": "Lowercase -l requests the fingerprint display.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh-keygen.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0124",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which ssh-keygen option searches known_hosts for a named host, including hashed entries?",
+    "options": [
+      "-f",
+      "-F",
+      "-H",
+      "-y"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase -F performs a host lookup in the host key list.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh-keygen.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0125",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which public-key file suffix conventionally corresponds to a generated OpenSSH private key file?",
+    "options": [
+      ".key",
+      ".known",
+      ".pub",
+      ".pem"
+    ],
+    "answer": 2,
+    "explanation": "OpenSSH writes the public counterpart at the identity path plus .pub.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh-keygen.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0126",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "What is the purpose of SSH_AUTH_SOCK?",
+    "options": [
+      "Select the destination SSH port",
+      "Locate the known_hosts file",
+      "Select the remote account",
+      "Locate the authentication agent's Unix socket"
+    ],
+    "answer": 3,
+    "explanation": "Clients use that environment variable to contact the agent.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh-agent.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0127",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "What does ServerAliveInterval schedule on an idle SSH connection?",
+    "options": [
+      "A daily network scan",
+      "Automatic file synchronization",
+      "Repeated agent key generation",
+      "SSH-level messages to check the server responds"
+    ],
+    "answer": 3,
+    "explanation": "The client sends a request through the encrypted connection when it has not received data.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0128",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which client option sets how many unanswered server-alive messages are tolerated?",
+    "options": [
+      "ServerAliveCountMax",
+      "ConnectionAttempts",
+      "TCPKeepAlive",
+      "ConnectTimeout"
+    ],
+    "answer": 0,
+    "explanation": "The count pairs with the server-alive interval to detect an unresponsive peer.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0129",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which setting limits the time allowed for connection establishment and the initial SSH handshake?",
+    "options": [
+      "ChannelTimeout",
+      "ServerAliveInterval",
+      "ConnectTimeout",
+      "ControlPersist"
+    ],
+    "answer": 2,
+    "explanation": "ConnectTimeout applies to connecting and the initial protocol negotiation.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0130",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "advanced",
+    "prompt": "What does ControlMaster allow OpenSSH clients to share?",
+    "options": [
+      "A single network connection for multiple sessions",
+      "One server process across hosts",
+      "One global known_hosts file for every user",
+      "A password across unrelated accounts"
+    ],
+    "answer": 0,
+    "explanation": "Multiplexing uses a control socket to attach sessions to an established connection.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0131",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "advanced",
+    "prompt": "Which option names the Unix socket used by OpenSSH connection multiplexing?",
+    "options": [
+      "StreamLocalBindMask",
+      "ControlPath",
+      "IdentityAgent",
+      "ProxyCommand"
+    ],
+    "answer": 1,
+    "explanation": "ControlPath specifies the client-side master connection socket.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0132",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "advanced",
+    "prompt": "What does ControlPersist control after the initial multiplexed session closes?",
+    "options": [
+      "How long cached DNS records last",
+      "How long host keys remain trusted",
+      "How long the master connection can stay available",
+      "How long the remote shell keeps files open"
+    ],
+    "answer": 2,
+    "explanation": "It keeps the master available for later sessions, optionally with an idle timeout.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0133",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "With a successful remote command, what does ssh normally return as its own exit status?",
+    "options": [
+      "The remote command's exit status",
+      "The remote process's PID",
+      "Always zero",
+      "Its TCP destination port"
+    ],
+    "answer": 0,
+    "explanation": "ssh reports the remote status and uses 255 for client or transport errors.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0134",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which scp option selects the destination TCP port?",
+    "options": [
+      "-p",
+      "-P",
+      "-r",
+      "-q"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase -P takes a port; lowercase -p preserves metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/scp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0135",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which scp option recursively copies directories?",
+    "options": [
+      "-r",
+      "-p",
+      "-v",
+      "-T"
+    ],
+    "answer": 0,
+    "explanation": "The recursive option descends into the requested directory tree.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/scp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0136",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which transfer protocol does Debian 13 scp normally use by default?",
+    "options": [
+      "FTP",
+      "SFTP",
+      "TFTP",
+      "HTTP"
+    ],
+    "answer": 1,
+    "explanation": "Modern OpenSSH scp uses SFTP unless legacy SCP mode is requested.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/scp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0137",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "In an interactive sftp session, which command changes the local working directory?",
+    "options": [
+      "pwd",
+      "cd",
+      "lls",
+      "lcd"
+    ],
+    "answer": 3,
+    "explanation": "lcd changes the local directory; cd changes the remote directory.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/sftp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0138",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which interactive sftp command copies a remote file to the local machine?",
+    "options": [
+      "get",
+      "rename",
+      "ln",
+      "put"
+    ],
+    "answer": 0,
+    "explanation": "get downloads the named remote file.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/sftp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0139",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "advanced",
+    "prompt": "Which sshd directive selects the file containing an account's acceptable client public keys?",
+    "options": [
+      "RevokedKeys",
+      "HostKey",
+      "HostCertificate",
+      "AuthorizedKeysFile"
+    ],
+    "answer": 3,
+    "explanation": "AuthorizedKeysFile identifies the authorized user keys checked for public-key login.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0140",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "advanced",
+    "prompt": "Which sshd directive selects the address on which it accepts incoming connections?",
+    "options": [
+      "PermitOpen",
+      "BindAddress",
+      "HostKeyAlgorithms",
+      "ListenAddress"
+    ],
+    "answer": 3,
+    "explanation": "ListenAddress governs listener addresses on the server.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0141",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "foundational",
+    "prompt": "Which sshd option checks whether server configuration and host keys can be loaded, then exits?",
+    "options": [
+      "-d",
+      "-T",
+      "-D",
+      "-t"
+    ],
+    "answer": 3,
+    "explanation": "Lowercase -t performs the basic test without serving connections.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0142",
+    "revision": 1,
+    "category": "SSH & Remote Access",
+    "difficulty": "advanced",
+    "prompt": "Which sshd directive requires the server to check ownership and modes of relevant user login files before accepting a login?",
+    "options": [
+      "PermitTTY",
+      "MaxSessions",
+      "StrictModes",
+      "UseDNS"
+    ],
+    "answer": 2,
+    "explanation": "StrictModes checks relevant user files and the home directory before permitting login.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html"
+    ]
+  }
+]

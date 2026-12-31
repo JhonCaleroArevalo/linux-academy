@@ -1,0 +1,489 @@
+{
+  "stream-count": {
+    "title": "A zero count hides a failed stage",
+    "symptom": "The monitoring count is zero, but warnings are visible in the source.",
+    "prompt": "Which stage first produces empty stdout? Compare its status with the overall status.",
+    "diagnosis": "The filter expects a different severity spelling. grep exits 1 when nothing matches. wc still succeeds on empty input. Bash's pipefail preserves the nonzero stage status.",
+    "fixture": "demo-worker.log",
+    "data": "INFO archive ready\nWARN archive delayed\nWARN cache slow\nINFO scheduler ready\n",
+    "observed": [
+      {
+        "argv": [
+          "grep",
+          "^WARNING "
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "grep",
+          "^WARN "
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "grep-alternation": {
+    "title": "A syntax error and a successful counter",
+    "symptom": "The final counter reports zero after a change to a severity pattern.",
+    "prompt": "Open the filter stage. Compare stderr and exit status with the counter's output.",
+    "diagnosis": "The original expression has an unmatched parenthesis. grep reports the error on stderr. The counter receives only stdout and still exits successfully.",
+    "fixture": "demo-events.log",
+    "data": "INFO archive ready\nWARN archive delayed\nWARN cache slow\nINFO scheduler ready\n",
+    "observed": [
+      {
+        "argv": [
+          "grep",
+          "-E",
+          "^(WARN|ERROR "
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "grep",
+          "-E",
+          "^(WARN|ERROR) "
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "field-inventory": {
+    "title": "The field separator changes the report",
+    "symptom": "An inventory export yields an unsplit row where one location field was expected.",
+    "prompt": "Compare the first projection's stdout with its stdin. Which delimiter occurs in the fixture?",
+    "diagnosis": "Without -s, cut passes lines that lack the chosen delimiter through unchanged. Using the inventory delimiter makes the location field independently sortable.",
+    "fixture": "demo-inventory.psv",
+    "data": "edge-a|west|ready\nedge-b|east|hold\nedge-c|east|ready\n",
+    "observed": [
+      {
+        "argv": [
+          "cut",
+          "-d",
+          ",",
+          "-f",
+          "2"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "sort"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "uniq",
+          "-c"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "2"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "sort"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "uniq",
+          "-c"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "field-line-endings": {
+    "title": "An invisible carriage return prevents an exact match",
+    "symptom": "A Windows-formatted handover contains READY, but the exact-line filter selects nothing.",
+    "prompt": "Read the source line endings in the preview and compare the filter's input in each run.",
+    "diagnosis": "A carriage return precedes each line feed. The exact-line filter sees READY followed by that carriage return. Normalizing CRLF in this fixture lets grep match the declared line.",
+    "fixture": "demo-handover.txt",
+    "data": "OPEN\r\nREADY\r\nCLOSED\r\n",
+    "observed": [
+      {
+        "argv": [
+          "grep",
+          "-Fx",
+          "READY"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "tr",
+          "-d",
+          "\\r"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "grep",
+          "-Fx",
+          "READY"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "count-services": {
+    "title": "Adjacent grouping splits one service into several groups",
+    "symptom": "The same service appears on multiple lines in a frequency report.",
+    "prompt": "Find the first stage that produces a repeated service label. What order did it receive?",
+    "diagnosis": "uniq groups consecutive equal lines. Sorting first places repeated service names next to each other, so they contribute to the same count.",
+    "fixture": "demo-services.txt",
+    "data": "auth\ncache\nauth\nworker\ncache\nauth\n",
+    "observed": [
+      {
+        "argv": [
+          "uniq",
+          "-c"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "sort"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "sort"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "uniq",
+          "-c"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "count-rank": {
+    "title": "A lexical sort misranks numeric counts",
+    "symptom": "The first row of a ranking has a smaller count than a later row.",
+    "prompt": "Compare the first row after sorting and after selecting the leader.",
+    "diagnosis": "The original sort compares the first field as text. A numeric descending key orders the counts by magnitude. The second key makes ties deterministic.",
+    "fixture": "demo-counts.txt",
+    "data": "9 edge\n120 cache\n25 worker\n120 auth\n",
+    "observed": [
+      {
+        "argv": [
+          "sort",
+          "-k1,1r",
+          "-k2,2"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "head",
+          "-n",
+          "1"
+        ],
+        "filters": true
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "sort",
+          "-k1,1nr",
+          "-k2,2"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "head",
+          "-n",
+          "1"
+        ],
+        "filters": true
+      }
+    ]
+  },
+  "service-metrics-status-classes": {
+    "title": "Searching the whole record confuses a port with a status",
+    "symptom": "A diagnostic report includes a successful request in a list of upstream failures.",
+    "prompt": "Inspect the filter's stdout. Which field contains the digits on the extra row?",
+    "diagnosis": "A substring search matches the listener port as well as the response status. Selecting the explicit status field before matching makes the comparison unambiguous.",
+    "fixture": "demo-http.psv",
+    "data": "west|200|1503\neast|503|9000\nwest|200|9000\neast|503|9100\n",
+    "observed": [
+      {
+        "argv": [
+          "grep",
+          "-F",
+          "503"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "1"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "awk",
+          "-F",
+          "[|]",
+          "$2 == \"503\" {print $1}"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "dns-private-negative": {
+    "title": "A successful DNS response can have no answer",
+    "symptom": "A report treats every NOERROR reply as proof that the requested record exists.",
+    "prompt": "Which replies should reach the counter? Compare status and answer count on the same row.",
+    "diagnosis": "NOERROR means the server processed the DNS query. The selected name can still lack the requested record type. The corrected filter also requires a positive answer count.",
+    "fixture": "demo-dns-summary.psv",
+    "data": "api.test|NOERROR|1\nmail.test|NOERROR|0\nabsent.test|NXDOMAIN|0\n",
+    "observed": [
+      {
+        "argv": [
+          "grep",
+          "-F",
+          "|NOERROR|"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "1"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "awk",
+          "-F",
+          "[|]",
+          "$2 == \"NOERROR\" && $3 > 0"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "1"
+        ],
+        "filters": false
+      },
+      {
+        "argv": [
+          "wc",
+          "-l"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "batch-incident-ledger-inode-exhaustion": {
+    "title": "Free blocks can hide inode exhaustion",
+    "symptom": "A disk report points to the wrong mount after a worker fails to create a file.",
+    "prompt": "Compare both numeric fields in the source. Which one controls creation of a new inode?",
+    "diagnosis": "The original filter selects mounts with no free blocks. The reported symptom concerns inode allocation. Selecting the free-inode field finds the relevant mount.",
+    "fixture": "demo-capacity.psv",
+    "data": "/mnt/work|1200|0\n/mnt/cache|0|120\n/mnt/tmp|80|20\n",
+    "observed": [
+      {
+        "argv": [
+          "awk",
+          "-F",
+          "[|]",
+          "$2 == 0"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "1"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "awk",
+          "-F",
+          "[|]",
+          "$3 == 0"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "1"
+        ],
+        "filters": false
+      }
+    ]
+  },
+  "telemetry-correlation-oom": {
+    "title": "Status 137 needs corroborating evidence",
+    "symptom": "A summary labels every worker that exited 137 as an out-of-memory kill.",
+    "prompt": "Compare the worker exit rows with the kernel events. Which PID has explicit OOM evidence?",
+    "diagnosis": "Exit 137 records termination by SIGKILL, which has multiple possible causes. Correlating by PID with explicit OOM evidence rules out the unconfirmed worker.",
+    "fixture": "demo-workers.psv",
+    "data": "kernel|52|oom_kill\nkernel|80|pressure\nexit|44|137\nexit|52|137\nexit|80|0\n",
+    "observed": [
+      {
+        "argv": [
+          "grep",
+          "-F",
+          "|137"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "2"
+        ],
+        "filters": false
+      }
+    ],
+    "corrected": [
+      {
+        "argv": [
+          "awk",
+          "-F",
+          "[|]",
+          "$1==\"kernel\" && $3==\"oom_kill\" {victim[$2]=1} $1==\"exit\" && $3==137 && ($2 in victim)"
+        ],
+        "filters": true
+      },
+      {
+        "argv": [
+          "cut",
+          "-d",
+          "|",
+          "-f",
+          "2"
+        ],
+        "filters": false
+      }
+    ]
+  }
+}

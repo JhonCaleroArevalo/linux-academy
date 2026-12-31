@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Sign in · Linux Academy</title>
+  <link rel="stylesheet" href="/assets/icons.css">
+  <link rel="stylesheet" href="/assets/academy.css?v=26">
+  <script defer src="/assets/login.js"></script>
+</head>
+<body class="login">
+  <main class="login-panel">
+    <div class="login-brand">
+      <span class="login-mark" aria-hidden="true"><img src="/assets/tux.png" alt="" width="76" height="90"></span>
+      <h1>Linux <b>Academy</b></h1>
+      <p class="muted">Linux lab · Command line · Infrastructure</p>
+    </div>
+    <form action="/login" method="post" id="login-form">
+      <label for="username">Username</label>
+      <div class="login-field">
+        <span class="icon icon-user" data-accent="blue" aria-hidden="true"></span>
+        <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus maxlength="32" aria-describedby="login-error">
+      </div>
+      <label for="password">Password</label>
+      <div class="login-field login-password">
+        <span class="icon icon-lock" data-accent="violet" aria-hidden="true"></span>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" aria-describedby="login-error">
+        <button id="show-password" class="icon-button ghost" type="button" aria-label="Show password" title="Show password" hidden><span class="icon icon-eye" aria-hidden="true"></span></button>
+      </div>
+      <div class="login-options">
+        <label class="login-remember"><input type="checkbox" name="remember"> Remember me on this device</label>
+        <details>
+          <summary>Password help</summary>
+          <p>Use your Academy username and password. The installation owner can help you recover access.</p>
+        </details>
+      </div>
+      <p id="login-notice" class="notice" data-tone="success" role="status" hidden></p>
+      <p id="login-error" class="notice" data-tone="error" role="alert" hidden></p>
+      <button id="login-submit" class="primary" type="submit"><span class="icon icon-login" aria-hidden="true"></span><span>Sign in</span></button>
+    </form>
+    <footer><span class="icon icon-terminal-2" data-accent="teal" aria-hidden="true"></span> Linux Academy</footer>
+  </main>
+</body>
+</html>

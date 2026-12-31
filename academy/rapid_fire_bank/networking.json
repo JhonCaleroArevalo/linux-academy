@@ -1,0 +1,1804 @@
+[
+  {
+    "id": "RF-0013",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "What does ss -lnt list?",
+    "options": [
+      "Established TCP sockets with service names",
+      "Listening UDP sockets with numeric ports",
+      "Listening TCP sockets with numeric endpoints",
+      "All TCP sockets with process owners"
+    ],
+    "answer": 2,
+    "explanation": "-l selects listening sockets, -n shows numeric endpoint information, and -t selects TCP.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0014",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which DNS record type stores a host’s IPv6 address directly?",
+    "options": [
+      "A",
+      "AAAA",
+      "PTR",
+      "SRV"
+    ],
+    "answer": 1,
+    "explanation": "AAAA stores a 128-bit IPv6 address. A stores an IPv4 address.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3596.html#section-2"
+    ]
+  },
+  {
+    "id": "RF-0037",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "A TCP listener is bound only to 127.0.0.1. Which clients can reach it directly?",
+    "options": [
+      "All clients on the LAN",
+      "Clients on the same physical switch",
+      "Clients in the same network namespace",
+      "All clients with the host's public address"
+    ],
+    "answer": 2,
+    "explanation": "127.0.0.1 is a loopback address. A listener bound to it is directly reachable through the same network namespace's loopback interface.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/ip.7.en.html",
+      "https://manpages.debian.org/trixie/manpages/network_namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0052",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv6 address scope is used by fe80::1 when assigned to an interface?",
+    "options": [
+      "Global unicast",
+      "Link-local",
+      "Loopback",
+      "Multicast"
+    ],
+    "answer": 1,
+    "explanation": "fe80::/10 is reserved for IPv6 link-local unicast addresses. The interface supplies the link scope.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.6"
+    ]
+  },
+  {
+    "id": "RF-0622",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which command lists Linux network interface link state?",
+    "options": [
+      "ip neigh flush",
+      "ip rule show",
+      "ip link show",
+      "ip route show"
+    ],
+    "answer": 2,
+    "explanation": "The link subcommand reports interface properties and state.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0623",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which command lists IPv4 and IPv6 addresses assigned to Linux interfaces?",
+    "options": [
+      "ip rule show",
+      "ip netns list",
+      "ip link show",
+      "ip address show"
+    ],
+    "answer": 3,
+    "explanation": "The address subcommand enumerates interface IP addresses.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-address.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0624",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which option limits ip address show to IPv4?",
+    "options": [
+      "-s",
+      "-j",
+      "-4",
+      "-6"
+    ],
+    "answer": 2,
+    "explanation": "-4 selects the IPv4 address family.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-address.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0625",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ip address scope limits use of an address to its originating host?",
+    "options": [
+      "link",
+      "host",
+      "global",
+      "site"
+    ],
+    "answer": 1,
+    "explanation": "Host scope designates an address valid only within this machine.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-address.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0626",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ip link option exposes interface statistics such as RX and TX counters?",
+    "options": [
+      "-j",
+      "-n",
+      "-s",
+      "-4"
+    ],
+    "answer": 2,
+    "explanation": "Statistics mode adds packet and byte counters.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip.8.en.html",
+      "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0627",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ip option requests machine-readable JSON output where supported?",
+    "options": [
+      "-o",
+      "-j",
+      "-s",
+      "-d"
+    ],
+    "answer": 1,
+    "explanation": "JSON mode serializes the result as structured output.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0628",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which argument limits ip address show to one interface name?",
+    "options": [
+      "table NAME",
+      "via NAME",
+      "dev NAME",
+      "proto NAME"
+    ],
+    "answer": 2,
+    "explanation": "dev selects the named interface.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-address.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0629",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "What does MTU measure on a network interface?",
+    "options": [
+      "Maximum DNS name length",
+      "Minimum link speed",
+      "Maximum TCP connections",
+      "Maximum packet size handled at that layer"
+    ],
+    "answer": 3,
+    "explanation": "The maximum transmission unit limits packet size on the interface.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0630",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does the UP flag indicate for a Linux interface?",
+    "options": [
+      "Every cable test has passed",
+      "DNS has resolved its hostname",
+      "It is administratively enabled",
+      "Its default route is installed"
+    ],
+    "answer": 2,
+    "explanation": "UP reflects administrative state rather than guaranteed carrier.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0631",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What provides a customary indication of lower-layer carrier on a Linux link?",
+    "options": [
+      "MULTICAST",
+      "LOWER_UP",
+      "PROMISC",
+      "NOARP"
+    ],
+    "answer": 1,
+    "explanation": "LOWER_UP indicates the driver's lower layer is up.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0632",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which interface type implements a virtual Ethernet pair?",
+    "options": [
+      "dummy",
+      "vlan",
+      "veth",
+      "bridge"
+    ],
+    "answer": 2,
+    "explanation": "A veth pair passes frames between its two endpoints.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0633",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which interface type segments traffic using an 802.1Q tag?",
+    "options": [
+      "Dummy",
+      "Veth",
+      "Loopback",
+      "VLAN"
+    ],
+    "answer": 3,
+    "explanation": "VLAN interfaces attach a configured VLAN identifier.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0634",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which tool inspects ports and forwarding state of Linux bridges?",
+    "options": [
+      "ping",
+      "ip rule",
+      "bridge",
+      "ss"
+    ],
+    "answer": 2,
+    "explanation": "The bridge tool exposes bridge links, VLANs and forwarding database state.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/bridge.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0635",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does a bridge forwarding database map?",
+    "options": [
+      "MAC addresses to bridge ports",
+      "User IDs to network namespaces",
+      "IP names to DNS servers",
+      "TCP ports to process IDs"
+    ],
+    "answer": 0,
+    "explanation": "Layer-two forwarding learns destination placement by MAC address.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/bridge.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0636",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which command lists forwarding database entries on Linux bridge ports?",
+    "options": [
+      "ip rule show",
+      "ip neigh show",
+      "bridge fdb show",
+      "bridge vlan show"
+    ],
+    "answer": 2,
+    "explanation": "The fdb subcommand lists learned and configured entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/bridge.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0637",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which bridge command shows VLAN membership of bridge ports?",
+    "options": [
+      "bridge mdb show",
+      "bridge fdb show",
+      "bridge vlan show",
+      "bridge link show"
+    ],
+    "answer": 2,
+    "explanation": "The vlan subcommand reports each port's VLAN membership.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/bridge.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0638",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which command displays the kernel neighbor table?",
+    "options": [
+      "ip neigh show",
+      "ip rule show",
+      "ip monitor link",
+      "ip address show"
+    ],
+    "answer": 0,
+    "explanation": "The neighbor table records known IP-to-link-layer associations.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-neighbour.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0639",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does a STALE IPv4 neighbor entry usually mean?",
+    "options": [
+      "The link is administratively down",
+      "A known mapping lacks recent reachability confirmation",
+      "The address is broadcast-only",
+      "The kernel has never resolved a MAC address"
+    ],
+    "answer": 1,
+    "explanation": "A stale entry remains usable and can be probed again.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-neighbour.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0640",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does a FAILED neighbor entry indicate?",
+    "options": [
+      "The bridge uses a permanent static entry",
+      "The processor ran out of page cache",
+      "DNS authoritative lookup failed",
+      "Neighbor discovery did not establish reachability"
+    ],
+    "answer": 3,
+    "explanation": "Resolution or reachability attempts did not succeed.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-neighbour.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0641",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does IPv4 ARP normally resolve on an Ethernet segment?",
+    "options": [
+      "A hostname to an IP address",
+      "A route prefix to a TCP port",
+      "A local next-hop IPv4 address to a MAC address",
+      "A socket owner to a user ID"
+    ],
+    "answer": 2,
+    "explanation": "ARP supplies link-layer addressing for local IPv4 delivery.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/arp.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0642",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv6 mechanism replaces IPv4 ARP for neighbor link-layer resolution?",
+    "options": [
+      "Neighbor Discovery",
+      "DNS recursion",
+      "DHCPv6 relay",
+      "Transport checksum offload"
+    ],
+    "answer": 0,
+    "explanation": "ICMPv6 Neighbor Discovery resolves local link-layer addresses.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4861.html"
+    ]
+  },
+  {
+    "id": "RF-0643",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv6 message advertises the presence of a router on a link?",
+    "options": [
+      "Router Advertisement",
+      "Neighbor Solicitation",
+      "Echo Request",
+      "Destination Unreachable"
+    ],
+    "answer": 0,
+    "explanation": "Router Advertisements carry router and configuration information.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4861.html"
+    ]
+  },
+  {
+    "id": "RF-0644",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does IPv6 Duplicate Address Detection check before an address is used?",
+    "options": [
+      "Whether another node already uses it on the link",
+      "Whether the gateway supports HTTP",
+      "Whether all DNS servers are reachable",
+      "Whether the link MTU equals 1500"
+    ],
+    "answer": 0,
+    "explanation": "DAD uses neighbor messages to detect conflicting use.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4862.html"
+    ]
+  },
+  {
+    "id": "RF-0645",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which IPv4 address is the unspecified local bind address?",
+    "options": [
+      "169.254.0.1",
+      "0.0.0.0",
+      "255.255.255.255",
+      "127.0.0.1"
+    ],
+    "answer": 1,
+    "explanation": "Binding the wildcard can accept traffic for applicable local IPv4 addresses.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/ip.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0646",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which address is the IPv6 loopback address?",
+    "options": [
+      "::",
+      "::1",
+      "fe80::1",
+      "ff02::1"
+    ],
+    "answer": 1,
+    "explanation": "::1 refers to the local node's IPv6 loopback.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/ipv6.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0647",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which address is the IPv6 unspecified address?",
+    "options": [
+      "::1",
+      "::",
+      "fe80::1",
+      "ff02::1"
+    ],
+    "answer": 1,
+    "explanation": "The all-zero IPv6 address represents unspecified.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/ipv6.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0648",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which IPv4 address is the limited broadcast for a local link?",
+    "options": [
+      "255.255.255.255",
+      "224.0.0.1",
+      "0.0.0.0",
+      "127.0.0.1"
+    ],
+    "answer": 0,
+    "explanation": "The limited broadcast is addressed to all hosts on the local network.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/ip.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0649",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What IPv6 destination type replaces general broadcast?",
+    "options": [
+      "Unspecified",
+      "Anycast only",
+      "Multicast",
+      "TCP loopback"
+    ],
+    "answer": 2,
+    "explanation": "IPv6 defines multicast groups instead of broadcast addresses.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4291.html"
+    ]
+  },
+  {
+    "id": "RF-0650",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ping flag sends a fixed number of echo requests?",
+    "options": [
+      "-i",
+      "-c",
+      "-I",
+      "-W"
+    ],
+    "answer": 1,
+    "explanation": "-c limits the request count.",
+    "references": [
+      "https://manpages.debian.org/trixie/iputils-ping/ping.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0651",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ping flag selects the interval between packets?",
+    "options": [
+      "-c",
+      "-n",
+      "-s",
+      "-i"
+    ],
+    "answer": 3,
+    "explanation": "-i configures the delay between requests.",
+    "references": [
+      "https://manpages.debian.org/trixie/iputils-ping/ping.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0652",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ping option suppresses symbolic name lookups in output?",
+    "options": [
+      "-n",
+      "-s",
+      "-I",
+      "-q"
+    ],
+    "answer": 0,
+    "explanation": "Numeric output avoids reverse address resolution.",
+    "references": [
+      "https://manpages.debian.org/trixie/iputils-ping/ping.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0653",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which protocol does ordinary IPv4 ping use for its probes?",
+    "options": [
+      "TCP",
+      "ICMP",
+      "UDP",
+      "ARP"
+    ],
+    "answer": 1,
+    "explanation": "ping sends ICMP Echo Requests.",
+    "references": [
+      "https://manpages.debian.org/trixie/iputils-ping/ping.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0654",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ping option selects a source interface or address?",
+    "options": [
+      "-I",
+      "-i",
+      "-c",
+      "-q"
+    ],
+    "answer": 0,
+    "explanation": "Uppercase -I supplies the source binding.",
+    "references": [
+      "https://manpages.debian.org/trixie/iputils-ping/ping.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0655",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does traceroute vary to elicit responses from successive routers?",
+    "options": [
+      "Source interface MAC age",
+      "Destination DNS record type",
+      "Socket receive-buffer size",
+      "Packet hop limit or TTL"
+    ],
+    "answer": 3,
+    "explanation": "Incrementing the limit reveals routers that discard each probe.",
+    "references": [
+      "https://manpages.debian.org/trixie/traceroute/traceroute.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0656",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which tool can report approximate path MTU while tracing a route without requiring raw sockets?",
+    "options": [
+      "dig",
+      "tracepath",
+      "ip neigh",
+      "ethtool"
+    ],
+    "answer": 1,
+    "explanation": "tracepath uses UDP and Linux error information to discover path limits.",
+    "references": [
+      "https://manpages.debian.org/trixie/iputils-tracepath/tracepath.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0657",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ss option selects UDP?",
+    "options": [
+      "-u",
+      "-w",
+      "-t",
+      "-x"
+    ],
+    "answer": 0,
+    "explanation": "-u filters for UDP sockets.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0658",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ss option selects Unix-domain sockets?",
+    "options": [
+      "-u",
+      "-x",
+      "-4",
+      "-t"
+    ],
+    "answer": 1,
+    "explanation": "-x applies the Unix socket family filter.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0659",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ss option shows process ownership when permission permits?",
+    "options": [
+      "-H",
+      "-p",
+      "-n",
+      "-l"
+    ],
+    "answer": 1,
+    "explanation": "-p requests process associations.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0660",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ss option suppresses table headers?",
+    "options": [
+      "-l",
+      "-h",
+      "-p",
+      "-H"
+    ],
+    "answer": 3,
+    "explanation": "Uppercase -H requests headerless output.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0661",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ss option includes both listening and non-listening sockets?",
+    "options": [
+      "-a",
+      "-n",
+      "-p",
+      "-l"
+    ],
+    "answer": 0,
+    "explanation": "-a selects all socket states supported by the chosen family.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0662",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which ss filter names the source port field?",
+    "options": [
+      "dport",
+      "srcport",
+      "port-source",
+      "sport"
+    ],
+    "answer": 3,
+    "explanation": "sport matches a local or source port in the filter.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0663",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which ss state filter selects fully established TCP connections?",
+    "options": [
+      "state time-wait",
+      "state syn-sent",
+      "state listening",
+      "state established"
+    ],
+    "answer": 3,
+    "explanation": "established denotes a completed handshake connection.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0664",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which socket type supplies a reliable byte stream in normal Internet use?",
+    "options": [
+      "SOCK_DGRAM",
+      "SOCK_STREAM",
+      "SOCK_RAW",
+      "SOCK_PACKET"
+    ],
+    "answer": 1,
+    "explanation": "TCP uses the stream socket interface.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/socket.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0665",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does UDP preserve that TCP's stream interface does not?",
+    "options": [
+      "Datagram boundaries",
+      "An authenticated sender identity",
+      "Delivery acknowledgments",
+      "A globally ordered byte sequence"
+    ],
+    "answer": 0,
+    "explanation": "UDP delivers individual datagrams rather than a byte stream.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/udp.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0666",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which TCP state represents an endpoint passively awaiting incoming connections?",
+    "options": [
+      "LISTEN",
+      "SYN-SENT",
+      "ESTABLISHED",
+      "FIN-WAIT-1"
+    ],
+    "answer": 0,
+    "explanation": "A listening socket accepts incoming handshakes.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/tcp.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0667",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What is the normal three-message TCP handshake?",
+    "options": [
+      "RST, SYN, FIN",
+      "ACK, FIN, SYN",
+      "FIN, FIN-ACK, ACK",
+      "SYN, SYN-ACK, ACK"
+    ],
+    "answer": 3,
+    "explanation": "The peers exchange initial sequence numbers and acknowledge them.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9293.html"
+    ]
+  },
+  {
+    "id": "RF-0668",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What is TCP TIME-WAIT for after an orderly close?",
+    "options": [
+      "Let DNS records propagate",
+      "Queue new UDP requests",
+      "Handle delayed segments and possible retransmission of the final FIN",
+      "Reset the interface's ARP table"
+    ],
+    "answer": 2,
+    "explanation": "The closing endpoint preserves state long enough to deal with delayed traffic.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9293.html"
+    ]
+  },
+  {
+    "id": "RF-0669",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which TCP flag requests immediate connection reset?",
+    "options": [
+      "RST",
+      "SYN",
+      "PSH",
+      "ACK"
+    ],
+    "answer": 0,
+    "explanation": "RST aborts or rejects a connection.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9293.html"
+    ]
+  },
+  {
+    "id": "RF-0670",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What does TCP_NODELAY normally disable?",
+    "options": [
+      "TCP acknowledgments",
+      "Nagle's algorithm",
+      "Socket buffering entirely",
+      "Congestion control"
+    ],
+    "answer": 1,
+    "explanation": "It avoids Nagle-style coalescing delays for small writes.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/tcp.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0671",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What does SO_KEEPALIVE request from a connection-oriented socket?",
+    "options": [
+      "Periodic probes on idle connections",
+      "Silent retransmission of UDP datagrams",
+      "Preservation of the process after logout",
+      "Unlimited read retries from all applications"
+    ],
+    "answer": 0,
+    "explanation": "The protocol can detect a lost peer during an idle connection.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/socket.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0672",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "Which call reports the local address assigned to an open socket?",
+    "options": [
+      "getpeername",
+      "gethostname",
+      "getaddrinfo",
+      "getsockname"
+    ],
+    "answer": 3,
+    "explanation": "getsockname returns the local endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/getsockname.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0673",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "Which call reports a connected socket's peer address?",
+    "options": [
+      "getpeername",
+      "gethostname",
+      "getsockname",
+      "getnameinfo"
+    ],
+    "answer": 0,
+    "explanation": "getpeername returns the remote endpoint represented by the socket.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/getpeername.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0674",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "Which call assigns a local address to a socket?",
+    "options": [
+      "connect",
+      "socketpair",
+      "bind",
+      "accept"
+    ],
+    "answer": 2,
+    "explanation": "bind associates a socket with a local endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/bind.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0675",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What does accept return on success for a connection-oriented listener?",
+    "options": [
+      "A new descriptor for the connected socket",
+      "The peer's process ID",
+      "A routing rule index",
+      "The listening descriptor unchanged"
+    ],
+    "answer": 0,
+    "explanation": "The listener stays open and the returned descriptor represents one connection.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/accept.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0676",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "Which listen argument controls the pending connection queue limit?",
+    "options": [
+      "flags",
+      "domain",
+      "protocol",
+      "backlog"
+    ],
+    "answer": 3,
+    "explanation": "backlog limits the queue subject to operating-system rules.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/listen.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0677",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does a pathname-based Unix-domain socket use as its address?",
+    "options": [
+      "An IP address and TCP port",
+      "A MAC address",
+      "A hostname and DNS class",
+      "A filesystem pathname"
+    ],
+    "answer": 3,
+    "explanation": "Local processes refer to a pathname socket through the filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/unix.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0678",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "At which general layer do Linux AF_PACKET sockets operate?",
+    "options": [
+      "TCP transport only",
+      "File descriptor signaling",
+      "DNS application layer",
+      "Link layer"
+    ],
+    "answer": 3,
+    "explanation": "Packet sockets can observe and handle link-layer packets with suitable privileges.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/packet.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0679",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which resource is isolated by Linux network namespaces?",
+    "options": [
+      "Physical RAM capacity",
+      "The interface list and routing tables",
+      "POSIX signal numbers",
+      "System call numbers"
+    ],
+    "answer": 1,
+    "explanation": "Network namespaces contain their own devices and network protocol state.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/network_namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0680",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which command lists named network namespaces?",
+    "options": [
+      "ip address show",
+      "ip netns list",
+      "ip rule show",
+      "nsenter --all"
+    ],
+    "answer": 1,
+    "explanation": "The netns subcommand lists registered names.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0681",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which utility reports Ethernet link speed and duplex where supported?",
+    "options": [
+      "ethtool",
+      "ss",
+      "ip rule",
+      "dig"
+    ],
+    "answer": 0,
+    "explanation": "The Ethernet tool queries driver link settings.",
+    "references": [
+      "https://manpages.debian.org/trixie/ethtool/ethtool.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0682",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ethtool option displays driver statistics?",
+    "options": [
+      "-P",
+      "-k",
+      "-S",
+      "-i"
+    ],
+    "answer": 2,
+    "explanation": "Uppercase -S requests statistics specific to the driver.",
+    "references": [
+      "https://manpages.debian.org/trixie/ethtool/ethtool.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0683",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which ethtool flag displays the driver name and version?",
+    "options": [
+      "-k",
+      "-S",
+      "-i",
+      "-d"
+    ],
+    "answer": 2,
+    "explanation": "Driver information mode reports the name, version and related metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/ethtool/ethtool.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0684",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which tcpdump option selects the capture interface?",
+    "options": [
+      "-i",
+      "-r",
+      "-w",
+      "-c"
+    ],
+    "answer": 0,
+    "explanation": "-i specifies which interface to capture.",
+    "references": [
+      "https://manpages.debian.org/trixie/tcpdump/tcpdump.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0685",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which tcpdump option reads a previously captured packet file?",
+    "options": [
+      "-w",
+      "-s",
+      "-r",
+      "-i"
+    ],
+    "answer": 2,
+    "explanation": "-r reads an offline capture.",
+    "references": [
+      "https://manpages.debian.org/trixie/tcpdump/tcpdump.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0686",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which tcpdump option saves raw captured packets to a named file?",
+    "options": [
+      "-X",
+      "-w",
+      "-r",
+      "-l"
+    ],
+    "answer": 1,
+    "explanation": "-w writes capture data for later analysis.",
+    "references": [
+      "https://manpages.debian.org/trixie/tcpdump/tcpdump.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0687",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which tcpdump option exits after a specified number of captured packets?",
+    "options": [
+      "-n",
+      "-e",
+      "-c",
+      "-U"
+    ],
+    "answer": 2,
+    "explanation": "-c bounds the number of processed packets.",
+    "references": [
+      "https://manpages.debian.org/trixie/tcpdump/tcpdump.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0688",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which tcpdump option sets the maximum bytes captured per packet?",
+    "options": [
+      "-s",
+      "-v",
+      "-c",
+      "-B"
+    ],
+    "answer": 0,
+    "explanation": "The snapshot length controls truncation of each packet.",
+    "references": [
+      "https://manpages.debian.org/trixie/tcpdump/tcpdump.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0689",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "Which capture filter matches packets with destination TCP port 443?",
+    "options": [
+      "tcp src port 443",
+      "tcp dst port 443",
+      "dst host 443",
+      "udp dst port 443"
+    ],
+    "answer": 1,
+    "explanation": "The qualifiers identify protocol, direction and port.",
+    "references": [
+      "https://manpages.debian.org/trixie/libpcap0.8t64/pcap-filter.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0690",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which file can associate a static hostname with an IP address in local name resolution?",
+    "options": [
+      "/etc/hosts",
+      "/etc/services",
+      "/etc/protocols",
+      "/etc/hostname"
+    ],
+    "answer": 0,
+    "explanation": "hosts stores static address and name mappings.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/hosts.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0691",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which resolv.conf directive names a DNS server to query?",
+    "options": [
+      "sortlist",
+      "search",
+      "nameserver",
+      "options"
+    ],
+    "answer": 2,
+    "explanation": "nameserver lists an address for a resolver endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/resolv.conf.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0692",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which resolv.conf directive supplies domain suffixes for relative DNS queries?",
+    "options": [
+      "nameserver",
+      "attempts",
+      "sortlist",
+      "search"
+    ],
+    "answer": 3,
+    "explanation": "search defines candidate domain suffixes.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/resolv.conf.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0693",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does the ndots resolver option control?",
+    "options": [
+      "Maximum number of nameservers",
+      "Maximum size of a DNS packet",
+      "How many dots make an initial absolute query preferred",
+      "UDP retransmission packet count"
+    ],
+    "answer": 2,
+    "explanation": "ndots affects search-list and absolute-query ordering.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/resolv.conf.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0694",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which NSS database name governs hostname lookup order?",
+    "options": [
+      "protocols",
+      "hosts",
+      "services",
+      "networks"
+    ],
+    "answer": 1,
+    "explanation": "The hosts entry lists sources such as files and DNS.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/nsswitch.conf.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0695",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which command queries host addresses using the configured NSS sources?",
+    "options": [
+      "ip address show NAME",
+      "getent ahosts NAME",
+      "dig -x NAME",
+      "ss -lnt NAME"
+    ],
+    "answer": 1,
+    "explanation": "getent ahosts uses normal address resolution.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/getent.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0696",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which dig syntax explicitly chooses a DNS server?",
+    "options": [
+      "dig NAME +short SERVER",
+      "dig NAME -p SERVER",
+      "dig @SERVER NAME",
+      "dig -x SERVER NAME"
+    ],
+    "answer": 2,
+    "explanation": "An at-sign server argument selects the query endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/bind9-dnsutils/dig.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0697",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which dig option asks for a reverse address lookup?",
+    "options": [
+      "-b",
+      "-x",
+      "-t",
+      "-p"
+    ],
+    "answer": 1,
+    "explanation": "-x constructs the appropriate PTR query.",
+    "references": [
+      "https://manpages.debian.org/trixie/bind9-dnsutils/dig.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0698",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which dig option prints a compact response without the usual diagnostic sections?",
+    "options": [
+      "+short",
+      "+tcp",
+      "+trace",
+      "+dnssec"
+    ],
+    "answer": 0,
+    "explanation": "+short emits a terse answer.",
+    "references": [
+      "https://manpages.debian.org/trixie/bind9-dnsutils/dig.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0699",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which dig flag forces query transport over TCP?",
+    "options": [
+      "+short",
+      "+nocmd",
+      "+tcp",
+      "+norecurse"
+    ],
+    "answer": 2,
+    "explanation": "+tcp requests TCP transport.",
+    "references": [
+      "https://manpages.debian.org/trixie/bind9-dnsutils/dig.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0700",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What does dig +trace attempt to show?",
+    "options": [
+      "Full shell execution trace",
+      "Every request made by other applications",
+      "Delegation steps starting at the DNS root",
+      "Only the cached result from the local resolver"
+    ],
+    "answer": 2,
+    "explanation": "It follows referrals iteratively.",
+    "references": [
+      "https://manpages.debian.org/trixie/bind9-dnsutils/dig.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0701",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which DNS record type stores a host's IPv4 address?",
+    "options": [
+      "PTR",
+      "A",
+      "AAAA",
+      "MX"
+    ],
+    "answer": 1,
+    "explanation": "A records contain IPv4 addresses.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0702",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which DNS record type maps an alias to its canonical name?",
+    "options": [
+      "NS",
+      "SOA",
+      "TXT",
+      "CNAME"
+    ],
+    "answer": 3,
+    "explanation": "CNAME designates the canonical DNS name for an alias.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0703",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which DNS record type specifies mail exchangers for a domain?",
+    "options": [
+      "CNAME",
+      "AAAA",
+      "PTR",
+      "MX"
+    ],
+    "answer": 3,
+    "explanation": "MX identifies mail servers and their preference.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0704",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which MX preference is tried first when comparing two otherwise usable mail exchangers?",
+    "options": [
+      "The lower number",
+      "The higher number",
+      "The largest TTL",
+      "The longest hostname"
+    ],
+    "answer": 0,
+    "explanation": "Lower numerical preference takes priority.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0705",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which DNS record type specifies a zone's name servers?",
+    "options": [
+      "PTR",
+      "MX",
+      "NS",
+      "A"
+    ],
+    "answer": 2,
+    "explanation": "NS records identify authoritative name servers for the zone or delegation.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0706",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which DNS record type is commonly queried for reverse IP lookups?",
+    "options": [
+      "PTR",
+      "A",
+      "NS",
+      "MX"
+    ],
+    "answer": 0,
+    "explanation": "Reverse DNS uses PTR records to return names.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0707",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which DNS record contains the zone serial used in transfer decisions?",
+    "options": [
+      "AAAA",
+      "TXT",
+      "PTR",
+      "SOA"
+    ],
+    "answer": 3,
+    "explanation": "The start-of-authority record includes the zone serial.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0708",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does a DNS record's TTL represent to a cache?",
+    "options": [
+      "The TCP retransmission delay",
+      "How long the domain registration lasts",
+      "The DNS server's boot time",
+      "How long the answer can normally be retained"
+    ],
+    "answer": 3,
+    "explanation": "TTL bounds normal caching duration in seconds.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0709",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What does DNS response code NXDOMAIN mean?",
+    "options": [
+      "The name exists but has another record type only",
+      "The resolver refused recursion only",
+      "The queried name does not exist",
+      "The query used TCP"
+    ],
+    "answer": 2,
+    "explanation": "NXDOMAIN means name error.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0710",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "What describes DNS NODATA for a queried record type?",
+    "options": [
+      "The name may exist but the requested type has no answer",
+      "The name is definitely nonexistent",
+      "The resolver is off the network",
+      "The answer contains a valid MX preference"
+    ],
+    "answer": 0,
+    "explanation": "NODATA is typically NOERROR without an applicable record of that type.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2308.html"
+    ]
+  },
+  {
+    "id": "RF-0711",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What does the TC flag indicate in a DNS response?",
+    "options": [
+      "The message was truncated",
+      "The server is caching",
+      "Recursion succeeded",
+      "The query was authenticated"
+    ],
+    "answer": 0,
+    "explanation": "The response exceeded the available length for its transport or constraints.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0712",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What does the AA flag indicate in a DNS response?",
+    "options": [
+      "The server claims authority for the answer",
+      "The server used an alternate address",
+      "The result must never be cached",
+      "The query was asynchronous"
+    ],
+    "answer": 0,
+    "explanation": "AA denotes an authoritative answer.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1035.html"
+    ]
+  },
+  {
+    "id": "RF-0713",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "What message begins a DHCPv4 client's ordinary new lease discovery?",
+    "options": [
+      "DHCPDISCOVER",
+      "DHCPACK",
+      "DHCPNAK",
+      "DHCPRELEASE"
+    ],
+    "answer": 0,
+    "explanation": "DISCOVER locates available DHCP servers.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2131.html"
+    ]
+  },
+  {
+    "id": "RF-0714",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "advanced",
+    "prompt": "Which DHCPv4 message confirms the server's acceptance of a client's lease request?",
+    "options": [
+      "DHCPOFFER",
+      "DHCPDISCOVER",
+      "DHCPDECLINE",
+      "DHCPACK"
+    ],
+    "answer": 3,
+    "explanation": "ACK confirms the selected lease and configuration.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2131.html"
+    ]
+  },
+  {
+    "id": "RF-0715",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which UDP destination port receives ordinary DHCPv4 client requests at a server?",
+    "options": [
+      "53",
+      "68",
+      "123",
+      "67"
+    ],
+    "answer": 3,
+    "explanation": "DHCPv4 servers receive client requests on UDP 67.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2131.html"
+    ]
+  },
+  {
+    "id": "RF-0716",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "In ordinary HTTP, which method requests response metadata without a response body?",
+    "options": [
+      "POST",
+      "HEAD",
+      "CONNECT",
+      "GET"
+    ],
+    "answer": 1,
+    "explanation": "HEAD asks for GET-style response metadata without content.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html"
+    ]
+  },
+  {
+    "id": "RF-0717",
+    "revision": 1,
+    "category": "Networking",
+    "difficulty": "intermediate",
+    "prompt": "Which HTTP status indicates a permanent redirect that preserves the request method?",
+    "options": [
+      "304",
+      "308",
+      "303",
+      "302"
+    ],
+    "answer": 1,
+    "explanation": "308 redirects permanently without changing the method.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9110.html"
+    ]
+  }
+]

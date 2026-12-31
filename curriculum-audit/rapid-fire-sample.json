@@ -1,0 +1,542 @@
+[
+  {
+    "id": "RF-0001",
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "In Bash, what does pwd -P print after entering a directory through a symbolic link?",
+    "options": [
+      "The saved previous directory",
+      "The physical directory path",
+      "The path typed with cd",
+      "The nearest mount point"
+    ],
+    "answer": 1,
+    "explanation": "Physical mode resolves directory symlinks in the reported path.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0002",
+    "category": "Linux Fundamentals",
+    "difficulty": "foundational",
+    "prompt": "Which Bash command reports how the shell resolves cd?",
+    "options": [
+      "which cd",
+      "readlink cd",
+      "whereis cd",
+      "command -v cd"
+    ],
+    "answer": 3,
+    "explanation": "Bash’s command -v reports its own resolution, including shell builtins.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0003",
+    "category": "Filesystems",
+    "difficulty": "foundational",
+    "prompt": "Two hard links name the same regular file on ext4. What must they share?",
+    "options": [
+      "An inode number",
+      "A parent directory",
+      "A filename",
+      "A full path"
+    ],
+    "answer": 0,
+    "explanation": "The two directory entries refer to the same inode within the filesystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0004",
+    "category": "Filesystems",
+    "difficulty": "intermediate",
+    "prompt": "Which GNU df option reports inode totals and usage?",
+    "options": [
+      "-h",
+      "-T",
+      "-i",
+      "-a"
+    ],
+    "answer": 2,
+    "explanation": "df -i reports inode totals and availability.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/df.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0005",
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which access bits does chmod 640 report set on a regular file?",
+    "options": [
+      "rw-rw----",
+      "rw-r-----",
+      "rwxr-----",
+      "r--rw----"
+    ],
+    "answer": 1,
+    "explanation": "The three digits set read and write for the owner, read for the group, and no access bits for others.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0006",
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "A new regular file is created inside a setgid directory on ext4. Which group owns it?",
+    "options": [
+      "The creator’s primary group",
+      "The creator’s highest-numbered group",
+      "The group of the parent directory",
+      "The group of the filesystem root"
+    ],
+    "answer": 2,
+    "explanation": "The setgid bit on the parent directory makes new files inherit that directory’s group.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0007",
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash expansion passes each element of items as a separate argument and preserves spaces?",
+    "options": [
+      "\"${items[@]}\"",
+      "\"${items[*]}\"",
+      "${items[@]}",
+      "\"${items[0]}\""
+    ],
+    "answer": 0,
+    "explanation": "Quoting the [@] expansion preserves each array element as its own shell word.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0008",
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "With Bash pipefail enabled, what is the exit status of false | true?",
+    "options": [
+      "0",
+      "2",
+      "127",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "Under pipefail, the last failing stage determines the status. false returns 1.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0009",
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU grep option treats a.b as a fixed string?",
+    "options": [
+      "-E",
+      "-x",
+      "-F",
+      "-w"
+    ],
+    "answer": 2,
+    "explanation": "-F treats the dot and all other characters in the pattern literally.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0010",
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "With awk -F: 'NF == 3', which input line is printed?",
+    "options": [
+      "cache:active",
+      "cache::active",
+      "cache:active::",
+      "cache active ready"
+    ],
+    "answer": 1,
+    "explanation": "The two separators delimit three fields, including the empty middle field. A matching record is printed by default.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0011",
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which field does ps -o ppid= display for a selected Linux process?",
+    "options": [
+      "The parent PID",
+      "The process group ID",
+      "The session ID",
+      "The real user ID"
+    ],
+    "answer": 0,
+    "explanation": "ppid selects the parent’s process ID. The empty heading after = omits the column title.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0012",
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which signal cannot be caught, blocked, or ignored on Linux?",
+    "options": [
+      "SIGTERM",
+      "SIGHUP",
+      "SIGINT",
+      "SIGKILL"
+    ],
+    "answer": 3,
+    "explanation": "Linux reserves SIGKILL for unconditional termination. A process cannot install a handler, mask it, or ignore it.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0013",
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "What does ss -lnt list?",
+    "options": [
+      "Established TCP sockets with service names",
+      "Listening UDP sockets with numeric ports",
+      "Listening TCP sockets with numeric endpoints",
+      "All TCP sockets with process owners"
+    ],
+    "answer": 2,
+    "explanation": "-l selects listening sockets, -n shows numeric endpoint information, and -t selects TCP.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ss.8.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0014",
+    "category": "Networking",
+    "difficulty": "foundational",
+    "prompt": "Which DNS record type stores a host’s IPv6 address directly?",
+    "options": [
+      "A",
+      "AAAA",
+      "PTR",
+      "SRV"
+    ],
+    "answer": 1,
+    "explanation": "AAAA stores a 128-bit IPv6 address. A stores an IPv4 address.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3596.html#section-2"
+    ],
+    "evidence": "R"
+  },
+  {
+    "id": "RF-0015",
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv4 network contains 192.0.2.77/27?",
+    "options": [
+      "192.0.2.32/27",
+      "192.0.2.0/27",
+      "192.0.2.96/27",
+      "192.0.2.64/27"
+    ],
+    "answer": 3,
+    "explanation": "A /27 leaves five host bits. The block containing 77 starts at 64 and ends at 95.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0016",
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Two Linux policy routing rules match a packet. Rule priorities are 100 and 200. Which is evaluated first?",
+    "options": [
+      "Priority 100",
+      "Priority 200",
+      "The last installed rule",
+      "The rule whose table has more routes"
+    ],
+    "answer": 0,
+    "explanation": "Linux traverses the routing policy database from lower numeric priority values to higher ones.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ],
+    "evidence": "O"
+  },
+  {
+    "id": "RF-0017",
+    "category": "Storage & LVM",
+    "difficulty": "foundational",
+    "prompt": "Which LVM command displays logical volumes?",
+    "options": [
+      "pvs",
+      "vgs",
+      "lvs",
+      "lsblk -f"
+    ],
+    "answer": 2,
+    "explanation": "lvs reports logical volumes. lsblk -f presents filesystem information for block devices.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvs.8.en.html"
+    ],
+    "evidence": "R"
+  },
+  {
+    "id": "RF-0018",
+    "category": "Storage & LVM",
+    "difficulty": "advanced",
+    "prompt": "On an lvs row for a thin pool, what does Data% measure?",
+    "options": [
+      "Used share of pool metadata",
+      "Used share of the pool’s data space",
+      "The sum of the virtual LV sizes",
+      "The free share of the host filesystem"
+    ],
+    "answer": 1,
+    "explanation": "Data% reports allocation of the pool’s data space. Meta% reports allocation in its metadata area.",
+    "references": [
+      "https://manpages.debian.org/trixie/lvm2/lvmthin.7.en.html"
+    ],
+    "evidence": "R"
+  },
+  {
+    "id": "RF-0019",
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "Which systemctl subcommand checks a unit’s enablement state?",
+    "options": [
+      "is-active",
+      "is-failed",
+      "list-jobs",
+      "is-enabled"
+    ],
+    "answer": 3,
+    "explanation": "is-enabled reports the unit file’s enablement state. Current runtime state has a separate query.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0020",
+    "category": "Systemd & Services",
+    "difficulty": "intermediate",
+    "prompt": "With stored journals for both boots, which command selects the previous boot?",
+    "options": [
+      "journalctl -b -1",
+      "journalctl -b 0",
+      "journalctl -n 1",
+      "journalctl -p 1"
+    ],
+    "answer": 0,
+    "explanation": "Boot offset -1 selects the preceding boot in the journal’s boot history.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html"
+    ],
+    "evidence": "R"
+  },
+  {
+    "id": "RF-0021",
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which Linux capability authorizes binding an Internet socket to a privileged port?",
+    "options": [
+      "CAP_NET_RAW",
+      "CAP_NET_ADMIN",
+      "CAP_NET_BIND_SERVICE",
+      "CAP_SYS_RESOURCE"
+    ],
+    "answer": 2,
+    "explanation": "CAP_NET_BIND_SERVICE permits binding below the unprivileged port threshold in the applicable network namespace.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/capabilities.7.en.html"
+    ],
+    "evidence": "R"
+  },
+  {
+    "id": "RF-0022",
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "With Linux no_new_privs set, what happens when execve runs a setuid binary?",
+    "options": [
+      "Execution as root is mandatory",
+      "Execution cannot gain privileges via the setuid bit",
+      "The kernel clears the parent’s effective UID",
+      "Every exec of a setuid file is denied"
+    ],
+    "answer": 1,
+    "explanation": "The flag prevents execve from adding privileges via setuid, setgid or file capabilities.",
+    "references": [
+      "https://docs.kernel.org/userspace-api/no_new_privs.html"
+    ],
+    "evidence": "O"
+  },
+  {
+    "id": "RF-0023",
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables family supports both IPv4 and IPv6 in one table?",
+    "options": [
+      "ip",
+      "ip6",
+      "arp",
+      "inet"
+    ],
+    "answer": 3,
+    "explanation": "Tables in the inet family can contain rules for both IP versions.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ],
+    "evidence": "R"
+  },
+  {
+    "id": "RF-0024",
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Two nftables base chains share a hook and priority values are −10 and 0. Which priority runs first?",
+    "options": [
+      "−10",
+      "0",
+      "The chain with more rules",
+      "The chain declared last"
+    ],
+    "answer": 0,
+    "explanation": "At a given hook, a lower numeric priority runs before a higher one.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ],
+    "evidence": "R"
+  },
+  {
+    "id": "RF-0025",
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "Which OpenSSH client setting disables interactive prompts for a scheduled job?",
+    "options": [
+      "RequestTTY no",
+      "IdentitiesOnly yes",
+      "BatchMode yes",
+      "ControlMaster no"
+    ],
+    "answer": 2,
+    "explanation": "Batch mode disables user interaction such as password and host-key confirmation prompts.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ],
+    "evidence": "O"
+  },
+  {
+    "id": "RF-0026",
+    "category": "SSH & Remote Access",
+    "difficulty": "intermediate",
+    "prompt": "With StrictHostKeyChecking yes, what does OpenSSH do for a host with no trusted key?",
+    "options": [
+      "Accept the key for this run",
+      "Refuse to connect",
+      "Save the key automatically",
+      "Ask before saving the key"
+    ],
+    "answer": 1,
+    "explanation": "This mode requires a trusted host key in advance. New trusted keys must be configured in advance.",
+    "references": [
+      "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html"
+    ],
+    "evidence": "O"
+  },
+  {
+    "id": "RF-0027",
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which /proc/PID/status field reports resident memory for a Linux process?",
+    "options": [
+      "VmSize",
+      "VmSwap",
+      "Threads",
+      "VmRSS"
+    ],
+    "answer": 3,
+    "explanation": "VmRSS is an approximate resident-set size. VmSize measures virtual memory size.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_status.5.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0028",
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which cgroup v2 file reports current memory use for a cgroup and its descendants?",
+    "options": [
+      "memory.current",
+      "memory.max",
+      "memory.high",
+      "memory.events"
+    ],
+    "answer": 0,
+    "explanation": "memory.current reports bytes in use. memory.max and memory.high are limit controls.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0029",
+    "category": "Troubleshooting",
+    "difficulty": "intermediate",
+    "prompt": "Disk usage is high after rotation. The only name of a large log was removed, but a process holds it open. What retains the blocks?",
+    "options": [
+      "The departed directory entry",
+      "The free-space cache",
+      "The open file descriptor",
+      "The log’s modification time"
+    ],
+    "answer": 2,
+    "explanation": "After the final unlink, the open file remains allocated until the last reference closes.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/unlink.2.en.html"
+    ],
+    "evidence": "N"
+  },
+  {
+    "id": "RF-0030",
+    "category": "Troubleshooting",
+    "difficulty": "advanced",
+    "prompt": "A service reports 203/EXEC. Its ExecStart file is a valid binary with mode 0644. Which finding directly explains the failure?",
+    "options": [
+      "The unit is disabled",
+      "The target lacks execute permission",
+      "The file has no write bit for its group",
+      "The service has no restart policy"
+    ],
+    "answer": 1,
+    "explanation": "Systemd reports 203/EXEC when execution of the configured command fails. These mode bits grant no ordinary execute permission.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ],
+    "evidence": "O"
+  }
+]

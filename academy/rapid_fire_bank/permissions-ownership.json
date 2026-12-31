@@ -1,0 +1,1263 @@
+[
+  {
+    "id": "RF-0005",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which access bits does chmod 640 report set on a regular file?",
+    "options": [
+      "rw-rw----",
+      "rw-r-----",
+      "rwxr-----",
+      "r--rw----"
+    ],
+    "answer": 1,
+    "explanation": "The three digits set read and write for the owner, read for the group, and no access bits for others.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0006",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "A new regular file is created inside a setgid directory on ext4. Which group owns it?",
+    "options": [
+      "The creator’s primary group",
+      "The creator’s highest-numbered group",
+      "The group of the parent directory",
+      "The group of the filesystem root"
+    ],
+    "answer": 2,
+    "explanation": "The setgid bit on the parent directory makes new files inherit that directory’s group.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0033",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "A user can write and search a sticky directory. Which ownership lets them remove a file owned by someone else?",
+    "options": [
+      "Any member of the file's group",
+      "Any process able to read the file",
+      "The owner of the directory",
+      "Any user with a file descriptor"
+    ],
+    "answer": 2,
+    "explanation": "The sticky bit limits removal and renaming to the file owner, directory owner, or a suitably privileged process.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0048",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "An access ACL grants a named user rw-, but its ACL mask is r--. Which permissions are effective for that entry?",
+    "options": [
+      "rw-",
+      "---",
+      "rwx",
+      "r--"
+    ],
+    "answer": 3,
+    "explanation": "The ACL mask limits a named user entry to the intersection of the entry's permission bits and the mask.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/acl.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0301",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does read permission on a directory normally allow?",
+    "options": [
+      "Listing its entry names",
+      "Editing all child files",
+      "Executing every child file",
+      "Traversing without execute permission"
+    ],
+    "answer": 0,
+    "explanation": "Directory read permission allows reading the names stored in it.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0302",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which directory permission is required for ordinary pathname traversal?",
+    "options": [
+      "Write",
+      "Execute",
+      "Read",
+      "Setuid"
+    ],
+    "answer": 1,
+    "explanation": "The directory execute bit supplies search access.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0303",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which permission on a parent directory ordinarily allows changing its entries when search is also allowed?",
+    "options": [
+      "Read",
+      "Setuid",
+      "Sticky",
+      "Write"
+    ],
+    "answer": 3,
+    "explanation": "Directory write permission governs creation and removal of entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/inode.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0304",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does chmod u+x script add?",
+    "options": [
+      "Write permission for everyone",
+      "Setuid for the file owner",
+      "Execute permission for the file owner",
+      "Execute permission for the group"
+    ],
+    "answer": 2,
+    "explanation": "u selects the owner class and +x grants its execute bit.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0305",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does chmod g-w file remove?",
+    "options": [
+      "Group write permission",
+      "Write permission for all classes",
+      "Group execute permission",
+      "Owner write permission"
+    ],
+    "answer": 0,
+    "explanation": "g chooses the group class, and -w removes its write bit.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0306",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does chmod o= file do to ordinary access bits?",
+    "options": [
+      "Clears all owner bits",
+      "Clears all bits for others",
+      "Grants others read permission",
+      "Copies owner bits to others"
+    ],
+    "answer": 1,
+    "explanation": "An empty right-hand side with equals sets that class to no bits.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0307",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does a+X do to a regular file that already has one execute bit set?",
+    "options": [
+      "Adds execute permission to all classes",
+      "Adds setuid permission",
+      "Sets only the read bits",
+      "Removes execute permission for others"
+    ],
+    "answer": 0,
+    "explanation": "Capital X permits conditional execute for directories and already executable files.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0308",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does the symbolic mode g=u do?",
+    "options": [
+      "Copies group bits to the owner",
+      "Copies the group ID from another file",
+      "Copies the owner permission bits to the group class",
+      "Makes the owner join the group"
+    ],
+    "answer": 2,
+    "explanation": "The right-hand u supplies the owner's access bits.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0309",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which octal digit represents read and execute without write in one class?",
+    "options": [
+      "6",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Read is four and execute is one.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0310",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does mode 0600 grant on a regular file?",
+    "options": [
+      "Group read and write only",
+      "Owner read only",
+      "Owner execute and group read",
+      "Owner read and write only"
+    ],
+    "answer": 3,
+    "explanation": "The owner digit is six, and group and other digits are zero.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0311",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which octal special-mode digit sets the setuid bit by itself?",
+    "options": [
+      "7",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The special-mode digit uses four for setuid.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0312",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which octal special-mode digit sets setgid by itself?",
+    "options": [
+      "2",
+      "6",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "The group's special bit contributes two to the leading digit.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0313",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which octal special-mode digit sets the sticky bit by itself?",
+    "options": [
+      "1",
+      "5",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The sticky flag contributes one to the leading digit.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0314",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "In ls -l output, what does uppercase S in the owner execute position indicate?",
+    "options": [
+      "Sticky is set and owner execute is clear",
+      "Setuid is set and owner execute is clear",
+      "The owner's ACL is read-only",
+      "Setuid and owner execute are both clear"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase S denotes the special bit without the corresponding execute bit.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0315",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "What does lowercase t at the end of the ordinary permission string indicate?",
+    "options": [
+      "Sticky and other execute are both set",
+      "Setgid and group execute are both set",
+      "Setuid and owner execute are both set",
+      "ACL entries are present"
+    ],
+    "answer": 0,
+    "explanation": "With other execute set, the sticky marker is lowercase.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html",
+      "https://manpages.debian.org/trixie/coreutils/ls.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0316",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which command explicitly sets both owner and group on a file?",
+    "options": [
+      "chgrp owner file",
+      "chmod owner:group file",
+      "id owner:group",
+      "chown owner:group file"
+    ],
+    "answer": 3,
+    "explanation": "chown accepts a combined ownership operand.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chown.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0317",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which tool changes a file's group without requesting a new owner?",
+    "options": [
+      "groups",
+      "chmod",
+      "chgrp",
+      "logname"
+    ],
+    "answer": 2,
+    "explanation": "chgrp changes group ownership.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chgrp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0318",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which GNU chown option changes a symlink's own ownership instead of following it?",
+    "options": [
+      "-P",
+      "-L",
+      "-H",
+      "-h"
+    ],
+    "answer": 3,
+    "explanation": "Lowercase -h requests no dereference of the named link.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chown.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0319",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which GNU chown option applies a change only when the current owner or group matches given values?",
+    "options": [
+      "--preserve-root",
+      "--changes",
+      "--from",
+      "--reference"
+    ],
+    "answer": 2,
+    "explanation": "--from makes the change conditional on current ownership.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chown.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0320",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which GNU chmod option copies mode bits from another file?",
+    "options": [
+      "--changes",
+      "--reference",
+      "--recursive",
+      "--no-preserve-root"
+    ],
+    "answer": 1,
+    "explanation": "--reference uses the source file's mode as the target mode.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/chmod.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0321",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "On Linux, who can usually change the group of a file they own without elevated privileges?",
+    "options": [
+      "Any other member of the current group",
+      "The owner, to a group in their own group list",
+      "Any user with write access to the file",
+      "Any user who can read its parent"
+    ],
+    "answer": 1,
+    "explanation": "Unprivileged owners can change group ownership only to one of their own groups.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/chown.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0322",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which id option prints the effective primary group ID?",
+    "options": [
+      "-u",
+      "-G",
+      "-g",
+      "-Z"
+    ],
+    "answer": 2,
+    "explanation": "Lowercase -g selects the effective group ID.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/id.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0323",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which id option displays all group IDs associated with the selected user?",
+    "options": [
+      "-u",
+      "-g",
+      "-r",
+      "-G"
+    ],
+    "answer": 3,
+    "explanation": "Uppercase -G lists the primary and supplementary group IDs.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/id.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0324",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which id option prints names instead of numeric IDs when selecting users or groups?",
+    "options": [
+      "-n",
+      "-G",
+      "-z",
+      "-r"
+    ],
+    "answer": 0,
+    "explanation": "-n requests names when used with -u, -g or -G.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/id.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0325",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Where are a process's supplementary groups kept during a running session?",
+    "options": [
+      "In the shell prompt string",
+      "In its process credentials",
+      "In the executable file",
+      "Only in its current directory inode"
+    ],
+    "answer": 1,
+    "explanation": "Authorization uses the group list held in process credentials.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/getgroups.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0326",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which command queries the group database through the configured name service?",
+    "options": [
+      "stat /etc/group",
+      "groups /etc/passwd",
+      "grep passwd",
+      "getent group"
+    ],
+    "answer": 3,
+    "explanation": "getent asks NSS for the selected database.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/getent.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0327",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "In a conventional passwd entry, which numeric field follows the account name and password placeholder?",
+    "options": [
+      "Login count",
+      "GID",
+      "PID",
+      "UID"
+    ],
+    "answer": 3,
+    "explanation": "A passwd entry places the UID in its third field.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/passwd.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0328",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which final field in a passwd entry names the login program?",
+    "options": [
+      "Login shell",
+      "Password hash",
+      "GECOS",
+      "Primary GID"
+    ],
+    "answer": 0,
+    "explanation": "The final field identifies the account's shell or other login program.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/passwd.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0329",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "What does the directory field in a regular passwd record specify?",
+    "options": [
+      "Home directory",
+      "Filesystem root",
+      "Current directory",
+      "Mail queue directory"
+    ],
+    "answer": 0,
+    "explanation": "The account's home path is stored in that field.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/passwd.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0330",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which delimiter separates fields in the group file?",
+    "options": [
+      "Tab",
+      "Comma",
+      "Slash",
+      "Colon"
+    ],
+    "answer": 3,
+    "explanation": "Each group entry is colon-delimited; its member names use commas.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/group.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0331",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which delimiter separates names in the member list of /etc/group?",
+    "options": [
+      "Colon",
+      "Newline",
+      "Comma",
+      "Period"
+    ],
+    "answer": 2,
+    "explanation": "The member list is a comma-separated field.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/group.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0332",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which useradd option requests creation of the home directory?",
+    "options": [
+      "-m",
+      "-G",
+      "-s",
+      "-M"
+    ],
+    "answer": 0,
+    "explanation": "Lowercase -m creates the user's home directory if absent.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/useradd.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0333",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which useradd option specifies the login shell?",
+    "options": [
+      "-g",
+      "-s",
+      "-d",
+      "-m"
+    ],
+    "answer": 1,
+    "explanation": "-s supplies the new account's login program.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/useradd.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0334",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which flag is used with usermod -G to append supplementary groups instead of replacing the list?",
+    "options": [
+      "-a",
+      "-d",
+      "-o",
+      "-l"
+    ],
+    "answer": 0,
+    "explanation": "-a retains existing supplementary memberships.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/usermod.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0335",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which usermod option changes the account's login name?",
+    "options": [
+      "-u",
+      "-m",
+      "-l",
+      "-L"
+    ],
+    "answer": 2,
+    "explanation": "Lowercase -l changes the name.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/usermod.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0336",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which groupadd option selects a specific numeric GID?",
+    "options": [
+      "-r",
+      "-K",
+      "-f",
+      "-g"
+    ],
+    "answer": 3,
+    "explanation": "-g requests the numeric group identifier.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/groupadd.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0337",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which passwd option displays the status of an account password?",
+    "options": [
+      "-S",
+      "-u",
+      "-e",
+      "-l"
+    ],
+    "answer": 0,
+    "explanation": "-S reports state and password-aging information.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/passwd.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0338",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which chage option lists password aging information?",
+    "options": [
+      "-M",
+      "-I",
+      "-d",
+      "-l"
+    ],
+    "answer": 3,
+    "explanation": "-l displays the account's age and expiration settings.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/chage.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0339",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which chage option sets the maximum number of days a password stays valid?",
+    "options": [
+      "-E",
+      "-M",
+      "-W",
+      "-m"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase -M controls maximum password age.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/chage.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0340",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which ID normally determines a process's effective user privileges?",
+    "options": [
+      "Real GID",
+      "Effective UID",
+      "Session ID",
+      "Parent PID"
+    ],
+    "answer": 1,
+    "explanation": "Privilege checks commonly use the credentials derived from the effective identity.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/credentials.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0341",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "What does a process's saved set-user-ID allow in appropriate cases?",
+    "options": [
+      "Joining a new PID namespace automatically",
+      "Switching back to a retained effective user identity",
+      "Changing another process's real IDs",
+      "Keeping a password in kernel memory"
+    ],
+    "answer": 1,
+    "explanation": "The saved ID can permit a process to drop and later restore its effective UID.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/credentials.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0342",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which option starts su with login-shell behavior?",
+    "options": [
+      "--preserve-environment",
+      "--pty",
+      "--session-command",
+      "--login"
+    ],
+    "answer": 3,
+    "explanation": "Login mode initializes the environment and changes to the target home.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/su.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0343",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which utility is intended for a privileged script to run commands with a substitute user identity?",
+    "options": [
+      "logname",
+      "runuser",
+      "groups",
+      "newgrp"
+    ],
+    "answer": 1,
+    "explanation": "runuser provides a privileged path to execute under another identity.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/runuser.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0344",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which command can start a shell using a different current group ID for the user?",
+    "options": [
+      "groupadd",
+      "newgrp",
+      "groupmod",
+      "getent"
+    ],
+    "answer": 1,
+    "explanation": "newgrp changes the group identity of the new shell session.",
+    "references": [
+      "https://manpages.debian.org/trixie/login/newgrp.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0345",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which gpasswd option removes a user from a group?",
+    "options": [
+      "-a",
+      "-M",
+      "-d",
+      "-A"
+    ],
+    "answer": 2,
+    "explanation": "-d deletes the specified member.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/gpasswd.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0346",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which utility displays access control lists on a Linux file?",
+    "options": [
+      "filecap",
+      "getfacl",
+      "lsattr",
+      "getfattr"
+    ],
+    "answer": 1,
+    "explanation": "getfacl formats access and applicable default ACL entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/getfacl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0347",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which setfacl option updates a Linux ACL entry?",
+    "options": [
+      "-m",
+      "-x",
+      "-k",
+      "-b"
+    ],
+    "answer": 0,
+    "explanation": "-m modifies or adds the supplied entry.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/setfacl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0348",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which setfacl option removes one specified ACL entry?",
+    "options": [
+      "-m",
+      "-d",
+      "-x",
+      "-R"
+    ],
+    "answer": 2,
+    "explanation": "-x removes the supplied ACL entry without requiring a replacement.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/setfacl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0349",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which setfacl option removes extended access ACL entries and leaves the base entries?",
+    "options": [
+      "-b",
+      "-k",
+      "-m",
+      "-R"
+    ],
+    "answer": 0,
+    "explanation": "--remove-all removes extended access entries while preserving the basic mode classes.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/setfacl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0350",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which setfacl option applies ACL edits to a directory's default ACL?",
+    "options": [
+      "-R",
+      "-n",
+      "-d",
+      "-P"
+    ],
+    "answer": 2,
+    "explanation": "-d applies the operations to the directory's inheritance ACL.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/setfacl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0351",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which setfacl option suppresses automatic ACL mask recalculation?",
+    "options": [
+      "-n",
+      "-L",
+      "-d",
+      "-b"
+    ],
+    "answer": 0,
+    "explanation": "-n keeps the supplied or existing mask instead of recomputing it.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/setfacl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0352",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "Which class of ACL entry is exempt from the ACL mask: the file owner, a named user, the owning group, or a named group?",
+    "options": [
+      "A named user",
+      "A named group",
+      "The file owner",
+      "The owning group"
+    ],
+    "answer": 2,
+    "explanation": "The mask limits group-class entries but not the owner entry.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/acl.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0353",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "What does a directory's default ACL influence?",
+    "options": [
+      "File timestamps on reads",
+      "Existing child owners automatically",
+      "Process default GID outside the directory",
+      "The initial access ACL of newly created children"
+    ],
+    "answer": 3,
+    "explanation": "A default ACL serves as an inheritance template.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/acl.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0354",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "With an extended access ACL, which entry normally corresponds to the group bits shown by ordinary mode display?",
+    "options": [
+      "The first named user",
+      "The other entry",
+      "The ACL mask",
+      "The owner entry"
+    ],
+    "answer": 2,
+    "explanation": "The mode's group class reflects the mask when present.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/acl.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0355",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "What does the effective comment in getfacl report for an entry?",
+    "options": [
+      "The entry's numeric UID",
+      "Whether its user signed in",
+      "Permissions remaining after applying the ACL mask",
+      "The permissions expected after reboot"
+    ],
+    "answer": 2,
+    "explanation": "getfacl annotates permissions restricted by the mask.",
+    "references": [
+      "https://manpages.debian.org/trixie/acl/getfacl.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0356",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which extended attribute namespace commonly contains user-settable attributes?",
+    "options": [
+      "root.",
+      "inode.",
+      "proc.",
+      "user."
+    ],
+    "answer": 3,
+    "explanation": "The user namespace stores ordinary extended attributes subject to access checks.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/xattr.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0357",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which getfattr option dumps the values of selected extended attributes?",
+    "options": [
+      "-R",
+      "-d",
+      "-h",
+      "-n"
+    ],
+    "answer": 1,
+    "explanation": "-d dumps names and values rather than a names-only listing.",
+    "references": [
+      "https://manpages.debian.org/trixie/attr/getfattr.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0358",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which tool sets ordinary extended attributes such as user.comment?",
+    "options": [
+      "chattr",
+      "chgrp",
+      "setfattr",
+      "setfacl"
+    ],
+    "answer": 2,
+    "explanation": "setfattr writes or removes named extended attributes.",
+    "references": [
+      "https://manpages.debian.org/trixie/attr/setfattr.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0359",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which UID does access use to test an ordinary real-user permission check?",
+    "options": [
+      "Filesystem namespace owner UID",
+      "Effective UID",
+      "Saved UID",
+      "Real UID"
+    ],
+    "answer": 3,
+    "explanation": "access normally checks the caller's real identity rather than effective credentials.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/access.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0360",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which interface changes mode bits through an already open descriptor?",
+    "options": [
+      "chmodatime",
+      "fchmod",
+      "fchroot",
+      "fstat"
+    ],
+    "answer": 1,
+    "explanation": "fchmod applies mode changes to the file associated with the descriptor.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/fchmod.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0361",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "intermediate",
+    "prompt": "Which interface changes ownership through an already open descriptor?",
+    "options": [
+      "fchown",
+      "ftruncate",
+      "fstat",
+      "fchmod"
+    ],
+    "answer": 0,
+    "explanation": "fchown acts on the inode referenced by the descriptor.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/fchown.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0362",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which install option sets the installed file's permission mode?",
+    "options": [
+      "-D",
+      "-g",
+      "-m",
+      "-o"
+    ],
+    "answer": 2,
+    "explanation": "-m names the desired destination mode.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/install.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0363",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which install option sets the installed file's owner?",
+    "options": [
+      "-s",
+      "-m",
+      "-o",
+      "-g"
+    ],
+    "answer": 2,
+    "explanation": "-o identifies the requested owner.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/install.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0364",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "foundational",
+    "prompt": "Which GNU mkdir option sets explicit mode bits for a created directory?",
+    "options": [
+      "-v",
+      "-p",
+      "-Z",
+      "-m"
+    ],
+    "answer": 3,
+    "explanation": "-m applies the requested mode at creation.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/mkdir.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0365",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "Which identity can a permitted setgid executable confer on the new process image?",
+    "options": [
+      "Supplementary group of the caller's parent",
+      "Effective group ID of the executable's group",
+      "Session ID of the account",
+      "User ID of the executable's owner"
+    ],
+    "answer": 1,
+    "explanation": "The executable's setgid bit can set the effective GID.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/execve.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0366",
+    "revision": 1,
+    "category": "Permissions & Ownership",
+    "difficulty": "advanced",
+    "prompt": "Which cp preserve attribute requests preservation of owner and group metadata?",
+    "options": [
+      "links",
+      "context",
+      "timestamps",
+      "ownership"
+    ],
+    "answer": 3,
+    "explanation": "The ownership attribute refers to UID and GID, subject to privilege.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/cp.1.en.html"
+    ]
+  }
+]

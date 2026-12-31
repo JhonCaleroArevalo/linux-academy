@@ -1,0 +1,49 @@
+{
+  "release": "foundation-pilot-v1",
+  "unit": "shell-terminal",
+  "title": "Shell, paths and working output",
+  "theory": [
+    "Bash parses a command line and performs expansions before starting a program. The terminal displays that program's output and sends keyboard input. The working directory supplies the starting point for relative paths. A path beginning with / starts at the filesystem root.",
+    "In the synopsis cat [OPTION]... [FILE]..., brackets mark optional items and an ellipsis means an item can repeat. Run cat FILE to read a text file or cat with no FILE to read standard input. Use less for long files. Use pwd to inspect the current location and cd DIRECTORY to change it. help cd documents the Bash builtin. man cat documents the external program.",
+    "Quote paths containing spaces so Bash passes each path as a single argument. Use cp SOURCE DEST to copy files. A destination that is an existing directory changes where cp places the file. The shell opens destinations for > before starting the command and truncates an existing file. Confirm the destination before writing. Diagnostics usually go to standard error and remain visible when standard output is redirected."
+  ],
+  "examples": [
+    {"command": "pwd; help cd", "explanation": "Identify your current location and read the builtin's synopsis."},
+    {"command": "ls -la /srv/academy/course/site-record/input", "explanation": "List all entries, including names beginning with a dot, with file metadata."},
+    {"command": "cat '/srv/academy/course/quoted-path/input/Duty notes.txt'", "explanation": "Pass the whole pathname to cat as one argument."}
+  ],
+  "exercises": [
+    {
+      "id": "site-record", "title": "Recover the site identifier", "difficulty": "Beginner",
+      "task": "A handover directory contains a hidden site record. Find the record and save its unmodified contents as site.txt in this exercise's work directory.",
+      "artifact": "site.txt", "expected": "site=iad-edge-02\nregion=us-east\n", "fixtures": {".site-record": "site=iad-edge-02\nregion=us-east\n", "README": "Site records used by the deployment process can be hidden from a default directory listing.\n"},
+      "hints": ["Look for names the shell or file listing might normally hide.", "Use ls to show the directory entries.", "Add -a to include names beginning with a dot.", "Inspect /srv/academy/course/site-record/input with ls -la."],
+      "solution": "cp /srv/academy/course/site-record/input/.site-record /srv/academy/course/site-record/work/site.txt",
+      "explanation": "The source starts with a dot. Copying it preserves every byte, including the final newline."
+    },
+    {
+      "id": "quoted-path", "title": "Preserve a handover note", "difficulty": "Beginner",
+      "task": "Read the duty note whose filename contains a space. Save its unmodified contents as handover.txt in this exercise's work directory.",
+      "artifact": "handover.txt", "expected": "On-call: platform\nEscalation: after 15 minutes\n", "fixtures": {"Duty notes.txt": "On-call: platform\nEscalation: after 15 minutes\n", "index.txt": "Current document: Duty notes.txt\n"},
+      "hints": ["A pathname can contain whitespace.", "Use cat or cp with a single source pathname.", "Enclose the whole pathname in single quotes.", "Try cat '/srv/academy/course/quoted-path/input/Duty notes.txt' to inspect the source."],
+      "solution": "cat '/srv/academy/course/quoted-path/input/Duty notes.txt' > /srv/academy/course/quoted-path/work/handover.txt",
+      "explanation": "Quoting preserves the space as part of the path. Redirection writes cat's standard output to the new file."
+    },
+    {
+      "id": "current-config", "title": "Identify the active configuration", "difficulty": "Elementary",
+      "task": "The current entry is a link to the active service configuration. Inspect the directory and save the contents of the active configuration as active.conf in this exercise's work directory.",
+      "artifact": "active.conf", "expected": "listen=127.0.0.1\nport=9071\n", "fixtures": {"service-v1.conf": "listen=127.0.0.1\nport=9010\n", "service-v2.conf": "listen=127.0.0.1\nport=9071\n"}, "links": {"current": "service-v2.conf"},
+      "hints": ["A link can point to an entry with another name.", "Use ls and cat to inspect the link and read through it.", "An ls -l listing shows a symbolic link's target after an arrow.", "Compare the listing of current with the file you see when you open current."],
+      "solution": "cat /srv/academy/course/current-config/input/current > /srv/academy/course/current-config/work/active.conf",
+      "explanation": "cat follows the symbolic link and returns the contents of the active target."
+    },
+    {
+      "id": "deployment-handover", "title": "Mastery Challenge · deployment handover", "difficulty": "Elementary", "mastery": true,
+      "task": "Build report.txt in this exercise's work directory by combining the original site record, duty note and active service configuration in that order. Preserve each source line and use no headings or blank separators. Use the immutable source files from the preceding exercises so the report can be rebuilt even after a reset.",
+      "artifact": "report.txt", "expected": "site=iad-edge-02\nregion=us-east\nOn-call: platform\nEscalation: after 15 minutes\nlisten=127.0.0.1\nport=9071\n",
+      "hints": ["Treat the report as three consecutive sections with exact source bytes.", "A single invocation of cat can read multiple files.", "Supply the files in the order you want them to appear and direct standard output to the report.", "On any two files, run cat FIRST SECOND and inspect the sequence before saving a report."],
+      "solution": "cat /srv/academy/course/site-record/input/.site-record '/srv/academy/course/quoted-path/input/Duty notes.txt' /srv/academy/course/current-config/input/current > /srv/academy/course/deployment-handover/work/report.txt",
+      "explanation": "cat concatenates the inputs in argument order. The shell sends the resulting stream to report.txt."
+    }
+  ]
+}

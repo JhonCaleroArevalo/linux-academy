@@ -1,0 +1,33 @@
+[Unit]
+Description=Linux Academy web application
+Requires=linux-academy-pty.socket linux-academy-validator.socket
+After=linux-academy-pty.socket linux-academy-validator.socket
+
+[Service]
+User=academy-web
+Group=academy-web
+SupplementaryGroups=academy-content
+WorkingDirectory=/opt/linux-academy
+ExecStart=/bin/bash web-runtime.sh run
+EnvironmentFile=/etc/linux-academy/web.conf
+LoadCredential=verifier:/etc/linux-academy/verifier
+Environment=PYTHONNOUSERSITE=1
+StateDirectory=linux-academy
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TasksMax=32
+MemoryMax=256M
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

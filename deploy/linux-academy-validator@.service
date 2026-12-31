@@ -1,0 +1,31 @@
+[Unit]
+Description=Linux Academy exercise validator
+RequiresMountsFor=/srv/academy
+
+[Service]
+User=academy-validator
+Group=academy-validator
+SupplementaryGroups=academy-content academy-evidence
+WorkingDirectory=/opt/linux-academy
+ExecStart=/usr/bin/python3 -m academy.validator
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+StateDirectory=linux-academy-validation
+StateDirectoryMode=0700
+ReadWritePaths=/srv/academy/work /etc/linux-academy-lab /var/log/linux-academy-lab /var/lib/linux-academy-lab /opt/linux-academy-lab /srv/linux-academy-lab /usr/local/share/linux-academy-lab
+InaccessiblePaths=/srv/academy/home /var/lib/linux-academy /etc/linux-academy
+PrivateNetwork=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=64M
+TasksMax=4
+RuntimeMaxSec=5s

@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "RF-0021",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which Linux capability authorizes binding an Internet socket to a privileged port?",
+    "options": [
+      "CAP_NET_RAW",
+      "CAP_NET_ADMIN",
+      "CAP_NET_BIND_SERVICE",
+      "CAP_SYS_RESOURCE"
+    ],
+    "answer": 2,
+    "explanation": "CAP_NET_BIND_SERVICE permits binding below the unprivileged port threshold in the applicable network namespace.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/capabilities.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0022",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "With Linux no_new_privs set, what happens when execve runs a setuid binary?",
+    "options": [
+      "Execution as root is mandatory",
+      "Execution cannot gain privileges via the setuid bit",
+      "The kernel clears the parent’s effective UID",
+      "Every exec of a setuid file is denied"
+    ],
+    "answer": 1,
+    "explanation": "The flag prevents execve from adding privileges via setuid, setgid or file capabilities.",
+    "references": [
+      "https://docs.kernel.org/userspace-api/no_new_privs.html"
+    ]
+  },
+  {
+    "id": "RF-0041",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "What does umask 027 do to permissions requested for a new file in an ordinary directory with no default ACL?",
+    "options": [
+      "Adds group write and other read",
+      "Clears only owner write",
+      "Clears group write and all permissions for others",
+      "Sets all three classes to 027"
+    ],
+    "answer": 2,
+    "explanation": "The umask clears the bits it names from the requested mode. 027 removes group write and all other-user permission bits.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/umask.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0056",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "A systemd service sets PrivateTmp=yes. Which paths receive a private view for that service?",
+    "options": [
+      "/run and /sys",
+      "/home and /root",
+      "/proc and /dev",
+      "/tmp and /var/tmp"
+    ],
+    "answer": 3,
+    "explanation": "PrivateTmp gives the service private temporary directories at /tmp and /var/tmp through a separate filesystem namespace.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0872",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "What does sha256sum print by default for a named file?",
+    "options": [
+      "Its digital signature",
+      "Its decrypted contents",
+      "Its SHA-256 digest and name",
+      "Its filesystem UUID"
+    ],
+    "answer": 2,
+    "explanation": "The tool computes a content fingerprint.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sha256sum.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0873",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which option checks files against a supplied SHA-256 manifest?",
+    "options": [
+      "-c",
+      "-z",
+      "-t",
+      "-b"
+    ],
+    "answer": 0,
+    "explanation": "Check mode reads digest and name records from the manifest.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sha256sum.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0874",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Why should a checksum manifest come from a trusted source?",
+    "options": [
+      "The expected digest must be trustworthy",
+      "The utility requires files owned by root",
+      "The manifest replaces backups",
+      "SHA-256 only works on remote files"
+    ],
+    "answer": 0,
+    "explanation": "A digest alone cannot authenticate who supplied the expected value.",
+    "references": [
+      "https://manpages.debian.org/trixie/apt/apt-secure.8.en.html",
+      "https://manpages.debian.org/trixie/coreutils/sha256sum.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0875",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which GnuPG operation checks a detached signature against a file?",
+    "options": [
+      "--verify",
+      "--decrypt",
+      "--clearsign",
+      "--export"
+    ],
+    "answer": 0,
+    "explanation": "Verification tests the signature against the signed bytes and key.",
+    "references": [
+      "https://manpages.debian.org/trixie/gpg/gpg.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0876",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "What additional decision is required beyond a mathematically good signature?",
+    "options": [
+      "Whether the filename is an absolute path",
+      "Whether the file ends with a newline",
+      "Whether compression was enabled",
+      "Whether the verification key is trusted for this publisher"
+    ],
+    "answer": 3,
+    "explanation": "Authenticity relies on associating the key with the intended signer.",
+    "references": [
+      "https://manpages.debian.org/trixie/gpg/gpg.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0877",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which signed metadata anchors APT repository integrity?",
+    "options": [
+      "Every package filename independently",
+      "The Release metadata or its signed InRelease form",
+      "The terminal prompt",
+      "The name of the cache folder"
+    ],
+    "answer": 1,
+    "explanation": "APT verifies signed release metadata and follows authenticated digest references.",
+    "references": [
+      "https://manpages.debian.org/trixie/apt/apt-secure.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0878",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which repository setting scopes trusted keys to a particular APT source?",
+    "options": [
+      "Signed-By",
+      "Architectures",
+      "Components",
+      "Suites"
+    ],
+    "answer": 0,
+    "explanation": "Signed-By specifies which keyring or signing keys may authenticate the source.",
+    "references": [
+      "https://manpages.debian.org/trixie/apt/sources.list.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0879",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "When package checksum records are available, what does debsums check?",
+    "options": [
+      "The current firewall policy",
+      "The user's password expiration dates",
+      "TCP packet signatures",
+      "Installed file contents against package digest records"
+    ],
+    "answer": 3,
+    "explanation": "debsums compares installed package files with their recorded checksums.",
+    "references": [
+      "https://manpages.debian.org/trixie/debsums/debsums.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0880",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "What is dpkg --verify intended to report?",
+    "options": [
+      "All local users' shell environments",
+      "Every rejected login",
+      "Expired DNSSEC proofs",
+      "Differences detected against recorded package file metadata"
+    ],
+    "answer": 3,
+    "explanation": "dpkg compares supported recorded file attributes, commonly content hashes.",
+    "references": [
+      "https://manpages.debian.org/trixie/dpkg/dpkg.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0881",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which command identifies the package associated with a tracked filesystem path?",
+    "options": [
+      "dpkg -C PATH",
+      "dpkg-query -W PATH",
+      "dpkg-query -S PATH",
+      "apt-cache policy PATH"
+    ],
+    "answer": 2,
+    "explanation": "Search looks up installed package ownership records.",
+    "references": [
+      "https://manpages.debian.org/trixie/dpkg/dpkg-query.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0882",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which service directive applies a per-process file creation mask?",
+    "options": [
+      "TasksMax=",
+      "User=",
+      "Group=",
+      "UMask="
+    ],
+    "answer": 3,
+    "explanation": "UMask controls permission bits removed from newly created files.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0883",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which directive sets the user identity of a system service?",
+    "options": [
+      "Group=",
+      "DynamicUser=",
+      "UIDRange=",
+      "User="
+    ],
+    "answer": 3,
+    "explanation": "User names the identity used for service execution.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0884",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which systemd directive can allocate a transient service user and group?",
+    "options": [
+      "Group=",
+      "PrivateUsers=",
+      "SupplementaryGroups=",
+      "DynamicUser="
+    ],
+    "answer": 3,
+    "explanation": "DynamicUser arranges temporary identities while the unit runs.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0885",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which option can make much of a service's filesystem view read-only with the strict value?",
+    "options": [
+      "RootImage=",
+      "ProtectSystem=",
+      "ProtectHome=",
+      "PrivateNetwork="
+    ],
+    "answer": 1,
+    "explanation": "ProtectSystem=strict protects almost all of the filesystem except defined exceptions.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0886",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which directive controls access to /home, /root and /run/user for a unit?",
+    "options": [
+      "ProtectHome=",
+      "RootDirectory=",
+      "PrivateTmp=",
+      "ProtectSystem="
+    ],
+    "answer": 0,
+    "explanation": "ProtectHome can hide these directories or make their view read-only.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0887",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which systemd option gives a service a restricted view of device nodes?",
+    "options": [
+      "PrivateDevices=",
+      "DynamicUser=",
+      "PrivateTmp=",
+      "RestrictNamespaces="
+    ],
+    "answer": 0,
+    "explanation": "PrivateDevices provides a separate minimal device namespace.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0888",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which property gives a service a new network namespace with only loopback initially configured?",
+    "options": [
+      "PrivateTmp=",
+      "ProtectHostname=",
+      "RestrictAddressFamilies=",
+      "PrivateNetwork="
+    ],
+    "answer": 3,
+    "explanation": "PrivateNetwork isolates the service's network interfaces and related state.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0889",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which unit directive can limit socket address families such as AF_INET?",
+    "options": [
+      "LockPersonality=",
+      "RestrictAddressFamilies=",
+      "RestrictRealtime=",
+      "PrivateMounts="
+    ],
+    "answer": 1,
+    "explanation": "The setting restricts address families available for socket creation.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0890",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive limits which Linux capabilities may remain available to a service?",
+    "options": [
+      "DeviceAllow=",
+      "RestrictAddressFamilies=",
+      "AmbientCapabilities=",
+      "CapabilityBoundingSet="
+    ],
+    "answer": 3,
+    "explanation": "The bounding set defines an upper limit on usable capabilities.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0891",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive grants selected ambient capabilities across execution for a service?",
+    "options": [
+      "SystemCallArchitectures=",
+      "AmbientCapabilities=",
+      "CapabilityBoundingSet=",
+      "ProtectKernelLogs="
+    ],
+    "answer": 1,
+    "explanation": "Ambient capabilities can be carried into a nonprivileged program image.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0892",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive filters the system calls a unit may invoke?",
+    "options": [
+      "RestrictAddressFamilies=",
+      "SystemCallFilter=",
+      "RestrictRealtime=",
+      "SystemCallErrorNumber="
+    ],
+    "answer": 1,
+    "explanation": "SystemCallFilter specifies allow or deny lists.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0893",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive limits system call ABI architectures usable by a service?",
+    "options": [
+      "ProtectKernelTunables=",
+      "Personality=",
+      "SystemCallArchitectures=",
+      "CapabilityBoundingSet="
+    ],
+    "answer": 2,
+    "explanation": "The setting filters system calls by ABI architecture.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0894",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which systemd directive can make kernel tunable paths read-only for a service?",
+    "options": [
+      "ProtectKernelTunables=",
+      "ProtectClock=",
+      "ProtectKernelLogs=",
+      "ProtectHostname="
+    ],
+    "answer": 0,
+    "explanation": "It prevents service writes to kernel tunable interfaces.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0895",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive restricts a unit from loading or unloading kernel modules?",
+    "options": [
+      "RestrictSUIDSGID=",
+      "ProtectControlGroups=",
+      "ProtectKernelLogs=",
+      "ProtectKernelModules="
+    ],
+    "answer": 3,
+    "explanation": "ProtectKernelModules blocks module-management access.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0896",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive restricts service access to kernel log messages?",
+    "options": [
+      "SystemCallLog=",
+      "ProtectKernelLogs=",
+      "ProtectClock=",
+      "ProtectKernelModules="
+    ],
+    "answer": 1,
+    "explanation": "ProtectKernelLogs limits access to kernel logging interfaces.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0897",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive can prevent a unit from creating new files with setuid or setgid bits?",
+    "options": [
+      "PrivateUsers=",
+      "LockPersonality=",
+      "ProtectHome=",
+      "RestrictSUIDSGID="
+    ],
+    "answer": 3,
+    "explanation": "RestrictSUIDSGID prevents these special mode changes.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0898",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which directive can deny simultaneous writable and executable memory mappings?",
+    "options": [
+      "MemoryAccounting=",
+      "ProtectSystem=",
+      "MemoryDenyWriteExecute=",
+      "RestrictRealtime="
+    ],
+    "answer": 2,
+    "explanation": "The option restricts mapping operations that allow both permissions.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0899",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which systemd resource control limits a unit's number of tasks?",
+    "options": [
+      "MemoryLow=",
+      "IOWeight=",
+      "TasksMax=",
+      "CPUWeight="
+    ],
+    "answer": 2,
+    "explanation": "TasksMax uses the pids controller to bound tasks.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.resource-control.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0900",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which systemd memory property sets an absolute usage limit for a unit?",
+    "options": [
+      "MemoryLow=",
+      "MemoryMax=",
+      "MemoryMin=",
+      "MemoryHigh="
+    ],
+    "answer": 1,
+    "explanation": "MemoryMax is a hard limit; MemoryHigh applies pressure.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd.resource-control.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0901",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which read-only systemd-analyze operation reviews service confinement settings?",
+    "options": [
+      "security",
+      "blame",
+      "plot",
+      "calendar"
+    ],
+    "answer": 0,
+    "explanation": "security examines exposure using unit configuration heuristics.",
+    "references": [
+      "https://manpages.debian.org/trixie/systemd/systemd-analyze.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0902",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which utility edits sudoers with syntax checking and file locking?",
+    "options": [
+      "visudo",
+      "sudoedit /etc/passwd",
+      "getent sudoers",
+      "nano -v"
+    ],
+    "answer": 0,
+    "explanation": "visudo protects the configuration from concurrent editing and syntax mistakes.",
+    "references": [
+      "https://manpages.debian.org/trixie/sudo/sudoers.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0903",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "What does NOPASSWD apply to in a sudoers command specification?",
+    "options": [
+      "All filesystem permission checks",
+      "All remote SSH sessions",
+      "Password aging for every account",
+      "Authentication for the associated commands"
+    ],
+    "answer": 3,
+    "explanation": "The tag controls whether sudo prompts for authentication for those commands.",
+    "references": [
+      "https://manpages.debian.org/trixie/sudo/sudoers.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0904",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which sudo option lists the privileges available to the invoking user?",
+    "options": [
+      "-l",
+      "-u",
+      "-e",
+      "-i"
+    ],
+    "answer": 0,
+    "explanation": "-l lists permitted and forbidden commands where policy allows.",
+    "references": [
+      "https://manpages.debian.org/trixie/sudo/sudo.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0905",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which sudo option avoids prompting and fails if authentication is required?",
+    "options": [
+      "-n",
+      "-v",
+      "-i",
+      "-s"
+    ],
+    "answer": 0,
+    "explanation": "Non-interactive mode prevents credential prompts.",
+    "references": [
+      "https://manpages.debian.org/trixie/sudo/sudo.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0906",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "What is the purpose of splitting root privileges into Linux capabilities?",
+    "options": [
+      "Assign process scheduler ticks",
+      "Assign filesystem names",
+      "Encode encrypted login passwords",
+      "Grant or constrain individual privileged operations"
+    ],
+    "answer": 3,
+    "explanation": "Capabilities let code hold a narrower set of privileges.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/capabilities.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0907",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which Linux capability permits ordinary permission checks to be bypassed for reading certain files and directories, but does not grant writes?",
+    "options": [
+      "CAP_DAC_OVERRIDE",
+      "CAP_KILL",
+      "CAP_DAC_READ_SEARCH",
+      "CAP_NET_BROADCAST"
+    ],
+    "answer": 2,
+    "explanation": "DAC_READ_SEARCH grants a narrower read and directory search override.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/capabilities.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0908",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which capability governs many network administrative operations such as changing routing tables?",
+    "options": [
+      "CAP_NET_BIND_SERVICE",
+      "CAP_SYS_NICE",
+      "CAP_NET_RAW",
+      "CAP_NET_ADMIN"
+    ],
+    "answer": 3,
+    "explanation": "Network administration requires CAP_NET_ADMIN for these privileged operations.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/capabilities.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0909",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "What does the effective capability set represent?",
+    "options": [
+      "Privileges currently used in kernel permission checks",
+      "Capabilities retained solely in configuration files",
+      "Capabilities listed for PID 1 only",
+      "Every capability that could ever be inherited"
+    ],
+    "answer": 0,
+    "explanation": "Effective capabilities are applied to current privilege checks.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/capabilities.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0910",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which capability set can constrain capabilities gained from executable files?",
+    "options": [
+      "Effective",
+      "Bounding",
+      "Permitted only",
+      "Inheritable only"
+    ],
+    "answer": 1,
+    "explanation": "The bounding set limits capability acquisition through executable file privileges.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/capabilities.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0911",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which command reports file capabilities attached to an executable?",
+    "options": [
+      "getcap",
+      "getfacl",
+      "capsh --print",
+      "groups"
+    ],
+    "answer": 0,
+    "explanation": "getcap reads file capability metadata.",
+    "references": [
+      "https://manpages.debian.org/trixie/libcap2-bin/getcap.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0912",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which utility can display the current process capability configuration in symbolic form?",
+    "options": [
+      "chmod --verbose",
+      "getcap --print",
+      "capsh --print",
+      "ip cap show"
+    ],
+    "answer": 2,
+    "explanation": "capsh displays capability and related process state.",
+    "references": [
+      "https://manpages.debian.org/trixie/libcap2-bin/capsh.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0913",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "What does seccomp filtering restrict?",
+    "options": [
+      "Filesystem labels exclusively",
+      "TCP destination hostnames",
+      "DNS record cache size",
+      "System calls made by a process"
+    ],
+    "answer": 3,
+    "explanation": "Filters evaluate system call numbers and associated argument data.",
+    "references": [
+      "https://docs.kernel.org/userspace-api/seccomp_filter.html"
+    ]
+  },
+  {
+    "id": "RF-0914",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which tool usually reports loaded AppArmor profiles and their mode?",
+    "options": [
+      "auditctl -l",
+      "nft list ruleset",
+      "getenforce",
+      "aa-status"
+    ],
+    "answer": 3,
+    "explanation": "aa-status summarizes AppArmor configuration and profile usage.",
+    "references": [
+      "https://manpages.debian.org/trixie/apparmor/aa-status.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0915",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "What is a central role of AppArmor profiles?",
+    "options": [
+      "Confining what programs may access under mandatory policy",
+      "Installing updated kernel packages",
+      "Managing routing metrics",
+      "Compressing audit logs"
+    ],
+    "answer": 0,
+    "explanation": "Profiles restrict program operations beyond conventional Unix permissions.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/LSM/apparmor.html"
+    ]
+  },
+  {
+    "id": "RF-0916",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which SELinux utility prints whether current mode is enforcing, permissive or disabled?",
+    "options": [
+      "chcon",
+      "getenforce",
+      "restorecon",
+      "setenforce"
+    ],
+    "answer": 1,
+    "explanation": "getenforce reports the active driver mode.",
+    "references": [
+      "https://manpages.debian.org/trixie/selinux-utils/getenforce.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0917",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which SELinux tool restores file labels according to configured policy?",
+    "options": [
+      "chown",
+      "getenforce",
+      "getfacl",
+      "restorecon"
+    ],
+    "answer": 3,
+    "explanation": "restorecon applies the policy-defined file context.",
+    "references": [
+      "https://manpages.debian.org/trixie/policycoreutils/restorecon.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0918",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "advanced",
+    "prompt": "Which Linux syscall interface can query whether a process has no_new_privs enabled?",
+    "options": [
+      "ioctl",
+      "prctl",
+      "waitpid",
+      "readv"
+    ],
+    "answer": 1,
+    "explanation": "PR_GET_NO_NEW_PRIVS is a prctl operation.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/prctl.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0919",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which auditctl flag lists currently configured rules?",
+    "options": [
+      "-R",
+      "-l",
+      "-s",
+      "-D"
+    ],
+    "answer": 1,
+    "explanation": "auditctl -l displays rules.",
+    "references": [
+      "https://manpages.debian.org/trixie/auditd/auditctl.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0920",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which auditctl flag reports kernel audit status and counters?",
+    "options": [
+      "-R",
+      "-s",
+      "-l",
+      "-D"
+    ],
+    "answer": 1,
+    "explanation": "Status mode shows audit state, backlog and lost events.",
+    "references": [
+      "https://manpages.debian.org/trixie/auditd/auditctl.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0921",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Which utility searches Linux audit logs for matching records?",
+    "options": [
+      "ausearch",
+      "sysctl",
+      "aulastlog",
+      "auditctl"
+    ],
+    "answer": 0,
+    "explanation": "ausearch locates audit events by configured filters.",
+    "references": [
+      "https://manpages.debian.org/trixie/auditd/ausearch.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0922",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which /proc/PID/status field shows whether no_new_privs is enabled for the process?",
+    "options": [
+      "TracerPid",
+      "Seccomp_filters",
+      "Groups",
+      "NoNewPrivs"
+    ],
+    "answer": 3,
+    "explanation": "NoNewPrivs reports the flag as zero or one.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_status.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0923",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which /proc/PID/status field identifies the tracing process, if any?",
+    "options": [
+      "NStgid",
+      "PPid",
+      "TracerPid",
+      "Tgid"
+    ],
+    "answer": 2,
+    "explanation": "TracerPid is the tracing process ID, or zero when absent.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_status.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0924",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which process status field contains the hexadecimal effective capability mask?",
+    "options": [
+      "CapAmb",
+      "CapEff",
+      "CapBnd",
+      "CapInh"
+    ],
+    "answer": 1,
+    "explanation": "CapEff holds the currently effective capability bits.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_status.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0925",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "Why is /etc/shadow normally restricted from general read access?",
+    "options": [
+      "It records automatic DNS requests",
+      "It contains every user's login command history",
+      "It lists loaded kernel modules",
+      "It contains password verifier and aging information"
+    ],
+    "answer": 3,
+    "explanation": "Restricting the password verifier file protects sensitive authentication data.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/shadow.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0926",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "intermediate",
+    "prompt": "What does a leading exclamation mark in a typical shadow password field indicate?",
+    "options": [
+      "The next login gains root privilege",
+      "The account is necessarily removed",
+      "The password verifier is locked for password authentication",
+      "The password expires in one hour"
+    ],
+    "answer": 2,
+    "explanation": "A locked password can coexist with other authentication paths.",
+    "references": [
+      "https://manpages.debian.org/trixie/passwd/shadow.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0927",
+    "revision": 1,
+    "category": "Linux Security",
+    "difficulty": "foundational",
+    "prompt": "Which Debian 13 utility displays entries from the SQLite-based lastlog2 login database?",
+    "options": [
+      "loginctl list-sessions",
+      "logger",
+      "lastlog2",
+      "lastb"
+    ],
+    "answer": 2,
+    "explanation": "lastlog2 formats the last login records persisted in its SQLite database.",
+    "references": [
+      "https://manpages.debian.org/trixie/lastlog2/lastlog2.8.en.html"
+    ]
+  }
+]

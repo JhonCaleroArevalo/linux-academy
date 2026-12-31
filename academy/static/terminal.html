@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Linux Academy</title>
+  <link rel="stylesheet" href="/assets/xterm.css">
+  <link rel="stylesheet" href="/assets/icons.css?v=2">
+  <link rel="stylesheet" href="/assets/academy.css?v=28">
+  <script defer src="/assets/xterm.js"></script>
+  <script defer src="/assets/addon-fit.js"></script>
+  <script defer src="/assets/ui.js?v=10"></script>
+  <script defer src="/assets/terminal.js?v=2"></script>
+  <script defer src="/assets/course.js?v=32"></script>
+</head>
+<body class="academy">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-mark" src="/assets/tux.png" width="36" height="36" alt="">
+      <span>Linux <b>Academy</b></span>
+    </div>
+    <nav class="main-nav" aria-label="Academy sections" data-loading>
+      <button type="button" data-view="overview" aria-current="page"><span class="icon icon-home" data-accent="blue" aria-hidden="true"></span>Overview</button>
+      <button type="button" data-view="path"><span class="icon icon-route" data-accent="teal" aria-hidden="true"></span>Learning Path</button>
+      <button type="button" data-view="workspace"><span class="icon icon-terminal-2" data-accent="teal" aria-hidden="true"></span>Workspace</button>
+      <button type="button" data-view="progress"><span class="icon icon-chart-bar" data-accent="blue" aria-hidden="true"></span>Progress</button>
+      <button type="button" data-view="challenges" hidden><span class="icon icon-circle-check" data-accent="gold" aria-hidden="true"></span>Challenges &amp; Rewards</button>
+      <button type="button" data-view="settings"><span class="icon icon-settings" data-accent="violet" aria-hidden="true"></span>Settings</button>
+      <button type="button" data-view="support"><span class="icon icon-heart-handshake" data-accent="gold" aria-hidden="true"></span>Support</button>
+    </nav>
+    <form class="signout" action="/logout" method="post"><button class="ghost" type="submit"><span class="icon icon-logout" aria-hidden="true"></span>Sign out</button></form>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="page-panel" data-panel="overview" aria-labelledby="overview-title">
+      <div class="page-heading"><h1 id="overview-title">Overview</h1></div>
+      <div class="overview-hero account-rank-layout">
+        <section class="account-rank rank-display" aria-labelledby="rank-name" hidden>
+          <img id="rank-medal" class="rank-medal" width="256" height="256" alt="" hidden>
+          <h2 id="rank-name" class="rank-name"></h2>
+          <p id="rank-stars" class="rank-stars"></p>
+          <p id="rank-mmr" class="muted" hidden></p>
+        </section>
+        <div class="overview-track surface">
+          <div class="spread"><h2 id="global-title">Your progression</h2><strong id="global-percent"></strong></div>
+          <progress id="global-progress" max="100" value="0" aria-label="Overall course progress"></progress>
+          <p id="global-count" class="muted"></p>
+          <dl id="overview-rating" class="overview-rating" hidden>
+            <div><dt>Peak MMR</dt><dd id="overview-peak"></dd></div>
+            <div><dt>Hardcore streak</dt><dd id="overview-streak"></dd></div>
+            <div><dt>Longest Hardcore streak</dt><dd id="overview-longest"></dd></div>
+          </dl>
+          <div class="overview-ranked" hidden>
+            <div class="spread"><h3>Rank progression</h3><span id="overview-count" class="muted"></span></div>
+            <progress id="overview-progress" max="1" value="0" aria-label="Progress toward next subdivision"></progress>
+            <p id="rank-next" class="muted"></p>
+            <p class="muted">The first successful validation of each ranked activity advances your rank.</p>
+          </div>
+          <p id="rank-next-threshold" class="muted"></p>
+          <dl class="practice-time">
+            <dt><span class="icon icon-history" data-accent="teal" aria-hidden="true"></span>Time you’ve spent learning in Academy</dt>
+            <dd><time id="practice-time" datetime="PT0M">Under 1 min</time></dd>
+          </dl>
+          <section class="overview-objective" aria-labelledby="next-title">
+            <h2 id="next-title" class="section-heading"><span class="icon icon-target" data-accent="blue" aria-hidden="true"></span>Next objective</h2>
+            <h3 id="overview-next">Loading…</h3>
+            <p id="overview-task"></p>
+            <div class="exercise-actions">
+              <button id="overview-continue" class="primary" type="button" disabled>Continue learning<span class="icon icon-arrow-right" aria-hidden="true"></span></button>
+            </div>
+            <p id="overview-next-guidance" class="muted">Complete the unit and its mastery challenge to unlock the next unit. Unlocked commands are available for review.</p>
+          </section>
+        </div>
+      </div>
+      <div id="overview-guide" class="overview-guide" hidden>
+        <section class="surface rank-progression" aria-labelledby="rank-ladder-title">
+          <h2 id="rank-ladder-title" class="section-heading"><span class="icon icon-chart-bar" data-accent="blue" aria-hidden="true"></span><span>Rank progression</span></h2>
+          <ol id="rank-ladder" class="rank-ladder"></ol>
+          <div id="rank-preview" class="rank-preview" role="tooltip" hidden></div>
+        </section>
+      </div>
+      <div class="overview-study">
+        <section class="surface" aria-labelledby="overview-philosophy-title">
+          <h2 id="overview-philosophy-title" class="section-heading"><span class="icon icon-bulb" data-accent="gold" aria-hidden="true"></span>Working in Academy</h2>
+          <dl class="rule-list">
+            <div><dt>About Academy</dt><dd>Linux Academy is a free, open-source, self-hosted training platform for Linux system administration and infrastructure. It is designed for learners with some technical experience who want more fluency at the command line. Start with basic shell navigation, files and paths, and running commands.</dd></div>
+            <div><dt>Training methodology</dt><dd>Work through operational cases in real Bash. Automated validation checks the result and accepts any method that meets the stated requirements. Use Theory and Examples to understand the tools, then consult local technical documentation as you work.</dd></div>
+            <div><dt>Career progression</dt><dd>Join the fictional Infrastructure &amp; Operations team at Jacnix Technologies. In <a href="#path" data-overview-link>Learning Path</a>, chapters follow job roles with increasing responsibility. Complete the required activities and mastery challenges in each unit to unlock later work. Your career follows verified coursework. Your competitive standing follows MMR. Find optional reviews in Learning Path and tailored suggestions in <a href="#progress" data-overview-link>Progress</a>.</dd></div>
+          </dl>
+          <div class="overview-study-habits">
+            <h3>Study habits in Bash</h3>
+            <div id="overview-philosophy"></div>
+          </div>
+        </section>
+        <div class="stack">
+          <section class="surface" aria-labelledby="current-unit-title">
+            <h2 id="current-unit-title" class="section-heading"><span class="icon icon-book-2" data-accent="teal" aria-hidden="true"></span>Current unit</h2>
+            <h3 id="overview-unit"></h3>
+            <div class="meter-row"><progress id="unit-progress" max="1" value="0" aria-label="Current unit progress"></progress><span id="unit-progress-label" class="muted"></span></div>
+            <ul id="overview-activities" class="plain-list unit-checklist"></ul>
+          </section>
+          <section class="surface overview-features" aria-labelledby="overview-features-title">
+            <h2 id="overview-features-title" class="section-heading"><span class="icon icon-circle-check" data-accent="gold" aria-hidden="true"></span>Additional features</h2>
+            <dl class="rule-list">
+              <div><dt><a href="#challenges/rapid-fire" data-overview-link>Rapid Fire</a></dt><dd>Practice recall with short quizzes and review the explanations between rounds.</dd></div>
+              <div><dt><a href="#challenges/inventory" data-overview-link>Streak Shields</a></dt><dd>Use claimed Shields to protect MMR and your Hardcore streak after a timeout.</dd></div>
+              <div><dt><a href="#challenges/daily" data-overview-link>Daily Challenges</a></dt><dd>Earn Shields from eligible daily practice and sign-ins.</dd></div>
+              <div><dt><a href="#challenges/rewards" data-overview-link>Rewards</a></dt><dd>Claim pending Shields and move them into Inventory.</dd></div>
+              <div><dt><a href="#challenges/achievements" data-overview-link>Achievements</a></dt><dd>Track permanent learning and competitive milestones.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <div id="overview-rules" class="overview-rules" hidden>
+        <section class="surface" aria-labelledby="progression-rules-title">
+          <h2 id="progression-rules-title" class="section-heading"><span class="icon icon-route" data-accent="teal" aria-hidden="true"></span><span>Competitive system</span></h2>
+          <p>MMR is your competitive performance rating and starts at 0. Your balance determines one of eight ranks, each with five subdivisions (I–V). Wins can promote you. Losses or inactivity can lower your standing.</p>
+          <p>Only the next eligible required exercise can earn a timed result. Completed work and optional reviews are untimed practice. A timed loss leaves the exercise available for academic completion without a second scored attempt.</p>
+          <p>Standard and Difficult are assessment tiers with different rewards and penalties. Workspace shows the assigned tier and time limit.</p>
+          <div id="assessment-scores"></div>
+          <dl class="rule-list">
+            <div><dt><span class="icon icon-hourglass" data-accent="gold" aria-hidden="true"></span>Time and validation</dt><dd id="assessment-time"></dd></div>
+            <div><dt><span class="icon icon-book-2" data-accent="blue" aria-hidden="true"></span>Study and help</dt><dd>Use Theory and transferable Examples to prepare. Examples, Hints and guided Pipeline remain available where provided on ordinary attempts. During a live Hardcore attempt, general Theory remains available and case-specific guided help is locked. Using a hint where permitted does not change MMR.</dd></div>
+            <div><dt><span class="icon icon-alert-circle" data-accent="rose" aria-hidden="true"></span>Penalties and inactivity</dt><dd id="assessment-decay"></dd></div>
+            <div><dt><span class="icon icon-settings" data-accent="violet" aria-hidden="true"></span>Workspace automation</dt><dd>Auto-start begins the timer when you enter an eligible exercise. Auto-next opens the next eligible exercise after completion. Finish &amp; Exit takes priority over Auto-next.</dd></div>
+          </dl>
+        </section>
+        <section class="surface overview-hardcore" aria-labelledby="hardcore-guide-title">
+          <h2 id="hardcore-guide-title" class="section-heading"><span class="icon icon-target" data-accent="rose" aria-hidden="true"></span><span>Hardcore</span></h2>
+          <div class="hardcore-hero">
+            <p class="hardcore-gain"><span id="hardcore-gain"></span></p>
+            <img src="/assets/hardcore-skull.webp" alt="" decoding="async" loading="lazy">
+          </div>
+          <p class="muted">Base MMR reward multiplier</p>
+          <p>Practice under a shorter deadline with fewer aids. Each timeout costs three times the Hardcore base win reward, subject to the MMR floor.</p>
+          <p id="hardcore-state"></p>
+          <dl class="rule-list">
+            <div><dt><span class="icon icon-lock" data-accent="blue" aria-hidden="true"></span>Eligibility and automation</dt><dd>For learners, available from Ranked position 21 on eligible required exercises. Confirm with the skull control between attempts. The time limit is halved and rounded down, and both automation settings stay on.</dd></div>
+            <div><dt><span class="icon icon-shield" data-accent="teal" aria-hidden="true"></span>Streak rewards</dt><dd>After 10 Hardcore wins in a streak, each additional win adds 0.1 to the original reward multiplier. Repeated Shield use can reduce the extra bonus. See <a href="#challenges/achievements" data-overview-link>Achievements</a> for the calculation.</dd></div>
+            <div><dt><span class="icon icon-refresh" data-accent="rose" aria-hidden="true"></span>Streak resets</dt><dd>An unprotected defeat or a win with Hardcore off ends the streak. A protected timeout keeps the streak at its current win count.</dd></div>
+            <div><dt><span class="icon icon-player-play" data-accent="violet" aria-hidden="true"></span>Ending a session</dt><dd>Finish &amp; Exit stops between attempts or queues the exit while a timer is running. It restores your regular automation settings and keeps the streak. Abandoning before time expires takes the abandonment penalty and ends the streak.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+    <section class="page-panel" data-panel="path" aria-labelledby="path-page-title" hidden>
+      <header class="path-intro">
+        <div>
+          <h1 id="path-page-title">Learning Path</h1>
+          <p class="path-description">Build Linux administration skills through practical assignments in your infrastructure career.</p>
+          <p id="path-summary" class="meta"></p>
+        </div>
+        <div class="path-completion">
+          <strong id="path-percent"></strong>
+          <progress id="path-progress" max="1" value="0" aria-label="Curriculum completion"></progress>
+        </div>
+      </header>
+      <div class="rail-layout path-layout">
+        <aside class="surface path-sidebar">
+          <div class="spread"><h2 id="path-areas-title" class="section-heading"><span class="icon icon-route" data-accent="teal" aria-hidden="true"></span><span id="path-areas-label">Career chapters</span></h2><span class="meta" id="path-items-label">Activities</span></div>
+          <nav id="path-stages" class="side-rail" aria-labelledby="path-areas-title"></nav>
+        </aside>
+        <div id="path-units"></div>
+        <aside class="surface path-difficulty-guide" aria-labelledby="path-difficulty-title">
+          <h2 id="path-difficulty-title" class="section-heading"><span class="icon icon-stack-2" data-accent="violet" aria-hidden="true"></span><span>Difficulty guide</span></h2>
+          <table class="path-difficulties">
+            <thead><tr><th scope="col">Level</th><th scope="col">Typical scope</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Beginner</th><td>Basic commands and navigation</td></tr>
+              <tr><th scope="row">Elementary</th><td>Familiar tools with simple options</td></tr>
+              <tr><th scope="row">Intermediate</th><td>Combine tools and interpret output</td></tr>
+              <tr><th scope="row">Advanced</th><td>Diagnose or integrate several skills</td></tr>
+              <tr><th scope="row">Expert</th><td>Resolve complex cases independently</td></tr>
+            </tbody>
+          </table>
+          <p class="meta">Exercise labels are approximate. A unit shows the upper median of its required exercise levels.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="workspace" data-panel="workspace" aria-labelledby="terminal-title" hidden>
+      <h1 id="terminal-title" class="visually-hidden">Workspace</h1>
+      <div id="workspace-controls" class="workspace-controls" hidden>
+        <div class="workspace-position">
+          <p id="workspace-lesson"></p>
+          <p id="command-count" class="muted" aria-live="polite"></p>
+        </div>
+        <nav class="activity-navigation" aria-label="Exercise navigation">
+          <button id="previous-exercise" class="icon-button" type="button" aria-label="Previous exercise" title="Previous exercise" disabled><span class="icon icon-chevron-right previous-arrow" aria-hidden="true"></span></button>
+          <button id="next-exercise" class="icon-button" type="button" aria-label="Next exercise" title="Next exercise" disabled><span class="icon icon-chevron-right" aria-hidden="true"></span></button>
+        </nav>
+      </div>
+      <div class="lesson-layout" id="lesson-layout">
+        <aside class="lesson-side" id="lesson-side" aria-label="Exercise and reference">
+          <div class="reference-tabs" role="tablist" aria-label="Learning material">
+            <button type="button" id="exercise-tab" role="tab" aria-controls="exercise" aria-selected="true">Exercise</button>
+            <button type="button" id="theory-tab" role="tab" aria-controls="theory-panel" aria-selected="false" tabindex="-1">Theory</button>
+            <button type="button" id="examples-tab" role="tab" aria-controls="examples-panel" aria-selected="false" tabindex="-1">Examples</button>
+            <button type="button" id="hints-tab" role="tab" aria-controls="hints-panel" aria-selected="false" tabindex="-1">Hints</button>
+            <button type="button" id="pipeline-tab" role="tab" aria-controls="pipeline-panel" aria-selected="false" tabindex="-1" hidden>Pipeline</button>
+            <button type="button" id="skills-tab" role="tab" aria-controls="skills-panel" aria-selected="false" tabindex="-1">Essential Linux Skills</button>
+          </div>
+          <section id="exercise" class="exercise-card" role="tabpanel" aria-labelledby="exercise-tab">
+            <div class="exercise-body" tabindex="0" role="region" aria-label="Exercise instructions">
+              <div class="exercise-heading"><h2 id="exercise-title"></h2><p id="exercise-state" class="badge"></p></div>
+              <section class="exercise-section" id="exercise-context-section">
+                <h3 data-accent="blue">Context</h3><p id="exercise-context"></p>
+              </section>
+              <section class="exercise-section">
+                <h3 data-accent="teal">Objective</h3><p id="exercise-task"></p>
+              </section>
+              <section class="exercise-section" id="exercise-known-section">
+                <h3 id="exercise-known-title" data-accent="blue">Known Attributes</h3><ul id="exercise-known"></ul>
+              </section>
+              <section class="exercise-section" id="exercise-requirements-section">
+                <h3 data-accent="teal">Requirements</h3><ul id="exercise-requirements"></ul>
+              </section>
+            </div>
+          </section>
+          <div id="pipeline-panel" class="reference-pane" role="tabpanel" aria-labelledby="pipeline-tab" tabindex="0" hidden></div>
+          <div id="theory-panel" class="reference-pane" role="tabpanel" aria-labelledby="theory-tab" tabindex="0" hidden>
+            <h2 id="course-title">Reference</h2><div id="theory"></div>
+          </div>
+          <div id="examples-panel" class="reference-pane" role="tabpanel" aria-labelledby="examples-tab" tabindex="0" hidden>
+            <div id="examples"></div>
+          </div>
+          <div id="hints-panel" class="reference-pane" role="tabpanel" aria-labelledby="hints-tab" tabindex="0" hidden>
+            <p id="hints-empty" class="muted">No hints requested for this activity.</p>
+            <div id="hints-output" aria-live="polite"></div>
+            <button type="button" data-operation="hint"><span class="icon icon-bulb" aria-hidden="true"></span>Next hint</button>
+          </div>
+          <section id="skills-panel" class="reference-pane" role="tabpanel" aria-labelledby="skills-tab" tabindex="0" hidden>
+            <h2>Essential Linux Skills</h2>
+            <div class="skills-topics">
+              <details>
+                <summary>Documentation &amp; Help</summary>
+                <dl>
+                  <dt><code>man [SECTION] NAME</code></dt>
+                  <dd>Read the local reference for a command or topic. Common sections include 1 for commands and 5 for file formats. In the pager, press <kbd>/</kbd> to search, <kbd>n</kbd> for the next match and <kbd>q</kbd> to quit. Square brackets in a synopsis mark optional elements.</dd>
+                  <dt><code>COMMAND --help</code></dt>
+                  <dd>Many external programs print their usage, options and operands with this flag.</dd>
+                  <dt><code>help BUILTIN</code></dt>
+                  <dd>Read Bash's own documentation for a builtin. Use <code>type NAME</code> to see how Bash resolves a name.</dd>
+                </dl>
+                <pre><code>man 1 sort
+sort --help
+type cd
+help cd</code></pre>
+              </details>
+              <details>
+                <summary>Filesystem Navigation</summary>
+                <dl>
+                  <dt><code>pwd</code></dt>
+                  <dd>Print the current working directory.</dd>
+                  <dt><code>cd [DIR]</code></dt>
+                  <dd>Change the current directory. An absolute path starts at <code>/</code>. A relative path starts at the current directory. <code>.</code> denotes that directory, <code>..</code> its parent, and an unquoted leading <code>~</code> expands to your home directory.</dd>
+                  <dt><code>ls [OPTION]... [PATH]...</code></dt>
+                  <dd>List entries or inspect an operand. Basenames beginning with a dot are hidden by default. <code>-A</code> includes hidden entries except <code>.</code> and <code>..</code>. <code>-l</code> displays metadata.</dd>
+                </dl>
+                <pre><code>(cd /usr/share &amp;&amp; pwd &amp;&amp; ls -A doc)</code></pre>
+                <p>The parentheses keep this change of directory in a subshell. <code>&amp;&amp;</code> runs the next command only after success.</p>
+              </details>
+              <details>
+                <summary>File &amp; Directory Operations</summary>
+                <dl>
+                  <dt><code>mkdir [-p] DIR...</code></dt>
+                  <dd>Create directories. <code>-p</code> also creates missing parents and accepts existing directories.</dd>
+                  <dt><code>touch FILE...</code></dt>
+                  <dd>Update timestamps or create a missing file empty.</dd>
+                  <dt><code>cp SOURCE DEST</code> and <code>mv SOURCE DEST</code></dt>
+                  <dd>Copy bytes to a new file or move the source. If the destination is an existing directory, the source basename is used inside it. An existing destination file can be replaced. <code>-i</code> prompts before overwriting. Use <code>cp -R</code> to copy a directory tree.</dd>
+                  <dt><code>rm FILE...</code> and <code>rmdir DIR...</code></dt>
+                  <dd>Remove files or empty directories, respectively. Confirm the target before removal. <code>rm -r</code> removes a hierarchy recursively.</dd>
+                </dl>
+                <p>These examples use a private scratch directory. <code>mktemp -d</code> creates it, and <code>$(...)</code> substitutes its printed pathname.</p>
+                <pre><code>scratch=$(mktemp -d)
+mkdir "$scratch/drafts"
+touch "$scratch/drafts/notes"
+cp -i "$scratch/drafts/notes" "$scratch/backup"
+mv -i "$scratch/backup" "$scratch/saved"
+rm -- "$scratch/drafts/notes"
+rmdir "$scratch/drafts"
+printf '%s\n' alpha beta gamma &gt; "$scratch/sample.txt"</code></pre>
+              </details>
+              <details>
+                <summary>Reading &amp; Inspecting Files</summary>
+                <dl>
+                  <dt><code>cat [FILE]...</code></dt>
+                  <dd>Write the input bytes to stdout, in operand order. With no file operand, read standard input.</dd>
+                  <dt><code>less FILE</code></dt>
+                  <dd>Page through a text file without editing it. Use <kbd>Space</kbd> for the next screen and <kbd>q</kbd> to return to Bash.</dd>
+                  <dt><code>head -n N FILE</code> and <code>tail -n N FILE</code></dt>
+                  <dd>Print the first or last <var>N</var> lines. The default is ten lines.</dd>
+                  <dt><code>file FILE</code></dt>
+                  <dd>Classify a file by its metadata and content. <code>-b</code> omits the filename.</dd>
+                </dl>
+                <pre><code>cat "$scratch/sample.txt"
+less "$scratch/sample.txt"
+head -n 2 "$scratch/sample.txt"
+tail -n 1 "$scratch/sample.txt"
+file -b "$scratch/sample.txt"</code></pre>
+              </details>
+              <details>
+                <summary>Shell Fundamentals</summary>
+                <dl>
+                  <dt>Command words and options</dt>
+                  <dd>Bash separates unquoted words at spaces and tabs. Many commands accept <code>--</code> to end option parsing, which is useful for operands that start with a dash.</dd>
+                  <dt>Quoting</dt>
+                  <dd>Single quotes preserve literal characters. Double quotes allow expansions such as <code>$scratch</code> and preserve the result as one word. A backslash can escape one character.</dd>
+                  <dt>Globbing</dt>
+                  <dd>Bash expands unquoted <code>*</code>, <code>?</code> and bracket expressions before the command runs. They match any string, one character and one listed character or range, respectively. A leading dot usually needs an explicit dot. By default, a pattern with no matches is passed literally.</dd>
+                  <dt>Tab completion</dt>
+                  <dd>In interactive Bash, type the start of a command or pathname and press <kbd>Tab</kbd>. Press it again to list candidates when the prefix is ambiguous. Check the completed text before running it.</dd>
+                </dl>
+                <pre><code>ls -- "$scratch"/*.txt
+printf '%s\n' 'report *.txt'</code></pre>
+              </details>
+              <details>
+                <summary>Input &amp; Output</summary>
+                <p>Programs read standard input (stdin, descriptor 0), write their usual output to standard output (stdout, 1), and send diagnostics to standard error (stderr, 2). In the terminal, both output streams usually appear together.</p>
+                <dl>
+                  <dt><code>COMMAND &lt; FILE</code></dt>
+                  <dd>Read stdin from a file.</dd>
+                  <dt><code>COMMAND &gt; FILE</code>, <code>COMMAND &gt;&gt; FILE</code> and <code>COMMAND 2&gt; FILE</code></dt>
+                  <dd>Redirect output into a file. <code>&gt;</code> sends stdout to the file, creating it if missing or truncating it to zero bytes if it exists. <code>&gt;&gt;</code> creates a missing file or appends stdout to the end of an existing file. <code>2&gt;</code> redirects stderr. Bash opens the destination before running the command, so use a different path from the input. <code>2&gt;&amp;1</code> sends stderr to stdout's current destination. Redirections are applied left to right.</dd>
+                  <dt><code>PRODUCER | CONSUMER</code></dt>
+                  <dd>Connect the producer's stdout to the consumer's stdin. Stderr remains separate unless redirected.</dd>
+                </dl>
+                <p>To save the bytes that <code>cat</code> reads, redirect its stdout to a new path. The second command adds another copy after the first.</p>
+                <pre><code>cat "$scratch/sample.txt" &gt; "$scratch/snapshot.txt"
+cat "$scratch/sample.txt" &gt;&gt; "$scratch/snapshot.txt"
+head -n 2 &lt; "$scratch/sample.txt" &gt; "$scratch/selection.txt"
+tail -n 1 "$scratch/sample.txt" &gt;&gt; "$scratch/selection.txt"
+ls "$scratch/missing" 2&gt; "$scratch/errors.log"
+cat "$scratch/errors.log"
+head -n 2 "$scratch/sample.txt" | wc -l</code></pre>
+              </details>
+              <details>
+                <summary>Result Verification</summary>
+                <dl>
+                  <dt><code>cmp [-s] FILE1 FILE2</code></dt>
+                  <dd>Compare bytes directly. <code>-s</code> suppresses normal output. Exit status 0 means identical, 1 means different and 2 means trouble.</dd>
+                  <dt><code>diff [-u] FILE1 FILE2</code></dt>
+                  <dd>Compare text by line. <code>-u</code> reports changes in unified format. Status 1 signals differences, while 2 signals trouble.</dd>
+                  <dt><code>wc -l FILE</code> and <code>wc -c FILE</code></dt>
+                  <dd>Count newline bytes and total bytes, respectively. A final record without a newline does not add to <code>wc -l</code>.</dd>
+                  <dt><code>sha256sum FILE</code> and <code>sha256sum -c MANIFEST</code></dt>
+                  <dd>Print a file's SHA-256 digest or check file bytes against recorded digests. Relative names in the manifest resolve from the current directory. Use a trusted manifest when checking an expected digest.</dd>
+                </dl>
+                <pre><code>cp "$scratch/sample.txt" "$scratch/check.txt"
+cmp -s "$scratch/sample.txt" "$scratch/check.txt"
+diff -u "$scratch/sample.txt" "$scratch/check.txt"
+wc -l -c "$scratch/sample.txt"
+(cd "$scratch" &amp;&amp; sha256sum sample.txt &gt; checksums &amp;&amp; sha256sum -c checksums)</code></pre>
+              </details>
+            </div>
+            <h3 class="skills-philosophy-title">Working in Academy</h3>
+            <div id="skills-philosophy">
+              <p>Academy is designed to strengthen and deepen your practical Linux skills through autonomous technical problem-solving.</p>
+              <p>You are expected to consult local manual pages (<code>man</code>), command help (<code>--help</code>), shell documentation (<code>help</code>), and the available learning material whenever necessary.</p>
+              <p>All mandatory exercises can be solved using the provided Linux environment and its available documentation. External resources are not required.</p>
+              <p>Any valid method that produces the required result is accepted, unless explicitly stated otherwise.</p>
+              <p>Academy values understanding, precision, resourcefulness, and technical autonomy.</p>
+            </div>
+          </section>
+          <section class="exercise-footer" aria-labelledby="validation-label">
+              <section class="exercise-section exercise-paths">
+                <h3>Expected Output</h3><code id="exercise-path" tabindex="0"></code>
+              </section>
+              <div class="exercise-validation">
+                <div class="validation-controls">
+                  <h3 id="validation-label" data-accent="teal">Validation</h3>
+                  <div id="assessment" class="field" hidden>
+                    <label for="assessment-arguments">grep options and patterns</label>
+                    <input id="assessment-arguments" type="text" maxlength="160" autocomplete="off" spellcheck="false">
+                    <p class="muted">Enter the options and inline patterns. Academy supplies the input file.</p>
+                  </div>
+                  <div class="exercise-actions validation-actions">
+                    <button type="button" class="primary" data-operation="validate"><span class="icon icon-check" data-accent="teal" aria-hidden="true"></span><span>Validate</span></button>
+                    <button type="button" class="danger-outline icon-button" data-operation="reset" aria-label="Reset output" title="Reset output"><span class="icon icon-refresh" aria-hidden="true"></span></button>
+                    <details id="workspace-auto" class="workspace-preferences">
+                      <summary>Auto</summary>
+                      <div class="workspace-auto-options">
+                        <span class="workspace-tip">
+                          <button id="workspace-auto-start" class="workspace-switch" type="button" role="switch" aria-checked="false" aria-describedby="auto-start-tip">
+                            <span class="switch-track" aria-hidden="true"></span>Auto-start
+                          </button>
+                          <span id="auto-start-tip" role="tooltip">Start the countdown when you enter an eligible exercise.</span>
+                        </span>
+                        <span class="workspace-tip">
+                          <button id="workspace-auto-next" class="workspace-switch" type="button" role="switch" aria-checked="false" aria-describedby="auto-next-tip">
+                            <span class="switch-track" aria-hidden="true"></span>Auto-next
+                          </button>
+                          <span id="auto-next-tip" role="tooltip">Open the next exercise after eligible completion. Auto-start controls its countdown.</span>
+                        </span>
+                      </div>
+                    </details>
+                    <button id="workspace-shields" class="workspace-shields" type="button" aria-label="Streak Shields" hidden>
+                      <span class="icon icon-shield" data-accent="blue" aria-hidden="true"></span><span id="workspace-shield-count">0</span>
+                    </button>
+                  </div>
+                </div>
+                <span id="hardcore-control" class="workspace-tip" hidden>
+                  <button id="workspace-hardcore" class="hardcore-skull" type="button" aria-label="Hardcore" data-evolution="base"
+                          aria-pressed="false" aria-disabled="true" aria-describedby="hardcore-tip">
+                    <img src="/assets/hardcore-skull.webp" alt="">
+                    <span class="switch-track hardcore-track" aria-hidden="true"></span>
+                    <span class="hardcore-label" aria-hidden="true">Hardcore</span>
+                    <span class="hardcore-state-label" aria-hidden="true"></span>
+                  </button>
+                  <span id="hardcore-tip" role="tooltip">
+                    <span id="hardcore-control-state"></span>
+                    <span id="hardcore-evolution" hidden></span>
+                    Half the base time (rounded down), <span id="hardcore-reward">higher base MMR rewards</span>,
+                    and higher timeout penalties. Auto-start and Auto-next stay on. During a timed Hardcore attempt,
+                    guided examples, hints, and guided pipelines are locked. Theory and Essential Linux Skills stay available.
+                    <span id="hardcore-penalty-tip"></span>
+                    <span id="hardcore-streak-economy" hidden></span>
+                  </span>
+                </span>
+              </div>
+              <div id="assessment-controls" class="exercise-actions" hidden>
+                <button id="start-attempt" type="button" class="primary">Start attempt</button>
+              </div>
+              <div id="exercise-output" aria-live="polite" tabindex="0"></div>
+          </section>
+        </aside>
+        <div class="splitter" id="workspace-splitter" role="separator" aria-label="Exercise and reference" aria-orientation="vertical" aria-controls="lesson-side" aria-valuenow="35" aria-valuemin="25" aria-valuemax="60" tabindex="0"><span class="icon icon-grip-vertical" aria-hidden="true"></span></div>
+        <section class="terminal-panel" id="terminal-panel" aria-label="Real Bash terminal">
+          <div class="terminal-bar">
+            <div class="terminal-heading">
+              <span class="icon icon-terminal-2" data-accent="teal" aria-hidden="true"></span><strong>Bash</strong>
+              <p id="status" class="connection" role="status" data-state="loading">Connecting…</p>
+              <span id="terminal-difficulty" class="badge" hidden></span>
+              <output id="terminal-time" class="terminal-time mono" aria-label="Exercise time" aria-live="off" hidden></output>
+              <span id="terminal-hardcore" class="badge" data-tone="warning" hidden>Hardcore</span>
+              <span id="attempt-state" class="visually-hidden" role="status"></span>
+            </div>
+            <div class="actions terminal-actions">
+              <span class="workspace-tip">
+                <button id="reconnect" class="icon-button" type="button" aria-label="Reconnect" aria-describedby="reconnect-tip" disabled><span class="icon icon-refresh" aria-hidden="true"></span></button>
+                <span id="reconnect-tip" role="tooltip">Reconnect Bash. The attempt deadline stays the same.</span>
+              </span>
+              <span class="workspace-tip">
+                <button id="workspace-finish" class="finish-control" type="button" aria-pressed="false" aria-describedby="finish-tip">Finish &amp; Exit</button>
+                <span id="finish-tip" role="tooltip">Finish the session in Workspace and stop automatic advance.</span>
+              </span>
+              <span class="workspace-tip">
+                <button id="workspace-abandon" class="danger-outline" type="button" aria-describedby="abandon-tip" aria-disabled="true">Abandon attempt</button>
+                <span id="abandon-tip" role="tooltip">Available while a timed attempt is active.</span>
+              </span>
+              <span class="workspace-tip">
+                <button id="toggle-lesson" class="icon-button" type="button" aria-label="Hide lesson" aria-describedby="lesson-tip" aria-controls="lesson-side" aria-expanded="true"><span class="icon icon-eye-off" aria-hidden="true"></span></button>
+                <span id="lesson-tip" role="tooltip">Hide lesson</span>
+              </span>
+              <details id="terminal-zoom" class="terminal-zoom">
+                <summary>Zoom</summary>
+                <div class="zoom-options" role="group" aria-label="Terminal zoom">
+                  <p class="zoom-label">Terminal font size</p>
+                  <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+                  <output id="zoom-value" aria-label="Terminal font size">15 px</output>
+                  <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+                  <button id="zoom-reset" type="button"><span class="icon icon-refresh" aria-hidden="true"></span>Reset zoom</button>
+                  <output id="terminal-dimensions" class="mono" aria-label="Terminal columns by rows" aria-live="off"></output>
+                </div>
+              </details>
+              <button id="expand" class="icon-button" type="button" aria-label="Full screen" title="Full screen"><span class="icon icon-maximize" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="terminal-surface">
+            <div id="terminal" aria-label="Bash terminal"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="page-panel" data-panel="progress" aria-labelledby="progress-title" hidden>
+      <div class="page-heading"><h1 id="progress-title">Progress</h1></div>
+      <div class="rail-layout progress-layout account-rank-layout">
+        <aside class="progress-rail">
+          <div id="progress-rank" class="account-rank rank-display"></div>
+          <nav id="progress-legacy-nav" class="side-rail" aria-label="Progress sections">
+            <a href="#progress-units">Units</a><a href="#progress-topics">Tools and concepts</a>
+            <a href="#progress-errors">Frequent errors</a><a href="#progress-reviews">Suggested reviews</a>
+            <a href="#progress-activities">Attempts and hints</a><a href="#progress-recent">Recent activity</a>
+          </nav>
+        </aside>
+        <div class="progress-content">
+          <p id="progress-summary" class="muted"></p>
+          <div id="progress-report" class="progress-grid" aria-live="polite"></div>
+          <div id="academic-progress" hidden>
+            <div id="academic-tabs" class="academic-tabs" role="tablist" aria-label="Progress sections">
+              <button type="button" role="tab" data-section="overview"><span class="icon icon-chart-bar" data-accent="teal" aria-hidden="true"></span>Overview</button>
+              <button type="button" role="tab" data-section="history"><span class="icon icon-list-details" data-accent="blue" aria-hidden="true"></span>Exercise History</button>
+              <button type="button" role="tab" data-section="time"><span class="icon icon-hourglass" data-accent="gold" aria-hidden="true"></span>Time Analysis</button>
+              <button type="button" role="tab" data-section="mastery"><span class="icon icon-target" data-accent="violet" aria-hidden="true"></span>Technical Mastery</button>
+              <button type="button" role="tab" data-section="review"><span class="icon icon-book-2" data-accent="rose" aria-hidden="true"></span>Review</button>
+              <button type="button" role="tab" data-section="report"><span class="icon icon-file-description" data-accent="blue" aria-hidden="true"></span>Learning Report</button>
+            </div>
+            <section id="academic-content" role="tabpanel" tabindex="0"></section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page-panel" data-panel="challenges" aria-labelledby="challenges-title" hidden>
+      <div class="page-heading"><h1 id="challenges-title">Challenges &amp; Rewards</h1></div>
+      <div id="challenge-tabs" class="academic-tabs" role="tablist" aria-label="Challenges and rewards">
+        <button id="challenge-tab-rapid-fire" type="button" role="tab" aria-selected="false" aria-controls="challenge-rapid-fire" data-challenge-tab="rapid-fire" tabindex="-1"><span class="icon icon-hourglass" aria-hidden="true"></span>Rapid Fire</button>
+        <button id="challenge-tab-achievements" type="button" role="tab" aria-selected="false" aria-controls="challenge-achievements" data-challenge-tab="achievements" tabindex="-1"><span class="icon icon-circle-check" aria-hidden="true"></span>Achievements</button>
+        <button id="challenge-tab-daily" type="button" role="tab" aria-selected="false" aria-controls="challenge-daily" data-challenge-tab="daily" tabindex="-1"><span class="icon icon-history" aria-hidden="true"></span>Daily Challenges</button>
+        <button id="challenge-tab-rewards" type="button" role="tab" aria-selected="false" aria-controls="challenge-rewards" data-challenge-tab="rewards" tabindex="-1"><span class="icon icon-stack-2" aria-hidden="true"></span>Rewards</button>
+        <button id="challenge-tab-inventory" type="button" role="tab" aria-selected="false" aria-controls="challenge-inventory" data-challenge-tab="inventory" tabindex="-1"><span class="icon icon-shield" aria-hidden="true"></span>Inventory</button>
+      </div>
+      <section id="challenge-rapid-fire" role="tabpanel" aria-labelledby="challenge-tab-rapid-fire" tabindex="0" hidden>
+        <p class="reward-feedback" id="rapid-status" role="status"></p>
+        <div id="rapid-content"></div>
+      </section>
+      <section id="challenge-achievements" role="tabpanel" aria-labelledby="challenge-tab-achievements" tabindex="0" hidden>
+        <div id="reward-view">
+          <p class="reward-feedback" id="reward-feedback" role="status"></p>
+          <div id="reward-content" class="reward-content"></div>
+        </div>
+      </section>
+      <section id="challenge-daily" role="tabpanel" aria-labelledby="challenge-tab-daily" tabindex="0" hidden></section>
+      <section id="challenge-rewards" role="tabpanel" aria-labelledby="challenge-tab-rewards" tabindex="0" hidden></section>
+      <section id="challenge-inventory" role="tabpanel" aria-labelledby="challenge-tab-inventory" tabindex="0" hidden></section>
+    </section>
+    <section class="page-panel" data-panel="settings" aria-labelledby="settings-title" hidden>
+      <div class="page-heading"><h1 id="settings-title">Settings</h1><p id="settings-summary">Manage your account, appearance and terminal preferences.</p></div>
+      <div class="rail-layout settings-layout">
+        <nav class="side-rail" aria-label="Settings sections"><a href="#account-settings-title"><span class="icon icon-user" data-accent="blue" aria-hidden="true"></span>Account</a><a href="#appearance-settings-title"><span class="icon icon-eye" data-accent="violet" aria-hidden="true"></span>Appearance</a><a href="#terminal-settings-title"><span class="icon icon-terminal-2" data-accent="teal" aria-hidden="true"></span>Terminal</a><a id="rank-settings-link" href="#rank-settings-title" hidden><span class="icon icon-history" data-accent="gold" aria-hidden="true"></span>Academic standings</a></nav>
+        <div class="surface settings-content">
+          <section aria-labelledby="account-settings-title">
+            <h2 id="account-settings-title" class="section-heading"><span class="icon icon-user" data-accent="blue" aria-hidden="true"></span>Account</h2>
+            <form id="account-name-form" action="/account" method="post" class="account-form">
+              <label for="account-username">Username</label>
+              <input id="account-username" type="text" readonly autocomplete="username">
+              <label for="account-display-name">Display name</label>
+              <input id="account-display-name" name="display_name" type="text" required maxlength="64" autocomplete="name">
+              <button type="submit" disabled>Save display name</button>
+              <p class="account-feedback" role="status"></p>
+            </form>
+            <details class="account-password">
+              <summary>Change password</summary>
+              <form id="account-password-form" action="/account/password" method="post" class="account-form">
+                <label for="account-current-password">Current password</label>
+                <input id="account-current-password" name="current_password" type="password" required maxlength="128" autocomplete="current-password">
+                <label for="account-new-password">New password <span class="meta">(15 characters minimum)</span></label>
+                <input id="account-new-password" name="password" type="password" required minlength="15" maxlength="128" autocomplete="new-password">
+                <label for="account-confirm-password">Confirm password</label>
+                <input id="account-confirm-password" name="confirm_password" type="password" required minlength="15" maxlength="128" autocomplete="new-password">
+                <button type="submit" disabled>Update password</button>
+                <p class="account-feedback" role="status"></p>
+              </form>
+            </details>
+          </section>
+          <section aria-labelledby="appearance-settings-title">
+            <h2 id="appearance-settings-title" class="section-heading"><span class="icon icon-eye" data-accent="violet" aria-hidden="true"></span>Appearance</h2>
+            <p id="appearance-description" class="muted">Customize how Academy displays competitive progression.</p>
+            <fieldset id="appearance-choices" aria-labelledby="appearance-settings-title" aria-describedby="appearance-description" disabled>
+              <label><input type="radio" name="appearance" value="immersive"><span><strong>Immersive</strong><small>Animated rank medals, Hardcore effects and full visual experience.</small></span></label>
+              <label><input type="radio" name="appearance" value="standard"><span><strong>Standard</strong><small>Static rank medals without animated visual effects.</small></span></label>
+              <label><input type="radio" name="appearance" value="minimal"><span><strong>Minimal</strong><small>Rank names, subdivisions and MMR without decorative graphics.</small></span></label>
+            </fieldset>
+            <p id="appearance-feedback" class="account-feedback" role="status"></p>
+          </section>
+          <section aria-labelledby="terminal-settings-title">
+            <h2 id="terminal-settings-title" class="section-heading"><span class="icon icon-terminal-2" data-accent="teal" aria-hidden="true"></span>Terminal</h2>
+            <div class="setting-row">
+              <div><label for="terminal-font">Font size</label><p class="muted">Saved in this browser.</p></div>
+              <div class="font-control"><input id="terminal-font" type="range" min="12" max="24" value="15"><output id="terminal-font-value" for="terminal-font">15 px</output></div>
+            </div>
+            <div class="font-preview mono" aria-label="Font size preview">grep -n '^WARN ' events.log</div>
+            <div class="setting-row">
+              <div><label for="workspace-terminal-side">Workspace terminal position</label><p class="muted">Saved in this browser.</p></div>
+              <select id="workspace-terminal-side">
+                <option value="right">Right</option>
+                <option value="left">Left</option>
+              </select>
+            </div>
+          </section>
+          <section id="rank-settings" aria-labelledby="rank-settings-title" hidden>
+            <h2 id="rank-settings-title" class="section-heading"><span class="icon icon-history" data-accent="gold" aria-hidden="true"></span>Archived academic standings</h2>
+            <div id="rank-history"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-panel" data-panel="support" aria-labelledby="support-title" hidden>
+      <div class="page-heading"><h1 id="support-title">Support Academy</h1></div>
+      <div class="support-intro">
+        <div>
+          <h2>Built for everyone.</h2>
+          <p class="muted">Academy is an independent learning platform for practical Linux and infrastructure education. Our mission is to make high-quality technical education accessible to everyone, without subscriptions, paywalls or financial barriers.</p>
+        </div>
+        <dl class="support-principles">
+          <div data-accent="blue">
+            <dt><span class="icon icon-code" data-accent="blue" aria-hidden="true"></span>100% Open Source</dt>
+            <dd>Our commitment to public source</dd>
+          </div>
+          <div data-accent="teal">
+            <dt><span class="icon icon-book-2" data-accent="teal" aria-hidden="true"></span>Free for Everyone</dt>
+            <dd>Full access, free forever</dd>
+          </div>
+          <div data-accent="violet">
+            <dt><span class="icon icon-heart-handshake" data-accent="violet" aria-hidden="true"></span>Community Supported</dt>
+            <dd>Voluntary contributions</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="support-grid">
+        <section class="surface support-work" aria-labelledby="support-behind-title">
+          <h2 id="support-behind-title" class="section-heading"><span class="icon icon-code" data-accent="teal" aria-hidden="true"></span>Behind Academy</h2>
+          <p class="muted">Every exercise and learning mechanic takes research, planning, development and testing. Ongoing maintenance keeps the learning environment reliable.</p>
+          <div class="support-work-grid">
+            <div class="support-card">
+              <h3 class="section-heading"><span class="icon icon-terminal-2" data-accent="teal" aria-hidden="true"></span>Exercises &amp; Practical Labs</h3>
+              <p class="muted">Design and verify hands-on Linux, networking and infrastructure scenarios in real environments.</p>
+            </div>
+            <div class="support-card">
+              <h3 class="section-heading"><span class="icon icon-route" data-accent="blue" aria-hidden="true"></span>Learning Mechanics</h3>
+              <p class="muted">Develop new challenges, progression systems and ways to practice technical skills.</p>
+            </div>
+            <div class="support-card">
+              <h3 class="section-heading"><span class="icon icon-shield" data-accent="violet" aria-hidden="true"></span>Maintenance &amp; Reliability</h3>
+              <p class="muted">Fix bugs, improve security and performance, maintain compatibility and refine validators.</p>
+            </div>
+            <div class="support-card">
+              <h3 class="section-heading"><span class="icon icon-book-2" data-accent="gold" aria-hidden="true"></span>Curriculum Expansion</h3>
+              <p class="muted">Research new topics, write teaching material and extend the Learning Path with verified activities.</p>
+            </div>
+          </div>
+        </section>
+        <section class="surface support-development" aria-labelledby="support-development-title">
+          <h2 id="support-development-title" class="section-heading"><span class="icon icon-heart-handshake" data-accent="gold" aria-hidden="true"></span>Support Development</h2>
+          <p class="muted">Voluntary contributions help fund new content, maintenance and the continued development of Academy.</p>
+          <ul class="plain-list support-terms">
+            <li><span class="icon icon-check" data-accent="teal" aria-hidden="true"></span>All exercises and features remain free.</li>
+            <li><span class="icon icon-check" data-accent="teal" aria-hidden="true"></span>No donor-exclusive content or benefits.</li>
+            <li><span class="icon icon-check" data-accent="teal" aria-hidden="true"></span>No competitive advantages.</li>
+          </ul>
+          <div class="support-action">
+            <a class="primary" href="https://ko-fi.com/jacnix" target="_blank" rel="noopener noreferrer">
+              <span class="icon icon-coffee" aria-hidden="true"></span>Support on Ko-fi
+              <span class="icon icon-external-link" aria-hidden="true"></span><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <p class="muted">Contributions are processed by Ko-fi and PayPal.</p>
+          </div>
+        </section>
+        <section class="surface" aria-labelledby="support-educators-title">
+          <h2 id="support-educators-title" class="section-heading"><span class="icon icon-school" data-accent="violet" aria-hidden="true"></span>Academy for Educators</h2>
+          <p class="muted">One possibility for the future is a console where teachers and institutions could:</p>
+          <ul class="plain-list support-educator-list">
+            <li>Manage students and groups</li>
+            <li>Assign exercises</li>
+            <li>Review academic progress</li>
+            <li>Access learning reports</li>
+          </ul>
+        </section>
+        <section class="surface" aria-labelledby="support-updates-title">
+          <h2 id="support-updates-title" class="section-heading"><span class="icon icon-stack-2" data-accent="blue" aria-hidden="true"></span>Continuous Updates</h2>
+          <p class="muted">Future releases could bring new exercises, features, fixes and improvements through a planned Academy APT repository. Once it is available and configured, updates would use the standard Debian commands below.</p>
+          <pre><code>sudo apt update
+sudo apt upgrade</code></pre>
+        </section>
+      </div>
+      <section class="surface support-contact" aria-labelledby="support-contact-title">
+        <div>
+          <h2 id="support-contact-title" class="section-heading"><span class="icon icon-user" data-accent="teal" aria-hidden="true"></span>Feedback &amp; Contact</h2>
+          <p class="muted">Academy grows through community feedback. Suggestions, constructive criticism, curriculum improvements, and new ideas are always welcome.</p>
+          <p>Help shape the future of Academy.</p>
+        </div>
+        <div class="support-contact-details">
+          <strong>Jacnix</strong>
+          <span class="muted">Creator &amp; Maintainer</span>
+          <div class="support-contact-actions">
+            <a id="support-email" href="mailto:jacnixlat@outlook.com">jacnixlat@outlook.com</a>
+            <button id="copy-support-email" type="button" class="ghost" aria-label="Copy email address">Copy</button>
+          </div>
+          <p id="support-email-feedback" class="muted" role="status"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="shield-dialog" aria-labelledby="shield-title" aria-describedby="shield-description shield-economy">
+    <div class="spread"><h2 id="shield-title">Protect your streak</h2><button type="button" class="ghost" id="shield-close" autofocus>Close</button></div>
+    <p id="shield-description">Your Hardcore attempt timed out. Protect it with Streak Shields to keep your MMR and streak.</p>
+    <p id="shield-economy" class="muted"></p>
+    <dl id="shield-quote" class="shield-quote"></dl>
+    <p id="shield-feedback" role="status"></p>
+    <div class="dialog-actions">
+      <button type="button" class="danger-outline" data-shield-choice="defeat">Accept defeat</button>
+      <button type="button" class="primary" data-shield-choice="protect">Use Streak Shield</button>
+    </div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2><p id="confirm-message"></p>
+      <div class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button id="confirm-action" value="confirm" class="primary">Confirm</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "revision": "382eff05581e09be409701934953b451b877b305b955eec82866874f7e72f18b",
+  "categories": {
+    "Linux Fundamentals": "linux-fundamentals.json",
+    "Filesystems": "filesystems.json",
+    "Permissions & Ownership": "permissions-ownership.json",
+    "Bash & Shell": "bash-shell.json",
+    "Text Processing": "text-processing.json",
+    "Process Management": "process-management.json",
+    "Networking": "networking.json",
+    "Routing & Subnetting": "routing-subnetting.json",
+    "Storage & LVM": "storage-lvm.json",
+    "Systemd & Services": "systemd-services.json",
+    "Linux Security": "linux-security.json",
+    "Netfilter & Firewalls": "netfilter-firewalls.json",
+    "SSH & Remote Access": "ssh-remote-access.json",
+    "Kernel & System Architecture": "kernel-system-architecture.json",
+    "Troubleshooting": "troubleshooting.json"
+  }
+}

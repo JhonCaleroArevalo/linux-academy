@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "RF-0007",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash expansion passes each element of items as a separate argument and preserves spaces?",
+    "options": [
+      "\"${items[@]}\"",
+      "\"${items[*]}\"",
+      "${items[@]}",
+      "\"${items[0]}\""
+    ],
+    "answer": 0,
+    "explanation": "Quoting the [@] expansion preserves each array element as its own shell word.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0008",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "With Bash pipefail enabled, what is the exit status of false | true?",
+    "options": [
+      "0",
+      "2",
+      "127",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "Under pipefail, the last failing stage determines the status. false returns 1.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0034",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "What does Bash expand ${status:-ready} to when status is set to the empty string?",
+    "options": [
+      "The empty string",
+      "The variable name",
+      "The last exit status",
+      "ready"
+    ],
+    "answer": 3,
+    "explanation": "The colon in :- tests both unset and null values. An empty parameter therefore expands to the fallback word.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0049",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "In Bash, what happens to trailing newline characters in the output captured by $(command)?",
+    "options": [
+      "Each newline becomes a space",
+      "They are removed",
+      "Only the last one is removed",
+      "They are preserved unconditionally"
+    ],
+    "answer": 1,
+    "explanation": "Command substitution strips trailing newline characters. Quoting the expansion can preserve embedded newlines.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0367",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash parameter contains the status of the most recent foreground pipeline?",
+    "options": [
+      "$!",
+      "$$",
+      "$#",
+      "$?"
+    ],
+    "answer": 3,
+    "explanation": "$? expands to the last exit status.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0368",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash variable expansion gives the number of positional arguments?",
+    "options": [
+      "$1",
+      "$#",
+      "$$",
+      "$*"
+    ],
+    "answer": 1,
+    "explanation": "$# counts positional parameters.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0369",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash parameter gives the script or shell invocation name?",
+    "options": [
+      "$?",
+      "$0",
+      "$1",
+      "$#"
+    ],
+    "answer": 1,
+    "explanation": "$0 is the shell or script name used for invocation.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0370",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash expansion gives the last background job's process ID?",
+    "options": [
+      "$-",
+      "$?",
+      "$$",
+      "$!"
+    ],
+    "answer": 3,
+    "explanation": "$! represents the most recently placed background pipeline.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0371",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which quoting form preserves a dollar sign as ordinary text without a backslash?",
+    "options": [
+      "Single quotes",
+      "Double quotes",
+      "Backticks",
+      "No quoting"
+    ],
+    "answer": 0,
+    "explanation": "Single quotes preserve literal characters.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0372",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Inside Bash double quotes, which operation can still take place?",
+    "options": [
+      "Unquoted process substitution",
+      "Ordinary pathname globbing",
+      "Word splitting of expanded text",
+      "Parameter expansion"
+    ],
+    "answer": 3,
+    "explanation": "Double quotes permit expansions such as dollar parameters while preserving word boundaries.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0373",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which redirection sends standard error to a file?",
+    "options": [
+      "0>errors",
+      "1>errors",
+      "<errors",
+      "2>errors"
+    ],
+    "answer": 3,
+    "explanation": "File descriptor 2 is stderr.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0374",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which redirection appends standard output to a file?",
+    "options": [
+      "> output",
+      "2> output",
+      ">> output",
+      "< output"
+    ],
+    "answer": 2,
+    "explanation": "Double greater-than opens the destination in append mode.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0375",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash operator connects one command's stdout to the next command's stdin?",
+    "options": [
+      "&&",
+      "|",
+      "&",
+      "||"
+    ],
+    "answer": 1,
+    "explanation": "A pipeline connects those two streams.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0376",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which operator runs the right command only if the left command succeeded?",
+    "options": [
+      "&&",
+      "|",
+      "||",
+      "&"
+    ],
+    "answer": 0,
+    "explanation": "AND-list executes the right side after status zero.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0377",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which operator runs the right command only if the left command failed?",
+    "options": [
+      "&",
+      "||",
+      "|",
+      "&&"
+    ],
+    "answer": 1,
+    "explanation": "OR-list executes the right side after nonzero status.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0378",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "What normally happens when a Bash command ends with &?",
+    "options": [
+      "It only runs on error",
+      "Its input is duplicated",
+      "Its stdout is discarded",
+      "It runs asynchronously"
+    ],
+    "answer": 3,
+    "explanation": "The shell starts a background job and does not wait synchronously.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0379",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash builtin changes the current working directory?",
+    "options": [
+      "pushd -n",
+      "pwd",
+      "dirs",
+      "cd"
+    ],
+    "answer": 3,
+    "explanation": "cd changes the shell's working directory.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0380",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "In Bash, what does cd - usually use as its destination?",
+    "options": [
+      "The previous working directory",
+      "The current login shell's directory",
+      "The first PATH directory",
+      "The filesystem root"
+    ],
+    "answer": 0,
+    "explanation": "A dash uses OLDPWD.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0381",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash builtin marks a variable for inheritance by child processes?",
+    "options": [
+      "local",
+      "export",
+      "alias",
+      "unset"
+    ],
+    "answer": 1,
+    "explanation": "Export marks an environment variable.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0382",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash builtin removes a shell variable?",
+    "options": [
+      "read",
+      "test",
+      "set",
+      "unset"
+    ],
+    "answer": 3,
+    "explanation": "unset clears the specified variable when permitted.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0383",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash builtin displays help for a shell builtin?",
+    "options": [
+      "which",
+      "hash",
+      "help",
+      "type -p"
+    ],
+    "answer": 2,
+    "explanation": "help describes Bash's own builtins.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0384",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash command reports all matches for a command name?",
+    "options": [
+      "command -p",
+      "hash -r",
+      "type -a",
+      "alias -p"
+    ],
+    "answer": 2,
+    "explanation": "type -a reports all applicable definitions and pathname matches.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0385",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option makes read treat backslash literally?",
+    "options": [
+      "-s",
+      "-t",
+      "-p",
+      "-r"
+    ],
+    "answer": 3,
+    "explanation": "-r prevents backslash from acting as an escape.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0386",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash read option assigns fields to an indexed array?",
+    "options": [
+      "-a",
+      "-d",
+      "-u",
+      "-n"
+    ],
+    "answer": 0,
+    "explanation": "-a writes the words into an array variable.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0387",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which shell variable specifies the characters used for word splitting?",
+    "options": [
+      "PATH",
+      "PWD",
+      "IFS",
+      "SHELLOPTS"
+    ],
+    "answer": 2,
+    "explanation": "IFS supplies the internal field separators.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0388",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash operator forms a here-document?",
+    "options": [
+      "<<",
+      "<>",
+      "<<<",
+      "<"
+    ],
+    "answer": 0,
+    "explanation": "Double less-than introduces a multiline input body.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0389",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash operator provides a here-string?",
+    "options": [
+      "<<<",
+      "<<",
+      "<&",
+      "<"
+    ],
+    "answer": 0,
+    "explanation": "Triple less-than sends the expanded word followed by a newline.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0390",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "What does quoting a Bash here-document delimiter normally suppress in the body?",
+    "options": [
+      "Matching of the terminating delimiter",
+      "Reading from stdin",
+      "Tab characters in every line",
+      "Parameter and command expansion"
+    ],
+    "answer": 3,
+    "explanation": "A quoted delimiter preserves the body without those expansions.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0391",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "What does <<- change compared with << in a Bash here-document?",
+    "options": [
+      "It strips all spaces everywhere",
+      "It treats the body as output",
+      "It permits stripping leading tabs",
+      "It adds a newline to the delimiter"
+    ],
+    "answer": 2,
+    "explanation": "Leading tab characters in the body and closing marker are removed.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0392",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash syntax groups commands in a subshell?",
+    "options": [
+      "[[ expression ]]",
+      "( commands )",
+      "{ commands; }",
+      "(( expression ))"
+    ],
+    "answer": 1,
+    "explanation": "Parentheses run the list in a child shell environment.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0393",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash group normally runs in the current shell when used outside a pipeline?",
+    "options": [
+      "<(commands)",
+      "{ commands; }",
+      "( commands )",
+      "$(commands)"
+    ],
+    "answer": 1,
+    "explanation": "Brace grouping executes the list in the current shell context.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0394",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash syntax performs arithmetic expansion?",
+    "options": [
+      "${ expression }",
+      "[[ expression ]]",
+      "$(( expression ))",
+      "$( expression )"
+    ],
+    "answer": 2,
+    "explanation": "Arithmetic expansion substitutes a numeric value.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0395",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash arithmetic command returns zero status when its expression is nonzero?",
+    "options": [
+      "$( expression )",
+      "(( expression ))",
+      "$(( expression ))",
+      "[[ expression ]]"
+    ],
+    "answer": 1,
+    "explanation": "The arithmetic command reports boolean success for a nonzero value.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0396",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash conditional operator treats an unquoted right-hand operand as a pattern inside [[ ]]?",
+    "options": [
+      "-nt",
+      "-eq",
+      "=~",
+      "=="
+    ],
+    "answer": 3,
+    "explanation": "The string equality operator uses a shell pattern in that context.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0397",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash conditional operator matches an extended regular expression inside [[ ]]?",
+    "options": [
+      "-eq",
+      "==",
+      "-ge",
+      "=~"
+    ],
+    "answer": 3,
+    "explanation": "=~ interprets its unquoted right-hand side as an extended regex.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0398",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash array contains groups captured by a successful [[ string =~ regex ]]?",
+    "options": [
+      "FUNCNAME",
+      "BASH_REMATCH",
+      "PIPESTATUS",
+      "DIRSTACK"
+    ],
+    "answer": 1,
+    "explanation": "BASH_REMATCH holds the match and captured groups.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0399",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "In Bash tests, which operator checks whether a string has zero length?",
+    "options": [
+      "-n",
+      "-s",
+      "-e",
+      "-z"
+    ],
+    "answer": 3,
+    "explanation": "-z is true for an empty string.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0400",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash test succeeds for an existing regular file?",
+    "options": [
+      "-f",
+      "-d",
+      "-S",
+      "-p"
+    ],
+    "answer": 0,
+    "explanation": "-f checks the regular-file type.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0401",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash test checks that an existing file has a size greater than zero?",
+    "options": [
+      "-e",
+      "-n",
+      "-s",
+      "-r"
+    ],
+    "answer": 2,
+    "explanation": "-s checks the file's length.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0402",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "What does [[ pathA -nt pathB ]] compare when both files exist?",
+    "options": [
+      "Their permissions",
+      "Their inode numbers",
+      "Their modification times",
+      "Their lexical path lengths"
+    ],
+    "answer": 2,
+    "explanation": "-nt checks whether the first file is newer.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0403",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "What does [[ pathA -ef pathB ]] test?",
+    "options": [
+      "Both paths name the same device and inode",
+      "Both have equal sizes",
+      "Both have the same owner",
+      "Both have equal bytes"
+    ],
+    "answer": 0,
+    "explanation": "-ef compares device and inode identity.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0404",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash form expands to the length of a scalar variable x?",
+    "options": [
+      "${x#}",
+      "${x:?}",
+      "$#x",
+      "${#x}"
+    ],
+    "answer": 3,
+    "explanation": "The leading # inside braces requests string length.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0405",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash operation removes the shortest matching prefix from x?",
+    "options": [
+      "${x##pattern}",
+      "${x%pattern}",
+      "${x%%pattern}",
+      "${x#pattern}"
+    ],
+    "answer": 3,
+    "explanation": "Single # removes the shortest matching prefix.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0406",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash operation removes the longest matching suffix from x?",
+    "options": [
+      "${x%%pattern}",
+      "${x##pattern}",
+      "${x#pattern}",
+      "${x%pattern}"
+    ],
+    "answer": 0,
+    "explanation": "Double percent removes the longest matching suffix.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0407",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which expansion assigns backup to x if x is unset or empty?",
+    "options": [
+      "${x:?backup}",
+      "${x:+backup}",
+      "${x:-backup}",
+      "${x:=backup}"
+    ],
+    "answer": 3,
+    "explanation": "Colon equals stores and substitutes the default value.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0408",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "What does Bash expand ${x:+ready} to when x is set to a nonempty value?",
+    "options": [
+      "The string x",
+      "ready",
+      "The value of x",
+      "An empty string"
+    ],
+    "answer": 1,
+    "explanation": "The plus form supplies the alternative value for a non-null parameter.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0409",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option causes unset variables to be treated as errors in most expansions?",
+    "options": [
+      "set -v",
+      "set -x",
+      "set -u",
+      "set -a"
+    ],
+    "answer": 2,
+    "explanation": "nounset reports most references to unset variables.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0410",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option prints commands and expanded arguments as they execute?",
+    "options": [
+      "set -x",
+      "set -b",
+      "set -f",
+      "set -u"
+    ],
+    "answer": 0,
+    "explanation": "xtrace traces expanded commands.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0411",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash setting disables pathname expansion?",
+    "options": [
+      "set -v",
+      "set -n",
+      "set -f",
+      "set -C"
+    ],
+    "answer": 2,
+    "explanation": "noglob suppresses wildcard expansion.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0412",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option prevents > from overwriting an existing regular file?",
+    "options": [
+      "set -B",
+      "set -C",
+      "set -o vi",
+      "set -h"
+    ],
+    "answer": 1,
+    "explanation": "noclobber guards ordinary overwrite redirection.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0413",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "Which redirection explicitly overrides Bash noclobber for standard output?",
+    "options": [
+      ">> file",
+      "2>&1",
+      ">| file",
+      "<&0"
+    ],
+    "answer": 2,
+    "explanation": "Greater-than pipe is the overwrite override.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0414",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option removes unmatched pathname patterns rather than leaving them literal?",
+    "options": [
+      "globstar",
+      "nullglob",
+      "dotglob",
+      "nocaseglob"
+    ],
+    "answer": 1,
+    "explanation": "With nullglob an unmatched pattern expands to nothing.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0415",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option lets an unmatched pathname glob cause an expansion error?",
+    "options": [
+      "lastpipe",
+      "nullglob",
+      "failglob",
+      "extglob"
+    ],
+    "answer": 2,
+    "explanation": "failglob rejects expansion when there are no matches.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0416",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option includes leading-dot names in ordinary glob matches?",
+    "options": [
+      "globstar",
+      "nullglob",
+      "dotglob",
+      "extglob"
+    ],
+    "answer": 2,
+    "explanation": "dotglob lets ordinary patterns match hidden names.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0417",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash option enables ** to match directory hierarchies in a pathname pattern?",
+    "options": [
+      "nocasematch",
+      "failglob",
+      "lastpipe",
+      "globstar"
+    ],
+    "answer": 3,
+    "explanation": "globstar makes double asterisks recursive.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0418",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "What does Bash expand a{b,c}d to?",
+    "options": [
+      "Only matching existing file names",
+      "abd and acd",
+      "abccd",
+      "a(b|c)d"
+    ],
+    "answer": 1,
+    "explanation": "Brace expansion produces both alternatives as shell words.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0419",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin shifts positional parameters left?",
+    "options": [
+      "read",
+      "set -o",
+      "shift",
+      "getopts"
+    ],
+    "answer": 2,
+    "explanation": "shift discards the first positions and renumbers the rest.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0420",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin parses short options from positional parameters?",
+    "options": [
+      "mapfile",
+      "read",
+      "type",
+      "getopts"
+    ],
+    "answer": 3,
+    "explanation": "getopts walks options and sets the option variables.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0421",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which variable provides the argument supplied for an option parsed by getopts?",
+    "options": [
+      "OPTARG",
+      "REPLY",
+      "OPTIND",
+      "BASH_ARGV"
+    ],
+    "answer": 0,
+    "explanation": "OPTARG holds the option's argument where applicable.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0422",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin can read lines from stdin directly into an indexed array?",
+    "options": [
+      "getopts",
+      "mapfile",
+      "readlink",
+      "declare -r"
+    ],
+    "answer": 1,
+    "explanation": "mapfile reads records into array elements.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0423",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash declare option creates an associative array?",
+    "options": [
+      "-n",
+      "-a",
+      "-A",
+      "-i"
+    ],
+    "answer": 2,
+    "explanation": "Uppercase -A declares a string-keyed array.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0424",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash declaration restricts a variable's lifetime to a function scope?",
+    "options": [
+      "export",
+      "local",
+      "alias",
+      "readonly -p"
+    ],
+    "answer": 1,
+    "explanation": "local defines a function-scoped variable.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0425",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin returns from a function without exiting the main shell?",
+    "options": [
+      "exit",
+      "exec",
+      "return",
+      "logout"
+    ],
+    "answer": 2,
+    "explanation": "return ends the current function or sourced script.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0426",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash builtin executes a file in the current shell context?",
+    "options": [
+      "source",
+      "env",
+      "command -p",
+      "exec"
+    ],
+    "answer": 0,
+    "explanation": "source reads and executes the file in this shell.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0427",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash case terminator ends the selected clause without fall-through?",
+    "options": [
+      ";;",
+      "||",
+      ";;&",
+      ";&"
+    ],
+    "answer": 0,
+    "explanation": "Double semicolon ends processing of the case statement.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0428",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash loop runs its body while its test command succeeds?",
+    "options": [
+      "select",
+      "until",
+      "while",
+      "case"
+    ],
+    "answer": 2,
+    "explanation": "while repeats when the command list returns zero.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0429",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash loop runs its body until its test command succeeds?",
+    "options": [
+      "for",
+      "while",
+      "select",
+      "until"
+    ],
+    "answer": 3,
+    "explanation": "until repeats while the test fails.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0430",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin skips the rest of the current loop iteration?",
+    "options": [
+      "break",
+      "continue",
+      "wait",
+      "return"
+    ],
+    "answer": 1,
+    "explanation": "continue advances to the next cycle of the loop.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0431",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin leaves the current loop entirely?",
+    "options": [
+      "continue",
+      "yield",
+      "break",
+      "shift"
+    ],
+    "answer": 2,
+    "explanation": "break exits the selected loop.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0432",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "Which Bash array holds each stage's exit status from the most recent foreground pipeline?",
+    "options": [
+      "BASH_ARGV",
+      "BASH_REMATCH",
+      "PIPESTATUS",
+      "SHELLOPTS"
+    ],
+    "answer": 2,
+    "explanation": "PIPESTATUS holds the individual stage statuses.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0433",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "What happens with Bash redirections 2>&1 >out in that order?",
+    "options": [
+      "Stderr keeps the original stdout destination",
+      "Both streams are discarded",
+      "Stdout keeps the original destination",
+      "Both streams go to out"
+    ],
+    "answer": 0,
+    "explanation": "The descriptor copy takes effect before stdout is redirected.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0434",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "Which syntax duplicates stderr onto the current stdout destination?",
+    "options": [
+      "1>&2",
+      "2<&1",
+      "2>&1",
+      "2>1"
+    ],
+    "answer": 2,
+    "explanation": "It duplicates descriptor 1 as descriptor 2.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0435",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash redirection closes file descriptor 3 for output?",
+    "options": [
+      "3>&-",
+      "3<&0",
+      "3>file",
+      "3>&1"
+    ],
+    "answer": 0,
+    "explanation": "A dash as duplication target closes the descriptor.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0436",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "What does Bash process substitution <(command) provide as an argument?",
+    "options": [
+      "A readable path connected to the command's output",
+      "The exit status as a filename",
+      "The captured text as words",
+      "An array of output lines"
+    ],
+    "answer": 0,
+    "explanation": "Process substitution names a stream endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0437",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "Which Bash builtin replaces the current shell with a program when given a command?",
+    "options": [
+      "source",
+      "eval",
+      "exec",
+      "wait"
+    ],
+    "answer": 2,
+    "explanation": "exec overlays the process image rather than forking a child.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0438",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "Which Bash trap label can register cleanup when the shell exits?",
+    "options": [
+      "DONE",
+      "EXIT",
+      "READY",
+      "START"
+    ],
+    "answer": 1,
+    "explanation": "The EXIT pseudo-signal runs the handler on shell exit.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0439",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "advanced",
+    "prompt": "Which Bash builtin waits for a named asynchronous process or job and returns its status?",
+    "options": [
+      "wait",
+      "fg",
+      "jobs",
+      "kill"
+    ],
+    "answer": 0,
+    "explanation": "wait collects the child's completion status.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0440",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which Bash jobs option lists only job process IDs?",
+    "options": [
+      "-r",
+      "-l",
+      "-s",
+      "-p"
+    ],
+    "answer": 3,
+    "explanation": "-p prints the job process group leader PID.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0441",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which job-control command resumes a stopped Bash job in the background?",
+    "options": [
+      "wait",
+      "bg",
+      "disown",
+      "fg"
+    ],
+    "answer": 1,
+    "explanation": "bg continues the job without taking over the foreground.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0442",
+    "revision": 1,
+    "category": "Bash & Shell",
+    "difficulty": "foundational",
+    "prompt": "Which job-control command moves a Bash job to the foreground?",
+    "options": [
+      "fg",
+      "trap",
+      "bg",
+      "jobs"
+    ],
+    "answer": 0,
+    "explanation": "fg restores a job as the foreground process group.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  }
+]

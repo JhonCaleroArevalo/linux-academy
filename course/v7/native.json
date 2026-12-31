@@ -1,0 +1,677 @@
+{
+  "version": 1,
+  "collections": {
+    "shell-terminal": {
+      "area": "share",
+      "collection": "onboarding",
+      "team": "Platform Operations",
+      "context": "keeps handover records for the incoming site operator"
+    },
+    "shell-streams": {
+      "area": "log",
+      "collection": "deployments",
+      "team": "Release Operations",
+      "context": "reviews deployment and worker events before handing over a release"
+    },
+    "log-filtering": {
+      "area": "log",
+      "collection": "gateway",
+      "team": "Gateway Operations",
+      "context": "reviews edge events to establish the scope of a service incident"
+    },
+    "find": {
+      "area": "config",
+      "collection": "fleet",
+      "team": "Configuration Management",
+      "context": "inventories fleet settings before a maintenance window"
+    },
+    "xargs": {
+      "area": "srv",
+      "collection": "batch-intake",
+      "team": "Logistics",
+      "context": "reconciles file batches received from regional sites"
+    },
+    "text-fields": {
+      "area": "state",
+      "collection": "reporting",
+      "team": "Reporting",
+      "context": "normalizes field-based exports for downstream reports"
+    },
+    "text-counts": {
+      "area": "log",
+      "collection": "telemetry",
+      "team": "Monitoring",
+      "context": "summarizes service events for the operations queue"
+    },
+    "grep-investigation": {
+      "area": "log",
+      "collection": "event-review",
+      "team": "Incident Response",
+      "context": "screens operational events for the incident record"
+    },
+    "shell-discovery": {
+      "area": "app",
+      "collection": "platform-toolkit",
+      "team": "Platform Operations",
+      "context": "checks which utilities are available for an operator runbook"
+    },
+    "manual-navigation": {
+      "area": "share",
+      "collection": "runbooks",
+      "team": "Platform Operations",
+      "context": "checks command contracts before handing over a runbook"
+    },
+    "file-metadata": {
+      "area": "srv",
+      "collection": "asset-inventory",
+      "team": "Inventory",
+      "context": "checks file metadata and directory structure before reconciling an export"
+    },
+    "file-mutations": {
+      "area": "config",
+      "collection": "edge-rollout",
+      "team": "Release Operations",
+      "context": "prepares a candidate edge configuration for a maintenance window"
+    },
+    "file-inspection": {
+      "area": "log",
+      "collection": "job-history",
+      "team": "Monitoring",
+      "context": "reviews completed and recent job events"
+    },
+    "text-awk": {
+      "area": "state",
+      "collection": "operations-ledger",
+      "team": "Reporting",
+      "context": "reduces operational data to a reproducible report"
+    },
+    "text-sed": {
+      "area": "log",
+      "collection": "event-normalization",
+      "team": "Monitoring",
+      "context": "cleans up captured events before forwarding them to Reporting"
+    },
+    "text-comparison": {
+      "area": "state",
+      "collection": "change-inventory",
+      "team": "Release Operations",
+      "context": "compares inventories from two service deployments"
+    },
+    "text-joins": {
+      "area": "state",
+      "collection": "ownership-index",
+      "team": "Inventory",
+      "context": "reconciles service records with their owners"
+    },
+    "file-content-encoding": {
+      "area": "srv",
+      "collection": "interchange",
+      "team": "Logistics",
+      "context": "prepares data exports for systems that rely on exact encodings and record boundaries"
+    },
+    "shell-pipeline-status": {
+      "area": "app",
+      "collection": "pipeline-probes",
+      "team": "Monitoring",
+      "context": "checks the failure behavior of pipeline probes before publishing a status"
+    },
+    "find-advanced": {
+      "area": "config",
+      "collection": "scheduled-jobs",
+      "team": "Configuration Management",
+      "context": "checks which job settings belong in the next configuration review"
+    },
+    "shell-script-input": {
+      "area": "app",
+      "collection": "batch-tools",
+      "team": "Logistics",
+      "context": "checks argument and input handling before automating a batch job"
+    },
+    "script-interface": {
+      "area": "app",
+      "collection": "service-tools",
+      "team": "Platform Operations",
+      "context": "tests an automation interface before scheduling it"
+    },
+    "identity-permissions": {
+      "area": "state",
+      "collection": "access-inventory",
+      "team": "Identity Operations",
+      "context": "reviews account and file access attributes for an audit"
+    },
+    "process-lifecycle": {
+      "area": "app",
+      "collection": "worker-probes",
+      "team": "Platform Operations",
+      "context": "checks process behavior using disposable workers"
+    },
+    "process-observability": {
+      "area": "log",
+      "collection": "worker-traces",
+      "team": "Monitoring",
+      "context": "gathers evidence about a short-lived worker"
+    },
+    "system-observation": {
+      "area": "share",
+      "collection": "host-runbooks",
+      "team": "Platform Operations",
+      "context": "checks observations used in the local-host runbook"
+    },
+    "linux-system-views": {
+      "area": "share",
+      "collection": "linux-views",
+      "team": "Infrastructure",
+      "context": "checks how the local kernel presents system information"
+    },
+    "storage-usage": {
+      "area": "state",
+      "collection": "storage-inventory",
+      "team": "Storage Operations",
+      "context": "uses capacity records while investigating file allocation"
+    },
+    "archive-restore": {
+      "area": "srv",
+      "collection": "restore-jobs",
+      "team": "Backup Operations",
+      "context": "validates archive contents and recovery behavior"
+    },
+    "debian-package-query": {
+      "area": "state",
+      "collection": "package-audit",
+      "team": "Release Operations",
+      "context": "checks package metadata before accepting a candidate installation"
+    },
+    "service-evidence": {
+      "area": "config",
+      "collection": "collector-rollout",
+      "team": "Monitoring",
+      "context": "reviews collector configuration together with startup evidence"
+    },
+    "network-observation": {
+      "area": "share",
+      "collection": "network-runbook",
+      "team": "Network Operations",
+      "context": "checks local interface and route observations"
+    },
+    "network-http": {
+      "area": "app",
+      "collection": "http-probes",
+      "team": "Gateway Operations",
+      "context": "tests the response of a disposable local HTTP fixture"
+    },
+    "tls-diagnostics": {
+      "area": "config",
+      "collection": "gateway-certificates",
+      "team": "Gateway Operations",
+      "context": "correlates the client endpoint with public certificate evidence"
+    },
+    "defensive-file-integrity": {
+      "area": "config",
+      "collection": "integrity-baselines",
+      "team": "Configuration Management",
+      "context": "checks copied files against a recorded integrity baseline"
+    },
+    "vim-config": {
+      "area": "config",
+      "collection": "editor-staging",
+      "team": "Configuration Management",
+      "context": "prepares a maintenance edit for peer review"
+    },
+    "diagnostic-evidence": {
+      "area": "srv",
+      "collection": "incident-bundles",
+      "team": "Incident Response",
+      "context": "correlates preserved evidence to explain an operational failure"
+    },
+    "archive-formats": {
+      "area": "srv",
+      "collection": "archive-library",
+      "team": "Backup Operations",
+      "context": "checks archive formats before selecting a recovery procedure"
+    },
+    "unit-verification": {
+      "area": "config",
+      "collection": "unit-candidates",
+      "team": "Release Operations",
+      "context": "assesses inert service candidates before a deployment review"
+    },
+    "inventory-kernel": {
+      "area": "share",
+      "collection": "local-network-notes",
+      "team": "Network Operations",
+      "context": "cross-checks information reported by the local kernel"
+    },
+    "dns-private": {
+      "area": "app",
+      "collection": "resolver-probes",
+      "team": "Network Operations",
+      "context": "tests a DNS client against a disposable local fixture"
+    },
+    "script-repeatable": {
+      "area": "app",
+      "collection": "recovery-tools",
+      "team": "Backup Operations",
+      "context": "checks that a recovery helper behaves consistently on repeat runs"
+    },
+    "package-offline": {
+      "area": "state",
+      "collection": "package-snapshot",
+      "team": "Release Operations",
+      "context": "reconciles required packages with an offline package database"
+    },
+    "kernel-runtime": {
+      "area": "share",
+      "collection": "cpu-runbook",
+      "team": "Infrastructure",
+      "context": "checks topology and affinity on the current host"
+    },
+    "telemetry-correlation": {
+      "area": "log",
+      "collection": "service-telemetry",
+      "team": "Monitoring",
+      "context": "correlates independently recorded telemetry streams"
+    },
+    "ssh-public-inventory": {
+      "area": "config",
+      "collection": "public-key-inventory",
+      "team": "Identity Operations",
+      "context": "audits public key inventory against the approved roster"
+    },
+    "shell-navigation-practice": {
+      "area": "app",
+      "collection": "operator-toolkit",
+      "team": "Platform Operations",
+      "context": "checks how Bash resolves commands in an operator environment"
+    },
+    "manual-search": {
+      "area": "share",
+      "collection": "manual-index",
+      "team": "Platform Operations",
+      "context": "verifies local manual and pager behavior for a runbook"
+    },
+    "pattern-workbench": {
+      "area": "log",
+      "collection": "pattern-review",
+      "team": "Incident Response",
+      "context": "screens events against the review criteria for a case"
+    },
+    "file-tree-predicates": {
+      "area": "srv",
+      "collection": "incoming-trees",
+      "team": "Inventory",
+      "context": "checks which unnamed or irregular deliveries belong in the inventory"
+    },
+    "records-projection": {
+      "area": "state",
+      "collection": "record-projection",
+      "team": "Reporting",
+      "context": "produces consistent extracts from operational records"
+    },
+    "tabular-reconciliation": {
+      "area": "state",
+      "collection": "reconciliation",
+      "team": "Accounting",
+      "context": "compares tabular records across exports"
+    },
+    "byte-records": {
+      "area": "srv",
+      "collection": "byte-inspection",
+      "team": "Logistics",
+      "context": "checks record boundaries and byte counts before loading a delivery"
+    },
+    "storage-scratch": {
+      "area": "state",
+      "collection": "storage-checks",
+      "team": "Storage Operations",
+      "context": "verifies file and inode behavior in disposable work"
+    },
+    "shell-job-practice": {
+      "area": "app",
+      "collection": "job-control",
+      "team": "Platform Operations",
+      "context": "checks how disposable workers behave under shell job control"
+    },
+    "bash-input-contracts": {
+      "area": "app",
+      "collection": "script-contracts",
+      "team": "Platform Operations",
+      "context": "checks boundary conditions for shell automation"
+    },
+    "config-service-audit": {
+      "area": "config",
+      "collection": "service-candidates",
+      "team": "Configuration Management",
+      "context": "reviews offline service candidates ahead of change control"
+    },
+    "compressed-artifacts": {
+      "area": "srv",
+      "collection": "compressed-evidence",
+      "team": "Backup Operations",
+      "context": "checks that selected records survive compression and recovery"
+    },
+    "local-system-views": {
+      "area": "share",
+      "collection": "host-evidence",
+      "team": "Infrastructure",
+      "context": "collects read-only observations for the local host inventory"
+    },
+    "udp-tcp-local": {
+      "area": "app",
+      "collection": "loopback-probes",
+      "team": "Network Operations",
+      "context": "checks service behavior using disposable loopback counterparts"
+    },
+    "local-platform-observations": {
+      "area": "share",
+      "collection": "platform-observations",
+      "team": "Infrastructure",
+      "context": "compares independent observations about the local platform"
+    },
+    "service-metrics": {
+      "area": "log",
+      "collection": "service-metrics",
+      "team": "Monitoring",
+      "context": "investigates how service events affect an operational metric"
+    },
+    "batch-incident-ledger": {
+      "area": "state",
+      "collection": "incident-ledger",
+      "team": "Incident Response",
+      "context": "reconciles incident records across batch exports"
+    },
+    "safe-filename-processing": {
+      "area": "srv",
+      "collection": "filename-intake",
+      "team": "Logistics",
+      "context": "reviews incoming deliveries whose filesystem names must be preserved"
+    },
+    "release-accounts-metadata": {
+      "area": "state",
+      "collection": "release-snapshots",
+      "team": "Release Operations",
+      "context": "checks offline package and account snapshots before handover"
+    },
+    "editor-composition": {
+      "area": "config",
+      "collection": "draft-changes",
+      "team": "Configuration Management",
+      "context": "prepares configuration drafts while preserving unrelated settings"
+    },
+    "operational-script-assembly": {
+      "area": "app",
+      "collection": "automation-checks",
+      "team": "Platform Operations",
+      "context": "tests safeguards before adopting a shell procedure"
+    },
+    "operations-capstones": {
+      "area": "srv",
+      "collection": "operations-cases",
+      "team": "Operations",
+      "context": "collects evidence needed to make a change or recovery decision"
+    },
+    "records-pipeline-review": {
+      "area": "state",
+      "collection": "reporting-reviews",
+      "team": "Reporting",
+      "context": "checks a record-processing result before publishing it"
+    }
+  },
+  "activities": {
+    "site-record": {
+      "location": [
+        "share",
+        "onboarding",
+        "site-handover"
+      ],
+      "scope": "Site handover folder: `/usr/local/share/linux-academy-lab/onboarding/site-handover`.",
+      "context": "The incoming Platform Operations operator needs to record the site identity before taking over the shift.",
+      "objective": "Recover the site identity record.",
+      "known": [
+        "It is the only hidden regular file in the site handover folder."
+      ],
+      "requirements": [
+        "Preserve the exact bytes, including the final newline."
+      ]
+    },
+    "quoted-path": {
+      "location": [
+        "srv",
+        "shift-handover",
+        "duty-desk"
+      ],
+      "scope": "Look in the Logistics shift-handover collection under `/srv`.",
+      "context": "Logistics needs a verbatim copy of a duty note for the next on-call operator.",
+      "objective": "Find the duty note and save an exact copy.",
+      "known": [
+        "The note is a regular file whose basename contains a space."
+      ],
+      "requirements": [
+        "Preserve the exact bytes and filename boundaries."
+      ]
+    },
+    "current-config": {
+      "location": [
+        "config",
+        "warehouse",
+        "production"
+      ],
+      "scope": "Look for Warehouse material under `/etc` and `/opt`.",
+      "context": "Warehouse Operations needs the configuration referenced by the active deployment link for its handover. A retired snapshot still carries a link with the same name.",
+      "objective": "Recover an exact copy of the file referenced by the active Warehouse configuration link.",
+      "known": [
+        "The link is named `current`.",
+        "The application references the link whose target basename is `service-v2.conf`."
+      ],
+      "requirements": [
+        "Save a regular file with the exact target bytes.",
+        "Preserve the original link and both configuration files."
+      ]
+    },
+    "deployment-handover": {
+      "context": "The release coordinator needs one attachment combining the Platform Operations site record, Logistics duty note and live Warehouse configuration snapshot.",
+      "objective": "Assemble the three original records into one handover attachment.",
+      "known": [
+        "Use the hidden site identity record, the duty note with a space in its basename and the file referenced by the active Warehouse configuration link."
+      ],
+      "requirements": [
+        "Keep that source order and preserve the exact bytes.",
+        "Add no headings or separators."
+      ]
+    },
+    "stream-separation": {
+      "location": [
+        "app",
+        "release-tools",
+        "status-monitor"
+      ]
+    },
+    "directory-stack-order": {
+      "location": [
+        "srv",
+        "fleet-inventory",
+        "regional-racks"
+      ]
+    },
+    "review-ls-dir-operand": {
+      "objective": "Report the absolute pathnames of the `cache` and `runbook` directories.",
+      "requirements": [
+        "Print one directory per line in the stated order."
+      ]
+    },
+    "operations-capstones-policy-error": {
+      "location": [
+        "config",
+        "worker-rollout",
+        "unit-repair"
+      ],
+      "context": "The Warehouse worker candidate lists an obsolete executable and has been returned to Operations for repair.",
+      "objective": "Correct the candidate\u2019s `ExecStart` directive using the replacement recorded in `paths.txt`.",
+      "known": [
+        "`worker.service` is the original candidate.",
+        "The destination starts as a working copy of that candidate."
+      ],
+      "requirements": [
+        "Keep all other settings unchanged.",
+        "Verify the complete candidate offline."
+      ],
+      "seed": "worker.service"
+    },
+    "service-evidence-startup": {
+      "location": [
+        "config",
+        "collector-rollout",
+        "startup-review"
+      ],
+      "context": "Monitoring\u2019s Collector failed before its process started. Release Operations recorded which executable was installed for that rollout.",
+      "objective": "Determine which executable failed at launch and which installed path provides the same executable name.",
+      "scope": "The Collector rollout evidence is split across configuration, startup logs and the release inventory.",
+      "known": [
+        "`collector.service` is the preserved unit candidate under `/etc`.",
+        "`start.log` is the Collector startup log under `/var/log`.",
+        "`installed-paths.txt` is the rollout inventory under `/var/lib`."
+      ],
+      "requirements": [
+        "Write the failing executable path on line 1 and the installed path on line 2.",
+        "Leave the original evidence untouched."
+      ]
+    },
+    "telemetry-correlation-latency": {
+      "location": [
+        "log",
+        "relay-telemetry",
+        "ingress-alert"
+      ],
+      "context": "Monitoring needs to route follow-up across multiple teams after a queue latency alert. The relay log identifies workers. Inventory records their owners.",
+      "objective": "Count qualifying Ingress timeouts by owner during the alert window.",
+      "scope": "The relay telemetry export and worker ownership roster were filed separately.",
+      "known": [
+        "`telemetry.tsv` is under `/var/log`. `teams.tsv` is under `/var/lib`. Both files have headers.",
+        "Window: seconds `900` through `1350`, inclusive.",
+        "Queue: `ingress`. Status: `TIMEOUT`. Minimum latency: `250 ms`."
+      ],
+      "requirements": [
+        "Write one `owner count` row per owner with matching records.",
+        "Sort by descending count and use ascending C-locale owner order to break ties."
+      ]
+    },
+    "service-metrics-status-classes": {
+      "location": [
+        "log",
+        "service-metrics",
+        "gateway-rollup"
+      ]
+    },
+    "file-tree-predicates-max-depth": {
+      "location": [
+        "srv",
+        "incoming-trees",
+        "regional-intake"
+      ]
+    },
+    "safe-filename-processing-count": {
+      "location": [
+        "srv",
+        "filename-intake",
+        "shift-delivery"
+      ]
+    },
+    "pattern-workbench-bre-repeat": {
+      "location": [
+        "log",
+        "pattern-review",
+        "production-events"
+      ]
+    }
+  },
+  "related": {
+    "current-config": [
+      {
+        "location": [
+          "app",
+          "warehouse",
+          "retired"
+        ],
+        "fixtures": {
+          "service-v1.conf": "listen=127.0.0.1\nport=9060\n"
+        },
+        "links": {
+          "current": "service-v1.conf"
+        }
+      }
+    ],
+    "service-evidence-startup": [
+      {
+        "location": [
+          "log",
+          "collector-rollout",
+          "startup-review"
+        ],
+        "files_from_case": [
+          "start.log"
+        ]
+      },
+      {
+        "location": [
+          "state",
+          "collector-rollout",
+          "startup-review"
+        ],
+        "files_from_case": [
+          "installed-paths.txt"
+        ]
+      }
+    ],
+    "telemetry-correlation-latency": [
+      {
+        "location": [
+          "state",
+          "relay-telemetry",
+          "ingress-alert"
+        ],
+        "files_from_case": [
+          "teams.tsv"
+        ]
+      }
+    ]
+  },
+  "shared": {
+    "service-metrics-error-by-zone": "service-metrics-status-classes",
+    "service-metrics-sum-bytes": "service-metrics-status-classes",
+    "service-metrics-peak": "service-metrics-status-classes",
+    "service-metrics-minimum": "service-metrics-status-classes",
+    "service-metrics-slow-band": "service-metrics-status-classes",
+    "service-metrics-ratios": "service-metrics-status-classes",
+    "service-metrics-zero-byte": "service-metrics-status-classes",
+    "service-metrics-paired-count": "service-metrics-status-classes",
+    "service-metrics-top-errors": "service-metrics-status-classes",
+    "service-metrics-window-mean": "service-metrics-status-classes",
+    "service-metrics-lower-medians": "service-metrics-status-classes",
+    "file-tree-predicates-nested-directories": "file-tree-predicates-max-depth",
+    "file-tree-predicates-empty-hidden": "file-tree-predicates-max-depth",
+    "file-tree-predicates-multiple-suffixes": "file-tree-predicates-max-depth",
+    "file-tree-predicates-prune-subtree": "file-tree-predicates-max-depth",
+    "file-tree-predicates-space-names": "file-tree-predicates-max-depth",
+    "file-tree-predicates-byte-range": "file-tree-predicates-max-depth",
+    "file-tree-predicates-basename-only": "file-tree-predicates-max-depth",
+    "file-tree-predicates-inverted-match": "file-tree-predicates-max-depth",
+    "file-tree-predicates-path-rule": "file-tree-predicates-max-depth",
+    "file-tree-predicates-read-records": "file-tree-predicates-max-depth",
+    "file-tree-predicates-annex": "file-tree-predicates-max-depth",
+    "safe-filename-processing-bytes": "safe-filename-processing-count",
+    "safe-filename-processing-first": "safe-filename-processing-count",
+    "safe-filename-processing-last": "safe-filename-processing-count",
+    "safe-filename-processing-spaces": "safe-filename-processing-count",
+    "safe-filename-processing-safety-empty": "safe-filename-processing-count",
+    "safe-filename-processing-first-byte": "safe-filename-processing-count",
+    "safe-filename-processing-safe-basenames": "safe-filename-processing-count",
+    "pattern-workbench-ere-fields": "pattern-workbench-bre-repeat",
+    "pattern-workbench-no-prefix": "pattern-workbench-bre-repeat",
+    "pattern-workbench-retry-count": "pattern-workbench-bre-repeat",
+    "pattern-workbench-field-offset": "pattern-workbench-bre-repeat",
+    "pattern-workbench-first-only": "pattern-workbench-bre-repeat",
+    "pattern-workbench-whole-line": "pattern-workbench-bre-repeat",
+    "pattern-workbench-context": "pattern-workbench-bre-repeat",
+    "pattern-workbench-word-extract": "pattern-workbench-bre-repeat",
+    "pattern-workbench-number-class": "pattern-workbench-bre-repeat"
+  }
+}

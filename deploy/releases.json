@@ -1,0 +1,10 @@
+{
+  "application_version": "1.2.0",
+  "debian_version": "1:1.2.0-1",
+  "catalog_version": "1:1.2.0-1",
+  "career_core_minimum": "1:1.2.0~rc4-1",
+  "catalog_additions": [
+    "system-administration"
+  ],
+  "source_date_epoch": 1798675200
+}

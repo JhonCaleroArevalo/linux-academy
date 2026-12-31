@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "RF-0015",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv4 network contains 192.0.2.77/27?",
+    "options": [
+      "192.0.2.32/27",
+      "192.0.2.0/27",
+      "192.0.2.96/27",
+      "192.0.2.64/27"
+    ],
+    "answer": 3,
+    "explanation": "A /27 leaves five host bits. The block containing 77 starts at 64 and ends at 95.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1"
+    ]
+  },
+  {
+    "id": "RF-0016",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Two Linux policy routing rules match a packet. Rule priorities are 100 and 200. Which is evaluated first?",
+    "options": [
+      "Priority 100",
+      "Priority 200",
+      "The last installed rule",
+      "The rule whose table has more routes"
+    ],
+    "answer": 0,
+    "explanation": "Linux traverses the routing policy database from lower numeric priority values to higher ones.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0038",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "A Linux route table has matching routes for 10.0.0.0/8 and 10.4.0.0/16. Which is more specific for 10.4.2.9?",
+    "options": [
+      "10.0.0.0/8",
+      "10.4.0.0/16",
+      "Both have equal specificity",
+      "Neither matches"
+    ],
+    "answer": 1,
+    "explanation": "A /16 fixes more leading bits than a /8. Both routes cover the address, and the /16 is more specific.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html#section-5.1"
+    ]
+  },
+  {
+    "id": "RF-0053",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "Which iproute2 command reports the resolved route for a destination address?",
+    "options": [
+      "ip neigh show ADDRESS",
+      "ip addr show ADDRESS",
+      "ip link show ADDRESS",
+      "ip route get ADDRESS"
+    ],
+    "answer": 3,
+    "explanation": "ip route get asks the kernel to resolve a route to that destination, using current routing policy.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0719",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "Which command displays IPv4 routes from the ordinary main table?",
+    "options": [
+      "ip -4 addr show",
+      "ip -4 route show",
+      "ip -4 rule show",
+      "ip -4 neigh show"
+    ],
+    "answer": 1,
+    "explanation": "ip route show lists entries from the selected routing table.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0720",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "Which word marks the route that matches every destination when no narrower entry wins?",
+    "options": [
+      "metric",
+      "scope",
+      "default",
+      "local"
+    ],
+    "answer": 2,
+    "explanation": "default represents a zero-length destination prefix.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0721",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "Which route keyword gives the next-hop gateway address?",
+    "options": [
+      "via",
+      "proto",
+      "src",
+      "dev"
+    ],
+    "answer": 0,
+    "explanation": "via identifies the gateway for forwarding.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0722",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "Which route keyword identifies the outgoing interface?",
+    "options": [
+      "table",
+      "metric",
+      "dev",
+      "src"
+    ],
+    "answer": 2,
+    "explanation": "dev names the outgoing device.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0723",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which keyword specifies the preferred source address associated with a Linux route?",
+    "options": [
+      "via",
+      "realm",
+      "src",
+      "from"
+    ],
+    "answer": 2,
+    "explanation": "src provides a preferred source for locally generated traffic.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0724",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "What does metric generally rank among alternatives with the same prefix in the same table?",
+    "options": [
+      "Number of bits in the destination mask",
+      "Route's age in seconds",
+      "Preference, with lower values favored",
+      "Number of configured local addresses"
+    ],
+    "answer": 2,
+    "explanation": "Lower metrics have preference among otherwise comparable routes.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0725",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which route scope represents a directly connected destination?",
+    "options": [
+      "global",
+      "nowhere",
+      "host",
+      "link"
+    ],
+    "answer": 3,
+    "explanation": "Link scope identifies destinations reachable on the attached link.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0726",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which route scope is limited to destinations on the current host?",
+    "options": [
+      "host",
+      "site",
+      "link",
+      "global"
+    ],
+    "answer": 0,
+    "explanation": "Host scope is local to the machine.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0727",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which route protocol name describes routes installed automatically by the kernel?",
+    "options": [
+      "boot",
+      "kernel",
+      "redirect",
+      "static"
+    ],
+    "answer": 1,
+    "explanation": "proto kernel labels automatic kernel-originated entries.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0728",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which Linux routing table normally includes interface addresses and broadcast records?",
+    "options": [
+      "default",
+      "unspec",
+      "main",
+      "local"
+    ],
+    "answer": 3,
+    "explanation": "The kernel maintains local and broadcast routes in the local table.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0729",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which built-in table number normally identifies main?",
+    "options": [
+      "0",
+      "254",
+      "255",
+      "253"
+    ],
+    "answer": 1,
+    "explanation": "The main table's numeric identifier is 254.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0730",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which command explicitly displays routes in every known table?",
+    "options": [
+      "ip rule show all",
+      "ip route list type all",
+      "ip route show table all",
+      "ip route show scope all"
+    ],
+    "answer": 2,
+    "explanation": "table all selects the complete table view.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0731",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "What does the lookup field of a policy routing rule choose?",
+    "options": [
+      "An ARP cache timeout",
+      "A DNS resolver",
+      "A TCP port filter only",
+      "A routing table"
+    ],
+    "answer": 3,
+    "explanation": "The rule action consults the named table.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0732",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which selector matches a packet's firewall mark in a Linux routing rule?",
+    "options": [
+      "iif",
+      "tos",
+      "uidrange",
+      "fwmark"
+    ],
+    "answer": 3,
+    "explanation": "fwmark matches packet metadata set by the forwarding or filtering policy.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0733",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which routing policy selector matches an incoming interface?",
+    "options": [
+      "iif",
+      "oif",
+      "via",
+      "dev"
+    ],
+    "answer": 0,
+    "explanation": "iif identifies the input interface argument.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0734",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which policy routing selector matches the source prefix?",
+    "options": [
+      "from",
+      "proto",
+      "to",
+      "via"
+    ],
+    "answer": 0,
+    "explanation": "from checks the packet's source address against the prefix.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0735",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which policy rule selector can match a locally originating user's range of IDs?",
+    "options": [
+      "suppress_prefixlength",
+      "realms",
+      "uidrange",
+      "priority"
+    ],
+    "answer": 2,
+    "explanation": "uidrange matches source process identity where applicable.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0736",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does suppress_prefixlength 0 suppress in a selected rule's lookup result?",
+    "options": [
+      "All host routes",
+      "All DNS search domains",
+      "A default route",
+      "All interface addresses"
+    ],
+    "answer": 2,
+    "explanation": "Routes whose prefix length is zero or less are suppressed.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-rule.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0737",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does a throw route do in a policy routing table?",
+    "options": [
+      "Silently drops every packet without consulting policy",
+      "Converts the destination into a broadcast",
+      "Forces a bounce to default gateway",
+      "Ends the current table lookup as if no matching route were found"
+    ],
+    "answer": 3,
+    "explanation": "A throw route lets later policy processing continue.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0738",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does a blackhole route do to matching traffic?",
+    "options": [
+      "Multicasts it to all interfaces",
+      "Redirects it to DNS",
+      "Silently discards it",
+      "Delivers it to local sockets"
+    ],
+    "answer": 2,
+    "explanation": "Blackhole routes discard matching packets without an ICMP error to senders.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0739",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which route type returns an administratively prohibited indication?",
+    "options": [
+      "prohibit",
+      "broadcast",
+      "local",
+      "unicast"
+    ],
+    "answer": 0,
+    "explanation": "A prohibit route rejects forwarding with an administrative error.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0740",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which route type represents a destination assigned to this host?",
+    "options": [
+      "blackhole",
+      "prohibit",
+      "throw",
+      "local"
+    ],
+    "answer": 3,
+    "explanation": "A local route delivers the packets to the host itself.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0741",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which route type forwards to exactly one destination using normal next-hop selection?",
+    "options": [
+      "throw",
+      "unicast",
+      "unreachable",
+      "broadcast"
+    ],
+    "answer": 1,
+    "explanation": "Unicast is the ordinary forwarding type.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0742",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which route attribute can suggest the maximum TCP segment size advertised for destinations on that route?",
+    "options": [
+      "window",
+      "advmss",
+      "mtu",
+      "cwnd"
+    ],
+    "answer": 1,
+    "explanation": "advmss influences the MSS announced to peers.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0743",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which route next-hop option tells Linux to treat a gateway as directly attached despite prefix checks?",
+    "options": [
+      "nameserver",
+      "onlink",
+      "noarp",
+      "linkdown"
+    ],
+    "answer": 1,
+    "explanation": "onlink overrides the usual reachability inference for the gateway.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0744",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "In multipath routing, which next-hop field influences an endpoint's relative share?",
+    "options": [
+      "weight",
+      "realm",
+      "mtu",
+      "scope"
+    ],
+    "answer": 0,
+    "explanation": "Weight assigns relative importance among next hops.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0745",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which ip route get input can model a packet with a specified source address?",
+    "options": [
+      "from ADDRESS",
+      "weight ADDRESS",
+      "table ADDRESS",
+      "dev ADDRESS"
+    ],
+    "answer": 0,
+    "explanation": "from supplies the candidate source for policy and route resolution.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0746",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which ip route get input models a packet arriving on a given interface?",
+    "options": [
+      "oif NAME",
+      "iif NAME",
+      "via NAME",
+      "src NAME"
+    ],
+    "answer": 1,
+    "explanation": "iif supplies an input interface for lookup.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0747",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does the fibmatch flag request from ip route get?",
+    "options": [
+      "All runtime sockets on the interface",
+      "The matched FIB entry instead of only resolved destination output",
+      "The bridge forwarding database",
+      "An immediate packet transmission"
+    ],
+    "answer": 1,
+    "explanation": "fibmatch exposes the route selected from the forwarding information base.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-route.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0748",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which command reports route changes as kernel events arrive?",
+    "options": [
+      "ip route save",
+      "ip route get",
+      "ip rule show",
+      "ip monitor route"
+    ],
+    "answer": 3,
+    "explanation": "ip monitor subscribes to netlink updates.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-monitor.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0749",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which Linux sysctl controls IPv4 forwarding between interfaces globally?",
+    "options": [
+      "net.ipv4.ip_forward",
+      "net.ipv4.tcp_syncookies",
+      "net.ipv4.ip_default_ttl",
+      "net.ipv4.ip_local_port_range"
+    ],
+    "answer": 0,
+    "explanation": "ip_forward enables routing through the host.",
+    "references": [
+      "https://docs.kernel.org/networking/ip-sysctl.html"
+    ]
+  },
+  {
+    "id": "RF-0750",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does strict IPv4 reverse-path filtering expect from the route back to a source?",
+    "options": [
+      "The gateway responds to DNS",
+      "The best reverse path uses the incoming interface",
+      "Every route has the same metric",
+      "The source is a directly connected link-local address"
+    ],
+    "answer": 1,
+    "explanation": "Strict mode checks whether the incoming interface is the best reverse path.",
+    "references": [
+      "https://docs.kernel.org/networking/ip-sysctl.html"
+    ]
+  },
+  {
+    "id": "RF-0751",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does loose IPv4 reverse-path filtering require?",
+    "options": [
+      "All IPv4 forwarding must be disabled",
+      "The source must be 127.0.0.1",
+      "The best path must use the input port",
+      "That the source is reachable through some interface"
+    ],
+    "answer": 3,
+    "explanation": "Loose mode checks reachability without requiring symmetry.",
+    "references": [
+      "https://docs.kernel.org/networking/ip-sysctl.html"
+    ]
+  },
+  {
+    "id": "RF-0752",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does accepting IPv6 Router Advertisements normally provide for routing?",
+    "options": [
+      "A new MAC address",
+      "A local Unix socket path",
+      "A list of TCP socket owners",
+      "Router and prefix configuration information"
+    ],
+    "answer": 3,
+    "explanation": "Router Advertisements convey default-router and prefix data.",
+    "references": [
+      "https://docs.kernel.org/networking/ip-sysctl.html"
+    ]
+  },
+  {
+    "id": "RF-0753",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "In CIDR notation, what does the number following the slash mean?",
+    "options": [
+      "The number of routers on the path",
+      "The number of available hosts",
+      "The number of leading network-prefix bits",
+      "The address's routing metric"
+    ],
+    "answer": 2,
+    "explanation": "Slash length defines how many leading bits form the prefix.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html"
+    ]
+  },
+  {
+    "id": "RF-0754",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "How many bits are in an IPv4 address?",
+    "options": [
+      "32",
+      "128",
+      "64",
+      "24"
+    ],
+    "answer": 0,
+    "explanation": "IPv4 addresses contain four octets.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc791.html"
+    ]
+  },
+  {
+    "id": "RF-0755",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "In an IPv6 address, how many bits does one hexadecimal hextet represent?",
+    "options": [
+      "16",
+      "4",
+      "8",
+      "32"
+    ],
+    "answer": 0,
+    "explanation": "Each of the eight full groups contains four hexadecimal digits, with four bits per digit.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4291.html"
+    ]
+  },
+  {
+    "id": "RF-0756",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "Which dotted mask represents an IPv4 /24?",
+    "options": [
+      "255.255.255.0",
+      "255.255.255.128",
+      "255.255.0.0",
+      "255.0.0.0"
+    ],
+    "answer": 0,
+    "explanation": "A /24 fixes the first three octets.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html"
+    ]
+  },
+  {
+    "id": "RF-0757",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "Which prefix length represents one specific IPv4 address?",
+    "options": [
+      "/0",
+      "/32",
+      "/24",
+      "/31"
+    ],
+    "answer": 1,
+    "explanation": "A /32 fixes all 32 IPv4 bits.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html"
+    ]
+  },
+  {
+    "id": "RF-0758",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "foundational",
+    "prompt": "For an IPv6 /64, which portion of the address describes the network prefix?",
+    "options": [
+      "The last 64 bits",
+      "Only the first eight bits",
+      "The first 64 bits",
+      "The entire 128-bit address"
+    ],
+    "answer": 2,
+    "explanation": "CIDR notation counts from the most significant bits, so the first half is the prefix.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4291.html"
+    ]
+  },
+  {
+    "id": "RF-0759",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "How many total addresses are in an IPv4 /28 block?",
+    "options": [
+      "8",
+      "32",
+      "14",
+      "16"
+    ],
+    "answer": 3,
+    "explanation": "Four host bits give sixteen combinations.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html"
+    ]
+  },
+  {
+    "id": "RF-0760",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which dotted mask represents IPv4 /26?",
+    "options": [
+      "255.255.255.240",
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.224"
+    ],
+    "answer": 2,
+    "explanation": "The last octet begins with two one bits, giving 192.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html"
+    ]
+  },
+  {
+    "id": "RF-0761",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "In IPv4 routing, what special use does RFC 3021 define for a /31?",
+    "options": [
+      "An IPv6 transition prefix",
+      "Two addresses on a point-to-point link",
+      "A large broadcast LAN",
+      "An automatically assigned loopback range"
+    ],
+    "answer": 1,
+    "explanation": "A point-to-point /31 can use both endpoints without a directed broadcast address.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3021.html"
+    ]
+  },
+  {
+    "id": "RF-0762",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "In a conventional 192.0.2.0/24 broadcast subnet, which address is its directed broadcast?",
+    "options": [
+      "192.0.2.254",
+      "192.0.2.0",
+      "192.0.2.255",
+      "192.0.2.1"
+    ],
+    "answer": 2,
+    "explanation": "A directed broadcast sets all host bits to one.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html"
+    ]
+  },
+  {
+    "id": "RF-0763",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which aggregate exactly covers 192.0.2.0/25 and 192.0.2.128/25 together?",
+    "options": [
+      "192.0.2.128/26",
+      "192.0.0.0/16",
+      "192.0.2.0/23",
+      "192.0.2.0/24"
+    ],
+    "answer": 3,
+    "explanation": "The two contiguous aligned halves form exactly one /24.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4632.html"
+    ]
+  },
+  {
+    "id": "RF-0764",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv4 block belongs to RFC 1918 private address space?",
+    "options": [
+      "192.0.2.0/24",
+      "100.64.0.0/10",
+      "172.16.0.0/12",
+      "172.0.0.0/8"
+    ],
+    "answer": 2,
+    "explanation": "The private 172 block runs from 172.16 through 172.31.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1918.html"
+    ]
+  },
+  {
+    "id": "RF-0765",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which of these addresses is outside the RFC 1918 private IPv4 ranges?",
+    "options": [
+      "172.31.4.1",
+      "192.168.2.5",
+      "10.20.30.40",
+      "192.0.2.20"
+    ],
+    "answer": 3,
+    "explanation": "192.0.2.0/24 is reserved for documentation, outside RFC 1918.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1918.html"
+    ]
+  },
+  {
+    "id": "RF-0766",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv4 range is used for link-local autoconfiguration?",
+    "options": [
+      "224.0.0.0/4",
+      "127.0.0.0/8",
+      "169.254.0.0/16",
+      "192.168.0.0/16"
+    ],
+    "answer": 2,
+    "explanation": "IPv4 link-local addresses use 169.254/16.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3927.html"
+    ]
+  },
+  {
+    "id": "RF-0767",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv4 prefix is Shared Address Space for provider carrier-grade NAT?",
+    "options": [
+      "192.0.2.0/24",
+      "10.0.0.0/8",
+      "169.254.0.0/16",
+      "100.64.0.0/10"
+    ],
+    "answer": 3,
+    "explanation": "RFC 6598 reserves 100.64/10 for shared provider space.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc6598.html"
+    ]
+  },
+  {
+    "id": "RF-0768",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv4 range is reserved for documentation examples?",
+    "options": [
+      "169.254.0.0/16",
+      "100.64.0.0/10",
+      "10.0.0.0/8",
+      "203.0.113.0/24"
+    ],
+    "answer": 3,
+    "explanation": "203.0.113/24 is TEST-NET-3.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc5737.html"
+    ]
+  },
+  {
+    "id": "RF-0769",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv6 prefix is reserved for documentation examples?",
+    "options": [
+      "fe80::/10",
+      "fc00::/7",
+      "ff00::/8",
+      "2001:db8::/32"
+    ],
+    "answer": 3,
+    "explanation": "Documentation addresses use 2001:db8::/32.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc3849.html"
+    ]
+  },
+  {
+    "id": "RF-0770",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv6 block contains Unique Local Addresses?",
+    "options": [
+      "2001:db8::/32",
+      "ff00::/8",
+      "fc00::/7",
+      "fe80::/10"
+    ],
+    "answer": 2,
+    "explanation": "fc00::/7 is the ULA block.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4193.html"
+    ]
+  },
+  {
+    "id": "RF-0771",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv6 notation compresses a consecutive run of all-zero hextets?",
+    "options": [
+      "//",
+      "**",
+      "::",
+      ".."
+    ],
+    "answer": 2,
+    "explanation": "A double colon represents omitted consecutive zero groups.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4291.html"
+    ]
+  },
+  {
+    "id": "RF-0772",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "For canonical IPv6 rendering with equally long zero runs, which run should :: compress?",
+    "options": [
+      "The run after the first nonzero hextet",
+      "The last run",
+      "Every run",
+      "The first run"
+    ],
+    "answer": 3,
+    "explanation": "RFC 5952 selects the leftmost of equal longest runs.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc5952.html"
+    ]
+  },
+  {
+    "id": "RF-0773",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Which IPv6 prefix matches every IPv6 destination?",
+    "options": [
+      "::/0",
+      "fe80::/10",
+      "ff00::/8",
+      "::1/128"
+    ],
+    "answer": 0,
+    "explanation": "With zero prefix bits every address matches.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4291.html"
+    ]
+  },
+  {
+    "id": "RF-0774",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "What does IPv6 anycast normally deliver a packet to?",
+    "options": [
+      "Every member of a group",
+      "A random TCP process on the source host",
+      "One member of a group, chosen by routing",
+      "Every host on the link"
+    ],
+    "answer": 2,
+    "explanation": "Anycast uses shared destination addressing and route selection to reach one member.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4291.html"
+    ]
+  },
+  {
+    "id": "RF-0775",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "Why can an IPv6 link-local destination need an explicit interface zone?",
+    "options": [
+      "It requires a DNS search suffix",
+      "Its first 64 bits are always a gateway",
+      "The same address can occur on separate local links",
+      "The zone indicates TCP protocol"
+    ],
+    "answer": 2,
+    "explanation": "A zone identifies the intended scope instance.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4007.html"
+    ]
+  },
+  {
+    "id": "RF-0776",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "What does SLAAC provide to IPv6 hosts?",
+    "options": [
+      "Stateless address autoconfiguration",
+      "Static DNS signing keys",
+      "TCP retransmission timers",
+      "A Linux interface group ID"
+    ],
+    "answer": 0,
+    "explanation": "Hosts form addresses using local information and advertised prefixes.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4862.html"
+    ]
+  },
+  {
+    "id": "RF-0777",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which advertised field determines how long an IPv6 router can remain a default-router candidate?",
+    "options": [
+      "Router Lifetime",
+      "Reachable Time",
+      "Hop Limit field of the packet",
+      "Prefix Length"
+    ],
+    "answer": 0,
+    "explanation": "Router Lifetime controls default-router validity.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4861.html"
+    ]
+  },
+  {
+    "id": "RF-0778",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "In an IPv6 Prefix Information option, which flag marks a prefix as on-link?",
+    "options": [
+      "M",
+      "O",
+      "A",
+      "L"
+    ],
+    "answer": 3,
+    "explanation": "The L flag signals that the prefix can be used for on-link determination.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4861.html"
+    ]
+  },
+  {
+    "id": "RF-0779",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which IPv6 advertised prefix flag allows autonomous address configuration?",
+    "options": [
+      "M",
+      "A",
+      "R",
+      "L"
+    ],
+    "answer": 1,
+    "explanation": "The autonomous flag determines SLAAC use of the prefix.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4862.html"
+    ]
+  },
+  {
+    "id": "RF-0780",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "What IPv6 header field is decreased by each forwarding node?",
+    "options": [
+      "Hop Limit",
+      "Next Header",
+      "Traffic Class",
+      "Flow Label"
+    ],
+    "answer": 0,
+    "explanation": "Each forwarding node decrements Hop Limit.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8200.html"
+    ]
+  },
+  {
+    "id": "RF-0781",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "What error is normally returned when an IPv4 router drops a packet because its TTL expires in transit?",
+    "options": [
+      "DHCPNAK",
+      "ICMP Echo Reply",
+      "ICMP Time Exceeded",
+      "TCP connection reset"
+    ],
+    "answer": 2,
+    "explanation": "Routers report an expired transit TTL with Time Exceeded.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1812.html"
+    ]
+  },
+  {
+    "id": "RF-0782",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which IPv4 flag prevents a router from fragmenting an oversized packet?",
+    "options": [
+      "RST",
+      "ACK",
+      "MF",
+      "DF"
+    ],
+    "answer": 3,
+    "explanation": "With Don't Fragment set, an oversized packet is dropped and may trigger an ICMP need-fragmentation response.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc1191.html"
+    ]
+  },
+  {
+    "id": "RF-0783",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Who fragments an oversized IPv6 packet when fragmentation is used?",
+    "options": [
+      "Any router below the required MTU",
+      "The receiving application",
+      "The original sender",
+      "The first router"
+    ],
+    "answer": 2,
+    "explanation": "IPv6 forwarding routers do not fragment packets.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8200.html"
+    ]
+  },
+  {
+    "id": "RF-0784",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which ICMPv6 message conveys a smaller path MTU to a sender?",
+    "options": [
+      "Echo Reply",
+      "Packet Too Big",
+      "Neighbor Advertisement",
+      "Router Solicitation"
+    ],
+    "answer": 1,
+    "explanation": "Packet Too Big carries the relevant MTU hint.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8201.html"
+    ]
+  },
+  {
+    "id": "RF-0785",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What is the minimum link MTU required by IPv6 without link-layer fragmentation?",
+    "options": [
+      "1500 bytes",
+      "576 bytes",
+      "65535 bytes",
+      "1280 bytes"
+    ],
+    "answer": 3,
+    "explanation": "IPv6 requires a link to convey at least 1280-byte packets.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8200.html"
+    ]
+  },
+  {
+    "id": "RF-0786",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which IPv6 field identifies the following extension or transport header?",
+    "options": [
+      "Flow Label",
+      "Hop Limit",
+      "Next Header",
+      "Version"
+    ],
+    "answer": 2,
+    "explanation": "Next Header identifies the next protocol element.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8200.html"
+    ]
+  },
+  {
+    "id": "RF-0787",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Where does IPv6 place fragmentation metadata when a sender fragments a packet?",
+    "options": [
+      "In a Fragment extension header",
+      "In the fixed IPv6 Flow Label",
+      "In the destination address",
+      "In the TCP window field"
+    ],
+    "answer": 0,
+    "explanation": "A distinct extension header carries fragment identification and offsets.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8200.html"
+    ]
+  },
+  {
+    "id": "RF-0788",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Why can relying on IP fragmentation reduce delivery reliability?",
+    "options": [
+      "Routers discard every unfragmented packet",
+      "Fragments always become multicast",
+      "Losing one fragment prevents reassembly of the whole packet",
+      "Each fragment requires a different source port"
+    ],
+    "answer": 2,
+    "explanation": "All fragments are needed to reconstruct the original datagram.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc8900.html"
+    ]
+  },
+  {
+    "id": "RF-0789",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does the BGP AS_PATH attribute primarily record?",
+    "options": [
+      "Per-hop Ethernet MTUs",
+      "Autonomous systems on the advertised path",
+      "Addresses of DNS servers",
+      "Names of local Linux interfaces"
+    ],
+    "answer": 1,
+    "explanation": "BGP carries autonomous system sequence information for policy and loop detection.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4271.html"
+    ]
+  },
+  {
+    "id": "RF-0790",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which BGP attribute identifies the next-hop IP address for advertised destinations?",
+    "options": [
+      "ATOMIC_AGGREGATE",
+      "NEXT_HOP",
+      "ORIGIN",
+      "LOCAL_PREF"
+    ],
+    "answer": 1,
+    "explanation": "NEXT_HOP indicates the router to use to reach the destinations.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4271.html"
+    ]
+  },
+  {
+    "id": "RF-0791",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which TCP port does ordinary BGP use for sessions?",
+    "options": [
+      "161",
+      "179",
+      "123",
+      "53"
+    ],
+    "answer": 1,
+    "explanation": "BGP speakers establish sessions via TCP port 179.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc4271.html"
+    ]
+  },
+  {
+    "id": "RF-0792",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does OSPF use as its topology model?",
+    "options": [
+      "A shared ARP file",
+      "A link-state database",
+      "A sequence of MAC address labels",
+      "A DNS forward zone"
+    ],
+    "answer": 1,
+    "explanation": "Routers exchange link state and compute shortest paths.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2328.html"
+    ]
+  },
+  {
+    "id": "RF-0793",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which OSPF area is the backbone?",
+    "options": [
+      "Area 1",
+      "The area with the highest metric",
+      "Area 0",
+      "Area 255"
+    ],
+    "answer": 2,
+    "explanation": "Area 0 is the backbone for inter-area exchange.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2328.html"
+    ]
+  },
+  {
+    "id": "RF-0794",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which OSPF packet type discovers and maintains neighbor relationships?",
+    "options": [
+      "Database Description",
+      "Link State Acknowledgment",
+      "Hello",
+      "Link State Update"
+    ],
+    "answer": 2,
+    "explanation": "Hello messages maintain adjacencies and discover neighbors.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2328.html"
+    ]
+  },
+  {
+    "id": "RF-0795",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What metric does RIPv2 use to compare paths?",
+    "options": [
+      "Hop count",
+      "Interface clock speed",
+      "Available bandwidth",
+      "DNS round-trip time"
+    ],
+    "answer": 0,
+    "explanation": "RIP scores routes by hops.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2453.html"
+    ]
+  },
+  {
+    "id": "RF-0796",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "intermediate",
+    "prompt": "What RIP metric denotes an unreachable route?",
+    "options": [
+      "16",
+      "1",
+      "0",
+      "15"
+    ],
+    "answer": 0,
+    "explanation": "RIP represents infinity with hop count 16.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2453.html"
+    ]
+  },
+  {
+    "id": "RF-0797",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What is BFD used for in routing infrastructure?",
+    "options": [
+      "Allocating DNS records",
+      "Rewriting TCP sequence numbers",
+      "Rapid forwarding-path failure detection",
+      "Booting kernel modules"
+    ],
+    "answer": 2,
+    "explanation": "BFD helps adjacent systems detect loss of bidirectional forwarding.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc5880.html"
+    ]
+  },
+  {
+    "id": "RF-0798",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Does a BFD session by itself advertise network prefixes?",
+    "options": [
+      "No, BFD reports reachability state",
+      "Yes, but only for IPv6",
+      "Yes, it distributes full BGP tables",
+      "Only when there are duplicate IPs"
+    ],
+    "answer": 0,
+    "explanation": "Routing protocols can consume BFD state, while BFD does not exchange prefixes.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc5880.html"
+    ]
+  },
+  {
+    "id": "RF-0799",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does VRRP provide for hosts on a LAN?",
+    "options": [
+      "A redundant virtual default router",
+      "End-to-end VPN encryption",
+      "A protocol to redistribute filesystem blocks",
+      "A redundant DNS root zone"
+    ],
+    "answer": 0,
+    "explanation": "Multiple routers cooperate to provide a virtual gateway address.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9568.html"
+    ]
+  },
+  {
+    "id": "RF-0800",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "In VRRP, what does a priority of 255 signal for a virtual router?",
+    "options": [
+      "The router has relinquished the role",
+      "The router owns the protected IP address",
+      "The election is disabled forever",
+      "It is a default value for backups"
+    ],
+    "answer": 1,
+    "explanation": "Priority 255 is reserved for the address owner.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc9568.html"
+    ]
+  },
+  {
+    "id": "RF-0801",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What is the purpose of ECMP?",
+    "options": [
+      "Treat all destination masks as identical",
+      "Replace every route with a default",
+      "Pin all routing traffic to one router",
+      "Use multiple routes of equal cost"
+    ],
+    "answer": 3,
+    "explanation": "Equal-cost multipath provides several comparable forwarding choices.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2992.html"
+    ]
+  },
+  {
+    "id": "RF-0802",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Why is per-flow hashing often used for ECMP?",
+    "options": [
+      "To reduce packet reordering within a flow",
+      "To require a DNS query before forwarding",
+      "To reduce MTU on every hop",
+      "To avoid IPv4 address allocation"
+    ],
+    "answer": 0,
+    "explanation": "Keeping a flow on one path helps preserve packet ordering.",
+    "references": [
+      "https://www.rfc-editor.org/rfc/rfc2992.html"
+    ]
+  },
+  {
+    "id": "RF-0803",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "What does a Linux VRF device provide?",
+    "options": [
+      "A separate MAC address database only",
+      "A second kernel installation",
+      "A user authentication realm",
+      "A separate layer-three routing domain tied to a table"
+    ],
+    "answer": 3,
+    "explanation": "VRF groups interfaces and sockets into an independent layer-three lookup domain.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-vrf.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0804",
+    "revision": 1,
+    "category": "Routing & Subnetting",
+    "difficulty": "advanced",
+    "prompt": "Which ip vrf command starts a process associated with a named VRF?",
+    "options": [
+      "ip vrf exec",
+      "ip vrf show",
+      "ip vrf identify",
+      "ip vrf pids"
+    ],
+    "answer": 0,
+    "explanation": "exec applies the selected VRF context to the process.",
+    "references": [
+      "https://manpages.debian.org/trixie/iproute2/ip-vrf.8.en.html"
+    ]
+  }
+]

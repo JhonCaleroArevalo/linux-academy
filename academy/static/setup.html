@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Welcome · Linux Academy</title>
+  <link rel="stylesheet" href="/assets/icons.css">
+  <link rel="stylesheet" href="/assets/academy.css?v=26">
+  <script defer src="/assets/setup.js"></script>
+</head>
+<body class="login setup">
+  <main class="login-panel">
+    <div class="login-brand">
+      <span class="login-mark" aria-hidden="true"><img src="/assets/tux.png" alt="" width="76" height="90"></span>
+      <h1>Linux <b>Academy</b></h1>
+      <p class="muted">Create your account to begin your Linux training.</p>
+    </div>
+    <form action="/setup" method="post" id="setup-form">
+      <label for="display-name">Display name</label>
+      <div class="login-field"><input id="display-name" name="display_name" autocomplete="name" required maxlength="64" autofocus></div>
+      <label for="username">Username</label>
+      <div class="login-field"><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="32" pattern="[a-z][a-z0-9_\-]{2,31}" aria-describedby="setup-username-help"></div>
+      <small id="setup-username-help" class="muted">3 to 32 lowercase letters, digits, hyphens or underscores. Start with a letter.</small>
+      <label for="password">Password</label>
+      <div class="login-field"><input id="password" name="password" type="password" autocomplete="new-password" required minlength="15" maxlength="128" aria-describedby="setup-password-help"></div>
+      <small id="setup-password-help" class="muted">Use at least 15 characters.</small>
+      <label for="confirm-password">Confirm password</label>
+      <div class="login-field"><input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" required minlength="15" maxlength="128"></div>
+      <p id="setup-feedback" class="notice" role="status" hidden></p>
+      <button class="primary" type="submit" disabled>Create account</button>
+    </form>
+  </main>
+</body>
+</html>

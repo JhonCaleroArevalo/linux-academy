@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "RF-0011",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which field does ps -o ppid= display for a selected Linux process?",
+    "options": [
+      "The parent PID",
+      "The process group ID",
+      "The session ID",
+      "The real user ID"
+    ],
+    "answer": 0,
+    "explanation": "ppid selects the parent’s process ID. The empty heading after = omits the column title.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0012",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which signal cannot be caught, blocked, or ignored on Linux?",
+    "options": [
+      "SIGTERM",
+      "SIGHUP",
+      "SIGINT",
+      "SIGKILL"
+    ],
+    "answer": 3,
+    "explanation": "Linux reserves SIGKILL for unconditional termination. A process cannot install a handler, mask it, or ignore it.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0036",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "What is a Linux zombie process waiting for before its process table entry can normally be removed?",
+    "options": [
+      "Its parent to collect its exit status",
+      "A scheduler timeslice",
+      "Its next signal handler",
+      "Its next filesystem write"
+    ],
+    "answer": 0,
+    "explanation": "A zombie has already exited. The parent or reaper normally removes the remaining entry by collecting the child's termination status.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/waitpid.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0051",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "A running Linux process changes its nice value from 0 to 10 under ordinary scheduling. How does its scheduling preference change?",
+    "options": [
+      "It becomes less favored",
+      "It becomes more favored",
+      "It becomes real-time",
+      "Its process group changes"
+    ],
+    "answer": 0,
+    "explanation": "A larger nice value lowers the scheduling weight of a normal process. It remains in its existing scheduling policy.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/sched.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0499",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps flag selects processes by explicit process ID?",
+    "options": [
+      "-C",
+      "-u",
+      "-t",
+      "-p"
+    ],
+    "answer": 3,
+    "explanation": "-p selects the PID list.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0500",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps option selects all processes using standard syntax?",
+    "options": [
+      "-e",
+      "-o",
+      "-p",
+      "-t"
+    ],
+    "answer": 0,
+    "explanation": "-e selects every process visible to ps.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0501",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps column reports the process ID?",
+    "options": [
+      "PID",
+      "TTY",
+      "UID",
+      "SID"
+    ],
+    "answer": 0,
+    "explanation": "PID identifies the process.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0502",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps column represents the controlling terminal?",
+    "options": [
+      "PPID",
+      "TIME",
+      "TTY",
+      "RSS"
+    ],
+    "answer": 2,
+    "explanation": "TTY identifies the terminal where applicable.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0503",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps column shows the process's cumulative CPU time?",
+    "options": [
+      "START",
+      "NI",
+      "TIME",
+      "ELAPSED"
+    ],
+    "answer": 2,
+    "explanation": "TIME is consumed CPU time rather than time since startup.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0504",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps option supports a caller-defined list of output fields?",
+    "options": [
+      "-o",
+      "-p",
+      "-C",
+      "-N"
+    ],
+    "answer": 0,
+    "explanation": "-o selects and formats columns.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0505",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps field reports time elapsed since a process started in whole seconds?",
+    "options": [
+      "etimes",
+      "time",
+      "cputimes",
+      "start"
+    ],
+    "answer": 0,
+    "explanation": "etimes is age in seconds.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0506",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps field names the executable command without its full argument list?",
+    "options": [
+      "comm",
+      "env",
+      "args",
+      "etimes"
+    ],
+    "answer": 0,
+    "explanation": "comm is the process command name.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0507",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps field exposes a process's command line with its arguments where available?",
+    "options": [
+      "comm",
+      "args",
+      "ni",
+      "stat"
+    ],
+    "answer": 1,
+    "explanation": "args shows the command line and operands.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0508",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which ps status letter identifies a stopped process under job control?",
+    "options": [
+      "R",
+      "T",
+      "S",
+      "Z"
+    ],
+    "answer": 1,
+    "explanation": "T is stopped by job control.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0509",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which ps status letter denotes uninterruptible sleep?",
+    "options": [
+      "R",
+      "T",
+      "D",
+      "S"
+    ],
+    "answer": 2,
+    "explanation": "D typically indicates an uninterruptible wait.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0510",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which ps status letter denotes runnable or running?",
+    "options": [
+      "R",
+      "S",
+      "I",
+      "T"
+    ],
+    "answer": 0,
+    "explanation": "R includes executing and runnable tasks.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0511",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which ps option sorts output by specified fields?",
+    "options": [
+      "--context",
+      "--cumulative",
+      "--forest",
+      "--sort"
+    ],
+    "answer": 3,
+    "explanation": "--sort orders results by one or more selected keys.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0512",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "What display does ps --forest add?",
+    "options": [
+      "The loaded module hierarchy",
+      "An open socket tree",
+      "A full environment dump",
+      "A process hierarchy tree"
+    ],
+    "answer": 3,
+    "explanation": "Forest formatting shows parent-child structure in output.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/ps.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0513",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which command prints process IDs matching a pattern without sending a signal?",
+    "options": [
+      "pkill",
+      "killall",
+      "renice",
+      "pgrep"
+    ],
+    "answer": 3,
+    "explanation": "pgrep selects and lists matching processes.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/pgrep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0514",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which pgrep flag requires an exact match rather than a substring pattern match?",
+    "options": [
+      "-a",
+      "-n",
+      "-x",
+      "-v"
+    ],
+    "answer": 2,
+    "explanation": "-x requires matching the entire selected name or command line.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/pgrep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0515",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which pgrep option matches against the full command line instead of the short process name?",
+    "options": [
+      "-f",
+      "-l",
+      "-c",
+      "-u"
+    ],
+    "answer": 0,
+    "explanation": "-f uses the argument string.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/pgrep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0516",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which pgrep option limits selection to children of given parent PIDs?",
+    "options": [
+      "-s",
+      "-P",
+      "-g",
+      "-p"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase -P matches parent PID.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/pgrep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0517",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which pgrep option selects only the newest matching process?",
+    "options": [
+      "-n",
+      "-o",
+      "-l",
+      "-v"
+    ],
+    "answer": 0,
+    "explanation": "-n selects the newest match.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/pgrep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0518",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "What is the usual purpose of top?",
+    "options": [
+      "Display a continuously refreshed process and system summary",
+      "Compare two binary files",
+      "Start a shutdown timer",
+      "Set a process's working directory"
+    ],
+    "answer": 0,
+    "explanation": "top is an interactive view of system and process activity.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/top.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0519",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which top option enables batch output suitable for capturing to a file?",
+    "options": [
+      "-n",
+      "-d",
+      "-b",
+      "-p"
+    ],
+    "answer": 2,
+    "explanation": "Batch mode avoids the interactive terminal display.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/top.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0520",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which top option sets the maximum number of iterations?",
+    "options": [
+      "-d",
+      "-p",
+      "-H",
+      "-n"
+    ],
+    "answer": 3,
+    "explanation": "-n bounds the number of display snapshots.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/top.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0521",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which option displays individual threads in top?",
+    "options": [
+      "-p",
+      "-b",
+      "-s",
+      "-H"
+    ],
+    "answer": 3,
+    "explanation": "Thread mode reports tasks individually instead of aggregating processes.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/top.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0522",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "What unit scaling does free -h request?",
+    "options": [
+      "Kibibytes only",
+      "Raw bytes only",
+      "CPU ticks",
+      "Human-readable units"
+    ],
+    "answer": 3,
+    "explanation": "-h scales sizes to compact readable units.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/free.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0523",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "When vmstat samples at a delay, what interval normally underlies its first report?",
+    "options": [
+      "Averages since boot",
+      "Only the last one second",
+      "Since the last filesystem mount",
+      "Since the latest terminal login"
+    ],
+    "answer": 0,
+    "explanation": "Later reports use their sampling intervals.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/vmstat.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0524",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which vmstat column shows processes awaiting CPU time?",
+    "options": [
+      "si",
+      "bo",
+      "r",
+      "b"
+    ],
+    "answer": 2,
+    "explanation": "r counts runnable processes.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/vmstat.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0525",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which vmstat fields show memory swapped in and out per second?",
+    "options": [
+      "us and sy",
+      "in and cs",
+      "bi and bo",
+      "si and so"
+    ],
+    "answer": 3,
+    "explanation": "The two swap columns report paging transfer rates.",
+    "references": [
+      "https://manpages.debian.org/trixie/procps/vmstat.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0526",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which command starts a new program with adjusted niceness?",
+    "options": [
+      "taskset",
+      "ionice",
+      "nice",
+      "renice"
+    ],
+    "answer": 2,
+    "explanation": "nice adjusts the initial scheduling priority of its child.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/nice.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0527",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which command changes the nice value of an existing process?",
+    "options": [
+      "setsid",
+      "renice",
+      "nice",
+      "nohup"
+    ],
+    "answer": 1,
+    "explanation": "renice operates on existing process or user selections.",
+    "references": [
+      "https://manpages.debian.org/trixie/bsdutils/renice.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0528",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which utility displays or changes a process's CPU affinity?",
+    "options": [
+      "prlimit",
+      "renice",
+      "chrt -m",
+      "taskset"
+    ],
+    "answer": 3,
+    "explanation": "CPU affinity restricts which logical CPUs may run the task.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/taskset.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0529",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which taskset option targets a process that is already running?",
+    "options": [
+      "-V",
+      "-p",
+      "-a",
+      "-c"
+    ],
+    "answer": 1,
+    "explanation": "-p works with an existing PID.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/taskset.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0530",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "Which utility displays or changes process I/O scheduling class and priority?",
+    "options": [
+      "nice",
+      "taskset",
+      "ionice",
+      "chrt"
+    ],
+    "answer": 2,
+    "explanation": "ionice selects I/O priority settings where supported.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/ionice.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0531",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "Which tool can report a process's real-time scheduling policy and priority?",
+    "options": [
+      "chrt",
+      "renice",
+      "taskset",
+      "ionice"
+    ],
+    "answer": 0,
+    "explanation": "chrt works with scheduler policy and real-time priority.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/chrt.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0532",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which tool can report resource limits for a named PID?",
+    "options": [
+      "lslocks",
+      "prlimit",
+      "pidof",
+      "ps"
+    ],
+    "answer": 1,
+    "explanation": "prlimit queries or modifies the selected process limits.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/prlimit.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0533",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin displays or sets resource limits for the shell and its children?",
+    "options": [
+      "setpriv",
+      "umask",
+      "ulimit",
+      "jobs"
+    ],
+    "answer": 2,
+    "explanation": "ulimit works with process resource limits.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0534",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which Bash ulimit option refers to the open-file limit?",
+    "options": [
+      "-u",
+      "-n",
+      "-s",
+      "-t"
+    ],
+    "answer": 1,
+    "explanation": "-n selects the open descriptor bound.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0535",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which signal is the usual default request for graceful termination with kill?",
+    "options": [
+      "SIGTERM",
+      "SIGSTOP",
+      "SIGCONT",
+      "SIGKILL"
+    ],
+    "answer": 0,
+    "explanation": "kill sends SIGTERM by default, which a process may handle.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0536",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which signal resumes a process that was stopped?",
+    "options": [
+      "SIGPIPE",
+      "SIGCONT",
+      "SIGHUP",
+      "SIGTSTP"
+    ],
+    "answer": 1,
+    "explanation": "SIGCONT continues a suspended process.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0537",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which signal ordinarily results from pressing Ctrl+C in a terminal with default settings?",
+    "options": [
+      "SIGTERM",
+      "SIGCONT",
+      "SIGINT",
+      "SIGCHLD"
+    ],
+    "answer": 2,
+    "explanation": "The terminal driver sends SIGINT to its foreground process group.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0538",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which signal typically results from writing to a pipe that has no readers?",
+    "options": [
+      "SIGUSR1",
+      "SIGPIPE",
+      "SIGALRM",
+      "SIGTTIN"
+    ],
+    "answer": 1,
+    "explanation": "The writer receives SIGPIPE unless handling changes the behavior.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0539",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which signal normally notifies a parent that a child changed state?",
+    "options": [
+      "SIGTERM",
+      "SIGINT",
+      "SIGCHLD",
+      "SIGUSR2"
+    ],
+    "answer": 2,
+    "explanation": "Child transitions may notify the parent through SIGCHLD.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0540",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which signal stops a Linux process without allowing it to install a handler for that signal?",
+    "options": [
+      "SIGTERM",
+      "SIGTSTP",
+      "SIGSTOP",
+      "SIGINT"
+    ],
+    "answer": 2,
+    "explanation": "SIGSTOP cannot be caught, blocked or ignored.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/signal.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0541",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "What does signal number zero test when passed to kill for a positive PID?",
+    "options": [
+      "Whether it belongs to PID namespace zero",
+      "Whether the target has zero open files",
+      "Whether the target exists and signaling is permitted",
+      "Whether the process is stopped"
+    ],
+    "answer": 2,
+    "explanation": "Signal zero performs existence and permission checks without delivery.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/kill.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0542",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which signal does nohup arrange for the command to ignore?",
+    "options": [
+      "SIGTERM",
+      "SIGINT",
+      "SIGHUP",
+      "SIGSTOP"
+    ],
+    "answer": 2,
+    "explanation": "Ignoring hangup lets the command survive typical terminal disconnection.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/nohup.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0543",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which utility runs a program in a new session?",
+    "options": [
+      "nice",
+      "timeout",
+      "setsid",
+      "chrt"
+    ],
+    "answer": 2,
+    "explanation": "setsid creates a new session for the program.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/setsid.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0544",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "What does setsid create when its caller is eligible?",
+    "options": [
+      "An extra controlling terminal",
+      "A new user namespace",
+      "A new session and a new process group",
+      "A new filesystem root"
+    ],
+    "answer": 2,
+    "explanation": "The caller becomes session and process-group leader.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/setsid.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0545",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "What does fork return in the newly created child?",
+    "options": [
+      "An open descriptor",
+      "Zero",
+      "Its own PID",
+      "Its parent's PID"
+    ],
+    "answer": 1,
+    "explanation": "The parent receives the child's PID and the child receives zero.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/fork.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0546",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "What happens to the process ID across a successful execve?",
+    "options": [
+      "It becomes the parent PID",
+      "It doubles",
+      "It is replaced with the executable's inode",
+      "It is retained"
+    ],
+    "answer": 3,
+    "explanation": "execve replaces the process image within the same process.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/execve.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0547",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "What does WNOHANG request from waitpid?",
+    "options": [
+      "Wait for all system processes",
+      "Ignore normal child termination",
+      "Stop the selected child immediately",
+      "Return without blocking if no selected child changed state"
+    ],
+    "answer": 3,
+    "explanation": "WNOHANG allows a nonblocking child-state check.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/waitpid.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0548",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "What does a process group primarily let the terminal and shell address together?",
+    "options": [
+      "Every process with the same UID",
+      "All threads on one CPU",
+      "Every process in the whole system",
+      "A related foreground or background job"
+    ],
+    "answer": 3,
+    "explanation": "Shell job control uses process groups for related commands.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/setpgid.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0549",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "Which special process normally becomes the parent of an orphan without a nearer subreaper?",
+    "options": [
+      "Its original group leader",
+      "The init process in the applicable PID namespace",
+      "The most idle process",
+      "Its most recently created child"
+    ],
+    "answer": 1,
+    "explanation": "The namespace reaper adopts orphans, unless a subreaper takes them first.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/getpid.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0550",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "Which Bash builtin removes a job from the shell's job table?",
+    "options": [
+      "fg",
+      "disown",
+      "wait",
+      "jobs"
+    ],
+    "answer": 1,
+    "explanation": "disown removes job tracking by default.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0551",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "intermediate",
+    "prompt": "What does %1 usually refer to in a Bash job-control command?",
+    "options": [
+      "User ID 1",
+      "Descriptor 1",
+      "Job number 1",
+      "PID 1"
+    ],
+    "answer": 2,
+    "explanation": "A percent-prefixed number specifies a shell job number.",
+    "references": [
+      "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0552",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "foundational",
+    "prompt": "Which flock option fails promptly if the lock is unavailable?",
+    "options": [
+      "-s",
+      "-u",
+      "-x",
+      "-n"
+    ],
+    "answer": 3,
+    "explanation": "Nonblocking mode returns immediately when locking cannot proceed.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/flock.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0553",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "Which flock mode allows multiple cooperating readers to hold a shared lock?",
+    "options": [
+      "LOCK_UN",
+      "LOCK_EX",
+      "LOCK_SH",
+      "LOCK_NB"
+    ],
+    "answer": 2,
+    "explanation": "Shared locks can coexist; an exclusive lock excludes them.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/flock.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0554",
+    "revision": 1,
+    "category": "Process Management",
+    "difficulty": "advanced",
+    "prompt": "Which lsof selector limits the listing to a specified process ID?",
+    "options": [
+      "-t",
+      "-u",
+      "-p",
+      "-i"
+    ],
+    "answer": 2,
+    "explanation": "-p selects files associated with the named process.",
+    "references": [
+      "https://manpages.debian.org/trixie/lsof/lsof.8.en.html"
+    ]
+  }
+]

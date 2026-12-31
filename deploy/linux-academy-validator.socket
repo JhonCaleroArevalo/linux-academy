@@ -1,0 +1,13 @@
+[Unit]
+Description=Linux Academy validator socket
+Requires=srv-academy.mount
+After=srv-academy.mount
+
+[Socket]
+ListenStream=/run/linux-academy-validator.sock
+SocketUser=academy-web
+SocketGroup=academy-web
+SocketMode=0600
+Accept=yes
+MaxConnections=2
+RemoveOnStop=yes

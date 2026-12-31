@@ -1,0 +1,1837 @@
+{
+  "quoted-path": {
+    "finding": "The original reference assumed the exact pathname despite a discovery objective. Quoted operands and the filename search are now taught explicitly.",
+    "removed": "The reference no longer starts by opening a known incoming filename.",
+    "change": "Added a discovery walkthrough and a transferable quoting exercise.",
+    "status": "VERIFIED",
+    "approval": "Recursive name matching distinguishes the one regular filename with a literal space. The new lesson covers quoting and writing the selected bytes. The reference now starts by discovering the name.",
+    "followup_finding": "The strategy skipped the index and its competency map omitted the file-reading step.",
+    "followup_approval": "At slot 2, the current cat lesson and prior path, quoting and copy lessons cover inspecting the index and copying its named file."
+  },
+  "current-config": {
+    "finding": "The original reference omitted discovery and the exercise relied on knowledge of link metadata before that behavior was explicitly taught.",
+    "removed": "The source path is absent from the brief.",
+    "change": "Added separate competencies for the link entry, its stored target and following the link. The reference now checks both candidates.",
+    "status": "VERIFIED",
+    "approval": "The two link entries share a basename. Only the active one has the stated target basename. The lessons cover filtering link entries, reading the stored target and copying resolved bytes. The learner-side alternate-copy test rejected the retired target."
+  },
+  "stream-separation": {
+    "finding": "The original asked for a terminal display observation the artifact validator could not verify.",
+    "removed": "Tool selection and mandatory terminal display state.",
+    "change": "The assessed deliverable is the byte stream from standard error. Added a demonstrable distinction between descriptors.",
+    "status": "VERIFIED",
+    "approval": "The work file is the only assessed outcome. Its expected bytes are from standard error, and the lesson demonstrates descriptor-specific output.",
+    "followup_finding": "The original gave a collection description without the executable name.",
+    "followup_approval": "The revised brief states the relevant evidence and accepted outcome. Theory and example locations remain tied to the unlock sequence."
+  },
+  "batch-empty": {
+    "finding": "The README announces the absence of signatures, so an empty artifact bypasses the intended no-command invocation learning.",
+    "status": "VERIFIED",
+    "approval": "The count covers signature files only. Copying the note supplies independent positive evidence, so an empty submission cannot pass.",
+    "change": "Revised the brief, teaching, and reference to match the assessed result.",
+    "followup_finding": "The report referred to a verification note without identifying it and combined two sources without teaching compound redirection.",
+    "followup_approval": "The named note and filename suffix define the inputs. Current Theory teaches NUL counting and collecting ordered output from grouped commands."
+  },
+  "safe-filename-processing-safety-empty": {
+    "finding": "The exact artifact is empty, which cannot establish that the learner safely handled arbitrary names or checked the selection.",
+    "status": "VERIFIED",
+    "approval": "Counting NUL delimiters handles the newline in one path. The source-file count is a positive control beside the potentially empty checksum set.",
+    "change": "Revised the brief, teaching, and reference to match the assessed result."
+  },
+  "directory-stack-order": {
+    "finding": "The navigation checkpoint defines a sequence by design. The brief now treats it as a supplied trace and the result is the stack state.",
+    "removed": "Builtin names and their invocation sequence.",
+    "change": "Added explicit stack and subshell lessons.",
+    "status": "VERIFIED",
+    "approval": "The supplied trace determines a real stack state. Absolute names are derived from the native tree, with the current entry first.",
+    "lesson_followups": {
+      "shell.stack": "Bash rejects the combined dirs option spelling. The runnable example now matches the separately supplied flags."
+    }
+  },
+  "script-interface-option": {
+    "finding": "Workspace identifies getopts as the target, yet the reference only calls a script that has already parsed -z. The activity requires understanding option operands but does not practice argument parsing.",
+    "status": "VERIFIED",
+    "approval": "Read the complete zone value. Quoting keeps that value together while the inventory remains a separate operand.",
+    "change": "Revised the brief, teaching, and reference to match the assessed result. Clarified the evidence or result in the exercise brief."
+  },
+  "linux-system-views-cgroup": {
+    "finding": "The brief provides the accepted hierarchy ID and the validator never observes the path.",
+    "status": "VERIFIED",
+    "approval": "The exact subtree boundary excludes the similarly named batch.service-old unit.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "archive-restore-stream": {
+    "finding": "The required artifact is exactly the source file, so a copy satisfies the byte comparison without compression verification.",
+    "status": "VERIFIED",
+    "approval": "The validated artifact is the compressed stream. Alternate gzip headers are accepted, and a plain source copy or incomplete stream is rejected.",
+    "removed": "The procedure prescribed a temporary compression and decompression sequence but assessed only the original bytes.",
+    "change": "Validate integrity and decoded contents of the delivered gzip archive within fixed byte limits."
+  },
+  "archive-restore-recover": {
+    "finding": "The requested file can be copied directly from the fixture without ever writing or checking an archive.",
+    "status": "VERIFIED",
+    "approval": "Use the checked backup as the authoritative source. The exact member name excludes the legacy configuration and only its bytes are emitted.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "network-observation-listen": {
+    "finding": "A constant report is accepted after the private listener is gone.",
+    "status": "VERIFIED",
+    "approval": "The port binds the observation to the process this exercise launched. The report retains the other socket fields as independent evidence.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Clarified the evidence or result in the exercise brief."
+  },
+  "diagnostic-evidence-ports": {
+    "finding": "The original strategy ignored startup.log although the activity described a bind incident.",
+    "removed": "Imperative instructions to use a particular selection sequence.",
+    "change": "The reference now corroborates the failure using all three evidence sources.",
+    "status": "VERIFIED",
+    "approval": "The new reference uses settings, startup failure and listener inventory. The exact output contains the justified endpoint and process. The teaching demonstrates switching logic by input role on different evidence."
+  },
+  "diagnostic-evidence-permissions": {
+    "finding": "The text report only repeats the two requested modes.",
+    "status": "VERIFIED",
+    "approval": "The archived parent and file prove the access repair. The preserved source bytes distinguish a repaired copy from a placeholder.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "telemetry-correlation-disk": {
+    "finding": "The original task disclosed the affected mount pathname before the learner inspected the failure log.",
+    "removed": "The exact affected mount.",
+    "change": "The learner now derives the mount from worker.log and the capacity export. Added instruction on extracting a capture from a record.",
+    "status": "VERIFIED",
+    "approval": "The mount comes from the ENOSPC event and is corroborated against both counters in the capacity table."
+  },
+  "local-system-views-blocks": {
+    "finding": "The expected output only repeats the two header names while block visibility depends on the runtime.",
+    "status": "VERIFIED",
+    "approval": "Select the partition type and its explicit parent. Similar device names alone cannot establish the relationship.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "local-platform-observations-name": {
+    "finding": "The statement gives the comparison commands and the only accepted sentence. The validator cannot distinguish copying it from consulting the shell's identity.",
+    "status": "VERIFIED",
+    "approval": "Use the effective UID and associated name, which the validator checks against the learner account on the running guest."
+  },
+  "local-platform-observations-primary": {
+    "finding": "The command and success sentence are provided directly despite the objective being independent identity investigation.",
+    "status": "VERIFIED",
+    "approval": "Looking up the effective numeric group ID identifies its group record without mixing in supplementary memberships."
+  },
+  "local-platform-observations-limit-compare": {
+    "finding": "The report hides the two numeric values and the validator is in a separate process context.",
+    "status": "VERIFIED",
+    "approval": "Join by PID and compare both observations. Preserve the actual values when they disagree.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "editor-composition-indent": {
+    "finding": "The exercise has a useful distinction between line ranges and matches but the earlier Vim material does not give an explicit transfer exercise for ranged normal or substitution commands.",
+    "status": "VERIFIED",
+    "approval": "A numeric Ex range limits the anchored insertion to the specified lines. The complete artifact checks both the inserted spaces and the untouched remainder.",
+    "change": "Revised the brief, teaching, and reference to match the assessed result."
+  },
+  "operational-script-assembly-here-doc": {
+    "finding": "The complete output and the exact shell construct appear in the prompt.",
+    "status": "VERIFIED",
+    "approval": "A quoted delimiter writes the template expression literally. Appending the independent input supplies the actual record content rather than only the obvious header.",
+    "change": "Revised the brief, teaching, and reference to match the assessed result."
+  },
+  "operational-script-assembly-cleanup": {
+    "finding": "The fixed cleanup message can pass without creating a scratch file, installing a trap or removing its file.",
+    "status": "VERIFIED",
+    "approval": "The reference checks the EXIT cleanup in the disposable working tree. The submitted package independently checks the retained result and absence of scratch artifacts.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "operations-capstones-role-policy": {
+    "finding": "A literal success phrase previously passed without producing either a protected file or matching bytes.",
+    "removed": "The exact success response and the prescribed install command.",
+    "change": "The output is now a real regular file with byte-for-byte, mode and group checks. The old submission path is not reset by the new contract.",
+    "status": "VERIFIED",
+    "approval": "The destination now carries the required bytes and actual mode/group. An alternate copy followed by mode adjustment passes, a world-readable output fails and reset preserves the prior report."
+  },
+  "operations-capstones-policy-error": {
+    "finding": "Byte comparison covers the repaired unit contents but does not distinguish checking it offline from reproducing the known candidate.",
+    "status": "VERIFIED",
+    "approval": "The repaired definition is the assessed artifact. A precise anchored substitution changes only ExecStart. Offline checking remains a useful optional review step.",
+    "change": "Revised the brief, teaching, and reference to match the assessed result."
+  },
+  "site-record": {
+    "status": "VERIFIED",
+    "approval": "The supplied scope is a single legitimate handover directory. Its only hidden regular entry is identifiable from the listing lesson. Its filename remains private and exact copying retains the line terminator."
+  },
+  "deployment-handover": {
+    "status": "VERIFIED",
+    "approval": "All three original sources are available from earlier work. Their requested order is an output property. A byte comparison detects missing data, separators and reordered records."
+  },
+  "log-sample": {
+    "status": "VERIFIED",
+    "approval": "Log chronology reduces the task to a suffix selection without rendering a command. Exact comparison checks the three original lines and their order."
+  },
+  "stream-count": {
+    "status": "VERIFIED",
+    "approval": "The severity field and delimiter distinguish real warnings from words in the message. The two introduced techniques select by prefix and count newline-terminated records."
+  },
+  "release-stream-review": {
+    "status": "VERIFIED",
+    "approval": "The known attributes distinguish warnings from later status messages. The output order is specified without supplying the order of shell operations."
+  },
+  "literal-path": {
+    "status": "VERIFIED",
+    "approval": "The brief identifies an exact path field, and the evidence distinguishes literal periods from near matches. The comparison checks complete original records."
+  },
+  "error-lines": {
+    "status": "VERIFIED",
+    "approval": "The space-delimited severity field and specified coordinate system uniquely determine output. The earlier prefix lesson and the immediate line-number and extended-expression examples cover the method."
+  },
+  "gateway-review": {
+    "status": "VERIFIED",
+    "approval": "The two defined numeric status values select complete rows, with the relevant field boundaries studied in earlier pattern work."
+  },
+  "gateway-incident-count": {
+    "status": "VERIFIED",
+    "approval": "Service and status are independent predicates. Literal matching, alternatives, counting and pipelines are all taught by this point."
+  },
+  "find-configs": {
+    "status": "VERIFIED",
+    "approval": "The scope is specific to this fleet case, while actual selected pathnames stay undisclosed. The relative-path formatting and byte collation are explained before submission.",
+    "lesson_followups": {
+      "find.name": "The previous example searched protected configuration trees and returned permission errors to the learner."
+    }
+  },
+  "find-depth": {
+    "status": "VERIFIED",
+    "approval": "The root is depth zero and the scope identifies one case tree. Name, type and depth criteria together determine the report."
+  },
+  "find-size": {
+    "status": "VERIFIED",
+    "approval": "The cutoff is strict and measured in apparent bytes. The teaching distinguishes byte-size predicates from default rounding."
+  },
+  "find-formats": {
+    "status": "VERIFIED",
+    "approval": "The two extensions share the same type and reporting constraints. A guided example teaches grouping and passes different filenames."
+  },
+  "find-active-services": {
+    "status": "VERIFIED",
+    "approval": "The named archive is a subtree exclusion. The namespace, strict size, entry type and suffix sufficiently specify the inventory.",
+    "lesson_followups": {
+      "find.prune": "The previous example traversed unrelated protected configuration directories."
+    }
+  },
+  "batch-pairs": {
+    "status": "VERIFIED",
+    "approval": "The input has successive host-zone pairs with meaningful output order. The teaching demonstrates two-argument batching on another dataset."
+  },
+  "batch-concatenate": {
+    "status": "VERIFIED",
+    "approval": "The report depends on filename boundaries and sort order. The example explicitly covers both NUL production and consumption, and the exact output comparison detects reordered bytes."
+  },
+  "batch-receipts": {
+    "status": "VERIFIED",
+    "approval": "The case requires arbitrary pathname boundaries, excludes a whole subtree and preserves ordered bytes. The required NUL pipeline and prune behavior have already been taught."
+  },
+  "field-inventory": {
+    "status": "VERIFIED",
+    "approval": "The source header and explicit field numbers agree with the projector semantics. The selected delimiter and order are defined."
+  },
+  "field-empty": {
+    "status": "VERIFIED",
+    "approval": "The undelimited header and empty retained field are distinguished in the brief and lesson. The exact comparator detects loss of the trailing delimiter."
+  },
+  "field-line-endings": {
+    "status": "VERIFIED",
+    "approval": "The CRLF fixture has no unrelated carriage returns. The byte comparison checks that only the intended line-ending bytes changed."
+  },
+  "count-rank": {
+    "status": "VERIFIED",
+    "approval": "The count and name keys have distinct ordering rules. A guided example demonstrates how modifiers apply to one key without reversing the tie-breaker."
+  },
+  "text-awk-fields": {
+    "status": "VERIFIED",
+    "approval": "The record schema, state predicate, projection and header handling are explicit. A different pipe-delimited demonstration teaches the required selection."
+  },
+  "text-awk-width": {
+    "status": "VERIFIED",
+    "approval": "The task preserves original row positions and the example checks empty tab-delimited fields without miscounting them."
+  },
+  "text-awk-threshold": {
+    "status": "VERIFIED",
+    "approval": "The lower bound is inclusive and the schema identifies its column. The threshold example distinguishes numeric from lexical comparison."
+  },
+  "text-awk-totals": {
+    "status": "VERIFIED",
+    "approval": "The task explicitly sums job values, groups by owner and specifies numeric ties. Counting, accumulation and two-key sort are taught."
+  },
+  "telemetry-correlation-latency": {
+    "status": "VERIFIED",
+    "approval": "The cross-root export and owner map are both accessible. Time bounds, status, queue and latency cutoffs are explicit. Lookup and grouped counting have demonstrations."
+  },
+  "service-metrics-error-by-zone": {
+    "status": "VERIFIED",
+    "approval": "The report counts the qualifying status per zone on a shared immutable dataset. The threshold and population are distinct from sorting."
+  },
+  "service-metrics-top-errors": {
+    "status": "VERIFIED",
+    "approval": "A complete population and a total-order tie rule make the top two deterministic. Earlier counting, sorting and prefix limits cover the composition."
+  },
+  "service-metrics-lower-medians": {
+    "status": "VERIFIED",
+    "approval": "The brief explains the even-size convention without showing the formula. The distinct practice example demonstrates numerical ranking and a lower middle."
+  },
+  "batch-incident-ledger-changed-before-failure": {
+    "status": "VERIFIED",
+    "approval": "The matching host comes from the health evidence and the cutoff must be strict. Only writes qualify, and the maximum earlier timestamp determines the result."
+  },
+  "file-tree-predicates-max-depth": {
+    "status": "VERIFIED",
+    "approval": "The shared collection really has visible subdirectories at the requested depth. Exact relative output and fixed ordering are covered by previously taught traversal."
+  },
+  "file-tree-predicates-nested-directories": {
+    "status": "VERIFIED",
+    "approval": "The exact-depth rule identifies the directory level without stating command syntax. The expected relative paths retain both components."
+  },
+  "file-tree-predicates-empty-hidden": {
+    "status": "VERIFIED",
+    "approval": "The output requires the conjunction of type, zero size and a hidden basename. The supplemental example distinguishes the GNU empty predicate from file-only type."
+  },
+  "file-tree-predicates-multiple-suffixes": {
+    "status": "VERIFIED",
+    "approval": "The type and either suffix define the complete selection. Earlier material explicitly teaches grouping and relative report format."
+  },
+  "file-tree-predicates-prune-subtree": {
+    "status": "VERIFIED",
+    "approval": "A fixed top-level archival scope and regular-file criterion determine the expected logs. Earlier material teaches subtree pruning."
+  },
+  "file-tree-predicates-space-names": {
+    "status": "VERIFIED",
+    "approval": "The property applies to basenames and the search output represents the qualifying relative paths. Quoting and pathname ordering have demonstrations."
+  },
+  "file-tree-predicates-byte-range": {
+    "status": "VERIFIED",
+    "approval": "The byte size boundaries are explicit and earlier lessons cover both strict find comparisons and byte units."
+  },
+  "file-tree-predicates-basename-only": {
+    "status": "VERIFIED",
+    "approval": "The data can include repeated basenames and the brief requires retaining those occurrences. The reference selects the basename format without deduplication."
+  },
+  "file-tree-predicates-inverted-match": {
+    "status": "VERIFIED",
+    "approval": "The exact size and exception are independent. The negation example teaches excluding one property while retaining other predicates."
+  },
+  "file-tree-predicates-path-rule": {
+    "status": "VERIFIED",
+    "approval": "The full-path queue scope and hidden-basename rule are distinct. The reference does not conflate hidden parent directories with hidden basenames."
+  },
+  "file-tree-predicates-read-records": {
+    "status": "VERIFIED",
+    "approval": "The format criterion and exact readiness line are both met by the reference. Matching names travel in a NUL-delimited stream even though the current qualifying basename is simple.",
+    "finding": "The original reference passed filenames through a newline-delimited intermediate stream.",
+    "change": "Use a NUL-delimited filename stream and teach the matching and operand behavior."
+  },
+  "safe-filename-processing-count": {
+    "status": "VERIFIED",
+    "approval": "The shared fixture contains an actual newline inside a filename, so counting newline-separated names is unreliable. The counted NUL terminators give the expected file count."
+  },
+  "safe-filename-processing-first-byte": {
+    "status": "VERIFIED",
+    "approval": "The brief concerns immediate entries. The reference now enforces depth one and processes the real irregular names as separate arguments.",
+    "finding": "The original search was recursive despite the immediate-child requirement.",
+    "change": "Enforce the requirement with an explicit traversal depth and retain safe name handling.",
+    "followup_finding": "A binary result needs a byte boundary and an eligibility rule stated together.",
+    "followup_approval": "The revised brief states the relevant evidence and accepted outcome. Theory and example locations remain tied to the unlock sequence."
+  },
+  "safe-filename-processing-bytes": {
+    "finding": "The original brief disclosed the current count of eligible files and imposed a pathname ordering that cannot affect a byte total.",
+    "removed": "The count of selected files and the procedural ordering instruction.",
+    "change": "Count the combined matching contents without the redundant sort.",
+    "status": "VERIFIED",
+    "approval": "NUL-delimited filenames permit all qualifying files to contribute their exact byte lengths without added separators."
+  },
+  "field-normalize": {
+    "status": "VERIFIED",
+    "approval": "The TSV state field identifies eligible rows, and the distinct normalization lesson teaches lowercasing without changing record boundaries."
+  },
+  "count-services": {
+    "status": "VERIFIED",
+    "approval": "Non-adjacent duplicates require grouping before counting. The output comparison treats alignment whitespace as formatting."
+  },
+  "count-distinct": {
+    "status": "VERIFIED",
+    "approval": "Whole host names are the distinct keys. The unique-sort and newline-count competencies cover the result without giving the count."
+  },
+  "count-404-sources": {
+    "status": "VERIFIED",
+    "approval": "The status is bounded by tab delimiters. Only the filtered addresses contribute to the two-key top-ten ranking.",
+    "followup_finding": "Matching a tab-delimited number anywhere depended on discovering the column layout and could accept the number in the wrong field.",
+    "followup_approval": "The revised plan reads the TSV field names and matches exactly the client/status pair before ranking. cut fields, anchored patterns and tab quoting precede this mastery."
+  },
+  "telemetry-correlation-oom": {
+    "status": "VERIFIED",
+    "approval": "A worker needs both status 137 and a matching OOM-kill PID. The join lesson models membership independent of row order."
+  },
+  "batch-incident-ledger-healthy-recovery": {
+    "status": "VERIFIED",
+    "approval": "The chronological fixture establishes a unique cache failure and next cache recovery; the interval lesson covers retained timestamps and subtraction."
+  },
+  "batch-incident-ledger-inode-exhaustion": {
+    "status": "VERIFIED",
+    "approval": "The predicate combines zero inodes with positive blocks in one mount row, using two independently explained capacity counters."
+  },
+  "batch-incident-ledger-block-exhaustion": {
+    "status": "VERIFIED",
+    "approval": "The inverse capacity case requires positive inodes and zero blocks, discriminating it from the preceding mount report."
+  },
+  "operations-capstones-joined-source": {
+    "status": "VERIFIED",
+    "approval": "The two-file lookout retains only matched failed IDs and groups them by team. C-locale team sorting is explicit."
+  },
+  "operations-capstones-session-write": {
+    "status": "VERIFIED",
+    "approval": "The accepted-session lookup filters the write rows without changing their order."
+  },
+  "operations-capstones-css-columns": {
+    "status": "VERIFIED",
+    "approval": "The source line number includes the header while the header itself is excluded. The width check retains empty tab-separated fields."
+  },
+  "resolve-bash-builtins": {
+    "status": "VERIFIED",
+    "approval": "The short type query distinguishes builtins from executables and the whole-line input loop preserves the inventory sequence."
+  },
+  "resolve-utility-shadow": {
+    "status": "VERIFIED",
+    "approval": "The sourced fixture is scoped to a subshell and command resolution correctly bypasses the function for the second output line."
+  },
+  "man-extract-headings": {
+    "status": "VERIFIED",
+    "approval": "The reference renders the local manual under English formatting and selects complete heading lines in page order.",
+    "lesson_followups": {
+      "man.local-page": "The previous example opened an installed manual and never used the assessed local-source option."
+    }
+  },
+  "help-cd-synopsis": {
+    "status": "VERIFIED",
+    "approval": "Escaped brackets select a literal usage group; the first matching fragment is the accepted output."
+  },
+  "man-exit-contract": {
+    "status": "VERIFIED",
+    "approval": "The heading anchors the relevant context. Removing display indentation leaves the complete documented sentence."
+  },
+  "metadata-config-size": {
+    "status": "VERIFIED",
+    "approval": "The format uses apparent bytes rather than allocated blocks, with a single integer as the accepted result."
+  },
+  "metadata-deployment-path": {
+    "status": "VERIFIED",
+    "approval": "The input is a pathname string; dirname and suffix-aware basename cover separate components without requiring a real target."
+  },
+  "metadata-type-content": {
+    "status": "VERIFIED",
+    "approval": "The extension is insufficient. The taught MIME-only mode excludes both filename and charset."
+  },
+  "metadata-resolve-current": {
+    "status": "VERIFIED",
+    "approval": "The scratch link has a relative payload. The two outputs distinguish stored link text from the target size and type."
+  },
+  "file-inspection-number": {
+    "status": "VERIFIED",
+    "approval": "The all-record mode numbers the blank line, and exact matching enforces colon placement."
+  },
+  "file-inspection-bytes": {
+    "status": "VERIFIED",
+    "approval": "Byte-width hexadecimal interpretation counts physical input bytes, so a tab remains a byte rather than a display-width measurement."
+  },
+  "file-inspection-reverse": {
+    "status": "VERIFIED",
+    "approval": "The input chronology allows record reversal; the exact state filter and prefix bound produce two complete records."
+  },
+  "file-tree-predicates-annex": {
+    "status": "VERIFIED",
+    "approval": "The name alternatives share the regular-file predicate. NUL records and C-locale ordering handle the queue names without changing source bytes."
+  },
+  "service-metrics-status-classes": {
+    "status": "VERIFIED",
+    "approval": "The hundreds digit defines the group and the count reflects observed class rows."
+  },
+  "service-metrics-sum-bytes": {
+    "status": "VERIFIED",
+    "approval": "Only status 200 contributes and the bytes field is summed per service rather than counted."
+  },
+  "service-metrics-peak": {
+    "status": "VERIFIED",
+    "approval": "Each service owns its running maximum, and C-locale enumeration yields the specified row order."
+  },
+  "service-metrics-minimum": {
+    "status": "VERIFIED",
+    "approval": "The chronological guarantee makes the first qualifying 429 the earliest record."
+  },
+  "service-metrics-slow-band": {
+    "status": "VERIFIED",
+    "approval": "120 ms is inclusive and 180 ms exclusive; only successful requests contribute."
+  },
+  "service-metrics-ratios": {
+    "status": "VERIFIED",
+    "approval": "The denominator includes every response in the zone, while the numerator includes status 200 only. Formatting fixes two decimals."
+  },
+  "service-metrics-zero-byte": {
+    "status": "VERIFIED",
+    "approval": "The two predicates determine the eligible population and chronology selects its earliest member."
+  },
+  "service-metrics-paired-count": {
+    "status": "VERIFIED",
+    "approval": "The compound key preserves both service and zone before counting status 404 responses."
+  },
+  "service-metrics-window-mean": {
+    "status": "VERIFIED",
+    "approval": "Both time boundaries are inclusive and the west-zone sample count is the denominator."
+  },
+  "grep-literal-endpoint": {
+    "status": "VERIFIED",
+    "approval": "Literal periods distinguish the endpoint from regex near matches. The artifact preserves complete rows."
+  },
+  "grep-mixed-severity": {
+    "status": "VERIFIED",
+    "approval": "Case-insensitive matching applies only to the anchored severity and leaves the source case intact."
+  },
+  "grep-host-token": {
+    "status": "VERIFIED",
+    "approval": "Word boundaries reject a substring within a larger word; the brief defines the word characters."
+  },
+  "grep-exact-policy": {
+    "status": "VERIFIED",
+    "approval": "The complete line condition rejects other records containing the policy token."
+  },
+  "grep-exclude-health": {
+    "status": "VERIFIED",
+    "approval": "The anchored positive rule is inverted, preserving records that mention HEALTH in their message."
+  },
+  "grep-source-positions": {
+    "status": "VERIFIED",
+    "approval": "Numbering occurs against original input and the accepted prefixes retain source positions."
+  },
+  "grep-request-ids": {
+    "status": "VERIFIED",
+    "approval": "Exactly four digits per identifier and fragment output distinguish multiple matches on the same record."
+  },
+  "grep-line-count": {
+    "status": "VERIFIED",
+    "approval": "The artifact counts matching lines rather than the number of substring occurrences."
+  },
+  "grep-first-failures": {
+    "status": "VERIFIED",
+    "approval": "The limit applies to matching errors rather than the first two source lines."
+  },
+  "grep-context-before": {
+    "status": "VERIFIED",
+    "approval": "The stated anchor and its immediate preceding line uniquely determine the two-line result."
+  },
+  "grep-context-after": {
+    "status": "VERIFIED",
+    "approval": "The anchor and the next two evidence rows remain in chronological order."
+  },
+  "grep-context-groups": {
+    "status": "VERIFIED",
+    "approval": "Separated context windows retain the GNU group separator and record order."
+  },
+  "grep-end-anchor": {
+    "status": "VERIFIED",
+    "approval": "Only the terminal assignment satisfies the suffix comparison."
+  },
+  "grep-alternation": {
+    "status": "VERIFIED",
+    "approval": "The alternatives apply to the same anchored field and retain a literal trailing delimiter."
+  },
+  "grep-byte-offset": {
+    "status": "VERIFIED",
+    "approval": "The coordinate is a zero-based original byte offset, distinct from a line number."
+  },
+  "grep-allocation-id": {
+    "status": "VERIFIED",
+    "approval": "The format predicates reject longer or lowercase allocations and retain the assignment prefix."
+  },
+  "grep-union-patterns": {
+    "status": "VERIFIED",
+    "approval": "One pass preserves input order and yields a single row for a record with both words."
+  },
+  "grep-incident-handover": {
+    "status": "VERIFIED",
+    "approval": "Both literal field predicates apply and line numbers refer to the full source."
+  },
+  "handover-review": {
+    "status": "VERIFIED",
+    "approval": "A spaced basename uniquely identifies the regular note in the scoped review."
+  },
+  "literal-path-review": {
+    "status": "VERIFIED",
+    "approval": "Literal pathname selection preserves the matching lines, with supported fixed-string invocations assessed."
+  },
+  "find-link-review": {
+    "status": "VERIFIED",
+    "approval": "Link type, suffix, relative path format and stable sort distinguish the intended result."
+  },
+  "review-list-hidden": {
+    "status": "VERIFIED",
+    "approval": "Almost-all behavior omits only the two navigation entries; the rest are sorted and listed one per line."
+  },
+  "review-list-suffix": {
+    "status": "VERIFIED",
+    "approval": "The reverse name order is independent of file timestamps and is fixed by the C locale."
+  },
+  "review-copy-dash": {
+    "status": "VERIFIED",
+    "approval": "The named property identifies the source; the option terminator and absolute pathname protect the leading dash."
+  },
+  "review-copy-spaces": {
+    "status": "VERIFIED",
+    "approval": "Quote-aware file operands preserve the spaced filename and exact copied bytes."
+  },
+  "review-cat-concat": {
+    "status": "VERIFIED",
+    "approval": "The two input order roles are explicit and byte comparison rejects added separators."
+  },
+  "review-cat-hidden": {
+    "status": "VERIFIED",
+    "approval": "The one hidden handover source is discoverable using previously taught listing behavior."
+  },
+  "review-ls-dir-operand": {
+    "status": "VERIFIED",
+    "approval": "The expected paths name directory entries themselves, and the exact output rejects a descendant listing."
+  },
+  "review-ls-size": {
+    "status": "VERIFIED",
+    "approval": "Apparent byte size determines the ranking of three files with distinct sizes.",
+    "followup_finding": "Size ties had an implicit ordering.",
+    "followup_approval": "The revised brief states the relevant evidence and accepted outcome. Theory and example locations remain tied to the unlock sequence."
+  },
+  "review-ls-classify": {
+    "status": "VERIFIED",
+    "approval": "Only directory names carry a slash. The ordering and display behavior are taught in the review."
+  },
+  "review-cat-line-endings": {
+    "status": "VERIFIED",
+    "approval": "End markers are observable output characters and the exact comparison preserves preceding blanks."
+  },
+  "review-cat-number": {
+    "status": "VERIFIED",
+    "approval": "The first numbered blank record is retained. The comparator permits alignment whitespace."
+  },
+  "review-cat-squeeze": {
+    "status": "VERIFIED",
+    "approval": "The report retains one empty line per run and preserves nonempty lines."
+  },
+  "safe-filename-processing-first": {
+    "status": "VERIFIED",
+    "approval": "The NUL-aware prefix stage selects one whole sorted pathname, and the result compares its bytes."
+  },
+  "safe-filename-processing-last": {
+    "status": "VERIFIED",
+    "approval": "The NUL-aware suffix stage selects one whole sorted pathname, and the result compares its bytes."
+  },
+  "safe-filename-processing-spaces": {
+    "status": "VERIFIED",
+    "approval": "The basename pattern detects a literal space independently of other whitespace and counts one marker per file."
+  },
+  "safe-filename-processing-safe-basenames": {
+    "status": "VERIFIED",
+    "approval": "The combined stream is numbered once, including text from irregular pathnames passed using NUL boundaries."
+  },
+  "safe-filename-processing-first-arg": {
+    "status": "VERIFIED",
+    "approval": "A complete line becomes one argument. Square brackets are supplied by the presented fixed format."
+  },
+  "safe-filename-processing-literal-dash": {
+    "status": "VERIFIED",
+    "approval": "The addressed line is passed as a data argument rather than treated as a flag."
+  },
+  "safe-filename-processing-glob-literal": {
+    "status": "VERIFIED",
+    "approval": "Quoting retains the input wildcard literally and the fixed format supplies only the requested brackets."
+  },
+  "safe-filename-processing-append": {
+    "status": "VERIFIED",
+    "approval": "The artifact contains both original lines in source order. Equivalent methods are valid because intermediate file writes are not assessed."
+  },
+  "records-projection-skip-first": {
+    "status": "VERIFIED",
+    "approval": "The suffix starting at line two omits the header, then projecting fields 1 and 4 retains the original delimiter."
+  },
+  "records-projection-complement": {
+    "status": "VERIFIED",
+    "approval": "Complementing field four preserves the earlier columns and their existing separators."
+  },
+  "records-projection-range": {
+    "status": "VERIFIED",
+    "approval": "The inclusive field range selects columns two, three and four on every row."
+  },
+  "records-projection-digits": {
+    "status": "VERIFIED",
+    "approval": "A C-locale deletion set removes precisely the digits and CR bytes."
+  },
+  "records-projection-line-separator": {
+    "status": "VERIFIED",
+    "approval": "Remove CR and translate colons to tabs. The stages can commute because their affected byte sets are disjoint."
+  },
+  "records-projection-lowercase": {
+    "status": "VERIFIED",
+    "approval": "Translate the ASCII uppercase range and remove only CR. LF and record content outside those ranges survive."
+  },
+  "records-projection-delete-notes": {
+    "status": "VERIFIED",
+    "approval": "The anchored address applies deletion only to lines beginning with the comment marker."
+  },
+  "records-projection-last-record": {
+    "status": "VERIFIED",
+    "approval": "The final-line address selects one record and the explicit print action emits it. tail is also appropriate."
+  },
+  "records-projection-worker-range": {
+    "status": "VERIFIED",
+    "approval": "An anchored literal heading starts the inclusive range. The last-line address closes it."
+  },
+  "records-projection-numbered-edit": {
+    "status": "VERIFIED",
+    "approval": "A line-five substitution with an anchored original assignment changes only the authorized line."
+  },
+  "records-projection-extensions": {
+    "status": "VERIFIED",
+    "approval": "Reversing, projecting the first dot-separated field, and reversing again preserves the suffix and row order."
+  },
+  "records-projection-wrap": {
+    "status": "VERIFIED",
+    "approval": "A four-column fold wraps existing long rows without padding their final segment."
+  },
+  "records-projection-branch": {
+    "status": "VERIFIED",
+    "approval": "tee forwards the immutable transcript to wc and saves those same bytes. Appending the saved transcript yields the report. Separate reads of the same immutable source are equivalent."
+  },
+  "tabular-reconciliation-missing": {
+    "status": "VERIFIED",
+    "approval": "Sort and deduplicate both inventories under the same locale. The first-inventory-only column reports deployment gaps."
+  },
+  "tabular-reconciliation-extra": {
+    "status": "VERIFIED",
+    "approval": "Sort and deduplicate both inventories under the same locale. The second-inventory-only column reports unplanned installations."
+  },
+  "tabular-reconciliation-shared": {
+    "status": "VERIFIED",
+    "approval": "Sort and deduplicate both inventories under the same locale. The shared column reports tools accounted for by both inventories."
+  },
+  "byte-records-header": {
+    "status": "VERIFIED",
+    "approval": "A one-byte block size and count four keep exactly the header."
+  },
+  "byte-records-payload": {
+    "status": "VERIFIED",
+    "approval": "A skip of five one-byte blocks positions the reader; a count of four bounds the fragment."
+  },
+  "byte-records-line-end": {
+    "status": "VERIFIED",
+    "approval": "Read a two-byte suffix, format its bytes as hexadecimal without addresses, then normalize the spacing."
+  },
+  "byte-records-zero-offset": {
+    "status": "VERIFIED",
+    "approval": "The unsigned one-byte format reports exactly the initial two values; whitespace normalization supplies one separator."
+  },
+  "byte-records-second-field": {
+    "status": "VERIFIED",
+    "approval": "The skip and length select four bytes and a one-byte formatting expression emits each as a two-digit value.",
+    "lesson_followups": {
+      "hexdump.window": "The Debian hexdump build cannot seek on the pipe in the old example. Use a real seekable file, as in the exercise."
+    }
+  },
+  "byte-records-byte-total": {
+    "status": "VERIFIED",
+    "approval": "Counting raw input bytes measures its full size, including control bytes."
+  },
+  "byte-records-line-total": {
+    "status": "VERIFIED",
+    "approval": "The line-count mode measures newline bytes and therefore excludes an unterminated final segment."
+  },
+  "byte-records-first-mismatch": {
+    "status": "VERIFIED",
+    "approval": "Comparison output is ordered by byte position. Extract the first field from its first differing row."
+  },
+  "text-sed-range": {
+    "status": "VERIFIED",
+    "approval": "The exact addresses avoid accidental matches within unrelated settings. The range prints both end markers."
+  },
+  "text-sed-canonical": {
+    "status": "VERIFIED",
+    "approval": "An anchored substitution limits the change to that key. Default output retains all other records."
+  },
+  "text-sed-mask": {
+    "status": "VERIFIED",
+    "approval": "The address selects authentication records. The captured key survives replacement, and the global modifier handles several account assignments on a line."
+  },
+  "text-comparison-patch": {
+    "status": "VERIFIED",
+    "approval": "Labelled inputs keep timestamps and scratch paths out of the patch. Status one is a valid nonempty difference."
+  },
+  "text-comparison-bytes": {
+    "status": "VERIFIED",
+    "approval": "A silent byte comparison provides a status, which is classified independently of command errors."
+  },
+  "text-comparison-inventory": {
+    "status": "VERIFIED",
+    "approval": "A first-only set comparison identifies missing services after sorting and deduplicating the inventories."
+  },
+  "text-joins-pairs": {
+    "status": "VERIFIED",
+    "approval": "Position is the relationship here. paste keeps row alignment even when the port list runs out.",
+    "change": "Clarified the evidence or result in the exercise brief."
+  },
+  "text-joins-owners": {
+    "status": "VERIFIED",
+    "approval": "Sorting by the common service key prepares both streams for an inner join. The projection takes the zone and team from their respective sources.",
+    "change": "Clarified the evidence or result in the exercise brief."
+  },
+  "text-joins-unowned": {
+    "status": "VERIFIED",
+    "approval": "An unpaired left row must survive. The join fills missing owner fields and table formatting supplies permissible alignment whitespace.",
+    "change": "Clarified the evidence or result in the exercise brief."
+  },
+  "file-content-encoding-decode": {
+    "status": "VERIFIED",
+    "approval": "Decoding directly into the output retains every byte, including the newline represented in the payload."
+  },
+  "file-content-encoding-segments": {
+    "status": "VERIFIED",
+    "approval": "A numeric split creates the required segments and wc counts each segment independently."
+  },
+  "file-content-encoding-payload": {
+    "status": "VERIFIED",
+    "approval": "Anchored selection strips the framing marker. Removing inter-fragment line breaks leaves the ordered Base64 stream for decoding."
+  },
+  "shell-pipeline-status-stage-codes": {
+    "status": "VERIFIED",
+    "approval": "The input count and the stage-status array are separate observations. Reading the array immediately preserves both statuses.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements.",
+    "followup_finding": "The initial description made the destination layout harder to infer than the operational question.",
+    "followup_approval": "The revised brief states the relevant evidence and accepted outcome. Theory and example locations remain tied to the unlock sequence."
+  },
+  "shell-pipeline-status-merge": {
+    "status": "VERIFIED",
+    "approval": "A common output destination is opened before duplicating stderr to it. That preserves the fixture’s emission order."
+  },
+  "shell-pipeline-status-fail-closed": {
+    "status": "VERIFIED",
+    "approval": "Failure propagation uses the producer’s nonzero exit when the later counter succeeds. Capture the resulting status before running another command.",
+    "change": "Clarified the evidence or result in the exercise brief."
+  },
+  "find-advanced-empty": {
+    "status": "VERIFIED",
+    "approval": "A regular-file type test combined with -empty selects empty files and excludes empty directories."
+  },
+  "find-advanced-exec": {
+    "status": "VERIFIED",
+    "approval": "The traversal narrows eligible filenames and a whole-line content test rejects values such as mode=debugger.",
+    "lesson_followups": {
+      "find.inspect-content": "The old example searched for a string absent from the installed configuration files. This controlled example has both an accepted and rejected candidate."
+    }
+  },
+  "find-advanced-report": {
+    "status": "VERIFIED",
+    "approval": "Pruning excludes the retired subtree before the whole-line content test is applied to the remaining unit files."
+  },
+  "shell-script-input-argument": {
+    "status": "VERIFIED",
+    "approval": "Reading without whitespace splitting and passing a quoted argument preserves the complete owner identifier."
+  },
+  "shell-script-input-environment": {
+    "status": "VERIFIED",
+    "approval": "The per-command environment assignment supplies the exact zone to the child process without modifying the parent’s configuration."
+  },
+  "shell-script-input-types": {
+    "status": "VERIFIED",
+    "approval": "A complete case pattern tests the required prefix followed by exactly three bracket selections."
+  },
+  "shell-script-input-check": {
+    "status": "VERIFIED",
+    "approval": "The predicate validates the whole field rather than a numeric prefix. Each invalid row increments the summary counter.",
+    "change": "Clarified the evidence or result in the exercise brief."
+  },
+  "script-interface-array": {
+    "status": "VERIFIED",
+    "approval": "Array ingestion preserves blank elements. The second record is at index one and the array length counts every record.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "script-interface-idempotent": {
+    "finding": "The output can be predicted without exercising the intended operational behavior.",
+    "status": "VERIFIED",
+    "approval": "Repeated installation converges on the same bytes and access policy. The submitted file’s actual content and permissions are the acceptance boundary."
+  },
+  "debian-package-query-owners": {
+    "status": "VERIFIED",
+    "approval": "A path ownership query locates the owning record. Selecting the package field removes the echoed path.",
+    "lesson_followups": {
+      "package.query": "Debian 13 records Bash at /usr/bin/bash. The /bin/bash compatibility path did not match dpkg’s stored pathname."
+    }
+  },
+  "debian-package-query-status": {
+    "status": "VERIFIED",
+    "approval": "Inspect current state for each requested package and discard other states before ordering the report.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "debian-package-query-depends": {
+    "status": "VERIFIED",
+    "approval": "Current installed state and direct dependency metadata come from independent queries. Both conditions are necessary to emit the confirmation.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "package-offline-states": {
+    "status": "VERIFIED",
+    "approval": "Using the recorded database avoids reading the guest package state. The query renders names and current state independently of requested action."
+  },
+  "package-offline-reconcile": {
+    "status": "VERIFIED",
+    "approval": "Query each required name against the offline data and preserve original traversal order while omitting entries whose state is installed."
+  },
+  "release-accounts-metadata-desired": {
+    "status": "VERIFIED",
+    "approval": "The desired action comes from db:Status-Want, which is distinct from the current state."
+  },
+  "release-accounts-metadata-version": {
+    "status": "VERIFIED",
+    "approval": "The Version field renders the full stored string without parsing away its components."
+  },
+  "release-accounts-metadata-partial": {
+    "status": "VERIFIED",
+    "approval": "Current state determines the matching rows. Name and version are separate projection fields."
+  },
+  "release-accounts-metadata-config-only": {
+    "status": "VERIFIED",
+    "approval": "The status field identifies configuration remnants without treating them as installed packages."
+  },
+  "release-accounts-metadata-installed": {
+    "status": "VERIFIED",
+    "approval": "The current-state field determines eligibility. Sorting the projected names makes the report deterministic."
+  },
+  "release-accounts-metadata-tilde": {
+    "status": "VERIFIED",
+    "approval": "The tilde comparison distinguishes a prerelease from its final release. Read the input as two separate operands and classify the comparison statuses.",
+    "followup_finding": "The four version-order drills obscured which decision each input pair represented.",
+    "followup_approval": "The recorded first-to-second comparison uses Debian version semantics taught at the first case. Each pair tests a different ordering component."
+  },
+  "release-accounts-metadata-epoch": {
+    "status": "VERIFIED",
+    "approval": "An epoch takes precedence over an apparent difference in upstream version. Read the input as two separate operands and classify the comparison statuses.",
+    "followup_finding": "The four version-order drills obscured which decision each input pair represented.",
+    "followup_approval": "The recorded first-to-second comparison uses Debian version semantics taught at the first case. Each pair tests a different ordering component."
+  },
+  "release-accounts-metadata-revision": {
+    "status": "VERIFIED",
+    "approval": "Debian revision is compared after the upstream component. Read the input as two separate operands and classify the comparison statuses.",
+    "followup_finding": "The four version-order drills obscured which decision each input pair represented.",
+    "followup_approval": "The recorded first-to-second comparison uses Debian version semantics taught at the first case. Each pair tests a different ordering component."
+  },
+  "release-accounts-metadata-equality": {
+    "status": "VERIFIED",
+    "approval": "Both directional comparisons are false for equivalent valid Debian versions. Read the input as two separate operands and classify the comparison statuses.",
+    "followup_finding": "The four version-order drills obscured which decision each input pair represented.",
+    "followup_approval": "The recorded first-to-second comparison uses Debian version semantics taught at the first case. Each pair tests a different ordering component."
+  },
+  "release-accounts-metadata-uids": {
+    "status": "VERIFIED",
+    "approval": "The shell field identifies the proper rows, while account and UID originate from fields one and three."
+  },
+  "release-accounts-metadata-primary-group": {
+    "status": "VERIFIED",
+    "approval": "Load the group-name index by numeric GID before projecting the matching passwd rows."
+  },
+  "release-accounts-metadata-members": {
+    "status": "VERIFIED",
+    "approval": "The comma-separated member column is distinct from account primary group assignments."
+  },
+  "release-accounts-metadata-homes": {
+    "status": "VERIFIED",
+    "approval": "The UID selects a row and the sixth field gives its associated home."
+  },
+  "pattern-workbench-bre-repeat": {
+    "status": "VERIFIED",
+    "approval": "A bounded word match excludes a four-digit continuation and preserves the entire qualifying line."
+  },
+  "pattern-workbench-ere-fields": {
+    "status": "VERIFIED",
+    "approval": "The two alternatives are grouped at the final boundary, while the initial severity remains anchored."
+  },
+  "pattern-workbench-no-prefix": {
+    "status": "VERIFIED",
+    "approval": "Inversion applies after identifying both excluded prefixes, leaving unrelated records untouched."
+  },
+  "pattern-workbench-retry-count": {
+    "status": "VERIFIED",
+    "approval": "Field boundaries prevent near matches. Case folding and count mode classify records without writing the rows."
+  },
+  "pattern-workbench-field-offset": {
+    "status": "VERIFIED",
+    "approval": "Literal matching keeps the dot exact. Combining byte positions with fragment mode reports the start of each occurrence."
+  },
+  "pattern-workbench-first-only": {
+    "status": "VERIFIED",
+    "approval": "A match limit stops after two selected rows while source numbering still refers to the complete stream."
+  },
+  "pattern-workbench-whole-line": {
+    "finding": "The prompt reveals the complete accepted artifact.",
+    "status": "VERIFIED",
+    "approval": "Anchor the field pattern at both ends. Other INFO components and records with additional fields are outside the report."
+  },
+  "pattern-workbench-context": {
+    "status": "VERIFIED",
+    "approval": "A full-record anchor identifies the relevant event. One following line preserves its diagnostic context."
+  },
+  "pattern-workbench-word-extract": {
+    "status": "VERIFIED",
+    "approval": "Whole-word fragment output keeps each matching token without consuming adjacent text."
+  },
+  "pattern-workbench-number-class": {
+    "status": "VERIFIED",
+    "approval": "An anchored three-digit expression enforces the final field width and permitted last digit."
+  },
+  "pattern-workbench-quiet-status": {
+    "status": "VERIFIED",
+    "approval": "Suppressing selected rows leaves the status as the evidence. Capture it immediately before processing the next query."
+  },
+  "pattern-workbench-pattern-file": {
+    "status": "VERIFIED",
+    "approval": "A single literal pattern-file scan evaluates the term set without duplicating records that match more than once."
+  },
+  "tabular-reconciliation-unique-runs": {
+    "status": "VERIFIED",
+    "approval": "The singleton-run mode reports records that have no equal immediate neighbor."
+  },
+  "tabular-reconciliation-duplicate-runs": {
+    "status": "VERIFIED",
+    "approval": "Repeated-run selection emits one copy from each group without merging separated groups."
+  },
+  "tabular-reconciliation-compare-tail": {
+    "status": "VERIFIED",
+    "approval": "Skipping just the service field allows status comparison while retaining the source representative."
+  },
+  "tabular-reconciliation-flatten": {
+    "status": "VERIFIED",
+    "approval": "Serial paste combines the records using one comma between successive items."
+  },
+  "tabular-reconciliation-pair": {
+    "status": "VERIFIED",
+    "approval": "The first file joins on its second field, the second on its first. A shared-key projection keeps only matched services."
+  },
+  "tabular-reconciliation-table": {
+    "status": "VERIFIED",
+    "approval": "The column stage reads the pipe-delimited table; the projection removes its heading and normalizes the output separator."
+  },
+  "tabular-reconciliation-sections": {
+    "status": "VERIFIED",
+    "approval": "The sentinel starts the second segment, whose original bytes can be copied in full."
+  },
+  "tabular-reconciliation-side-by-side": {
+    "status": "VERIFIED",
+    "approval": "Printing only new changed lines isolates the update. A trailing-blank trim normalizes the report without altering interior text."
+  },
+  "tabular-reconciliation-counts-delta": {
+    "status": "VERIFIED",
+    "approval": "Accumulate current counts, subtract previous counts by the same service key, and discard zero changes before sorting."
+  },
+  "bash-input-contracts-tokens": {
+    "status": "VERIFIED",
+    "approval": "A whole-line read preserves whitespace and the fixed format supplies the brackets even for an empty value."
+  },
+  "bash-input-contracts-prefix": {
+    "status": "VERIFIED",
+    "approval": "A case pattern selects the required initial character and a dash later in the value without splitting on whitespace."
+  },
+  "bash-input-contracts-array-index": {
+    "status": "VERIFIED",
+    "approval": "mapfile ingests records without deleting blanks; zero-based index two identifies the third entry."
+  },
+  "bash-input-contracts-array-count": {
+    "status": "VERIFIED",
+    "approval": "Reading into an array preserves empty entries. Its length equals the record count."
+  },
+  "bash-input-contracts-suffix": {
+    "status": "VERIFIED",
+    "approval": "Removing the longest prefix ending at a dash leaves precisely the fragment after the final delimiter."
+  },
+  "bash-input-contracts-fallback": {
+    "status": "VERIFIED",
+    "approval": "A default-value expansion substitutes only for an empty or missing value, leaving spaces and nonempty records intact."
+  },
+  "bash-input-contracts-separate-status": {
+    "finding": "The output can be predicted without exercising the intended operational behavior.",
+    "status": "VERIFIED",
+    "approval": "Snapshot the two stage statuses immediately. A later command overwrites the shell’s pipeline status array."
+  },
+  "bash-input-contracts-quiet-substitution": {
+    "status": "VERIFIED",
+    "approval": "Command substitution strips trailing newlines without changing internal ones. A quoted print restores exactly one final newline."
+  },
+  "bash-input-contracts-lexical-ranges": {
+    "status": "VERIFIED",
+    "approval": "Full-line anchors and a nonempty digit class exclude mixed characters and blank records."
+  },
+  "bash-input-contracts-read-in-function": {
+    "status": "VERIFIED",
+    "approval": "A predicate tests the complete value rather than shell words. Count only records for which the test succeeds."
+  },
+  "batch-incident-ledger-failed-users": {
+    "status": "VERIFIED",
+    "approval": "Group failure rows by account, then order the resulting counts.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "batch-incident-ledger-after-time": {
+    "status": "VERIFIED",
+    "approval": "A numeric strict threshold and accepted status must both apply before selecting the account field.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "batch-incident-ledger-first-failure": {
+    "status": "VERIFIED",
+    "approval": "The first matching cache failure record supplies both fields without confusing later failures or other services.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "batch-incident-ledger-modified-paths": {
+    "status": "VERIFIED",
+    "approval": "Select the write records before sorting and deduplicating the path column.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "batch-incident-ledger-rollback-order": {
+    "status": "VERIFIED",
+    "approval": "Exact pathname equality rejects a similarly named file. The two output fields remain in original event order.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "records-pipeline-review-rank-clients": {
+    "status": "VERIFIED",
+    "approval": "Filter before counting. Rank the two output fields with a numerical primary key and a lexical tie-breaker."
+  },
+  "records-pipeline-review-status-max": {
+    "status": "VERIFIED",
+    "approval": "The ranking is numerical on count and lexical on service. The first ordered row is the required evidence."
+  },
+  "records-pipeline-review-normalized-fields": {
+    "status": "VERIFIED",
+    "approval": "Remove CR bytes before field projection and lowercase only the retained label."
+  },
+  "records-pipeline-review-binary-log": {
+    "status": "VERIFIED",
+    "approval": "Selecting a final raw record before encoding preserves its newline. A shell variable would strip that trailing byte."
+  },
+  "records-pipeline-review-visible-boundary": {
+    "status": "VERIFIED",
+    "approval": "End-marker mode appends the indicator at the boundary without removing blanks."
+  },
+  "shell-navigation-practice-binary": {
+    "status": "VERIFIED",
+    "approval": "A binary-only whereis result can contain conventional lookup paths; the first absolute path confirms a hit."
+  },
+  "shell-navigation-practice-external": {
+    "status": "VERIFIED",
+    "approval": "PATH lookup selects the first matching executable. basename removes its parent directories."
+  },
+  "shell-navigation-practice-literal": {
+    "status": "VERIFIED",
+    "approval": "Source the fixture in a child shell, then query the definition rather than executing the alias."
+  },
+  "shell-navigation-practice-remove": {
+    "status": "VERIFIED",
+    "approval": "The alias removal occurs only in the temporary shell, and querying nextcheck preserves its stored definition."
+  },
+  "shell-navigation-practice-restore": {
+    "status": "VERIFIED",
+    "approval": "Import into a cleared child history, inspect the last entry and strip only the formatted numeric prefix.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-navigation-practice-multiple": {
+    "finding": "The prompt reveals the complete accepted artifact.",
+    "status": "VERIFIED",
+    "approval": "Use the active entry’s position rather than adding another copy of a path. Keep the parent shell’s working directory unchanged."
+  },
+  "shell-navigation-practice-avoid-shadow": {
+    "status": "VERIFIED",
+    "approval": "command bypasses the shadowing function and reaches the standard printf implementation. Its decimal field width and zero flag produce the padded result."
+  },
+  "manual-search-whatis": {
+    "status": "VERIFIED",
+    "approval": "Exact-name lookup scoped to section one confirms the intended entry rather than matching its appearance in another description."
+  },
+  "manual-search-apropos": {
+    "status": "VERIFIED",
+    "approval": "Exact mode narrows the normally broader description search; section selection avoids other classes of manual.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "manual-search-pager": {
+    "status": "VERIFIED",
+    "approval": "With redirected output, the pager forwards the document as a stream. The suffix reader selects its last record.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "manual-search-minimum": {
+    "status": "VERIFIED",
+    "approval": "Scanning the whole file with a minimum-length threshold excludes shorter runs and preserves later ones."
+  },
+  "manual-search-offset": {
+    "status": "VERIFIED",
+    "approval": "The byte-offset mode preserves the physical location even when shorter or nonprintable fields are skipped.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements. Clarified the evidence or result in the exercise brief."
+  },
+  "manual-search-sections": {
+    "status": "VERIFIED",
+    "approval": "Rendering with the C locale gives stable English headings. A whole-line match rejects occurrences in prose."
+  },
+  "service-evidence-dependency": {
+    "status": "VERIFIED",
+    "approval": "Requires lists the dependencies relevant to this report. Split its value without confusing it with After.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "service-evidence-journal": {
+    "status": "VERIFIED",
+    "approval": "Each blank-line-separated entry supplies its own unit, severity and message. Resetting values avoids mixing separate entries.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements. Clarified the evidence or result in the exercise brief."
+  },
+  "service-evidence-startup": {
+    "status": "VERIFIED",
+    "approval": "The directive supplies the configured path; the startup log corroborates the failed launch. The installed inventory is matched by exact basename.",
+    "followup_finding": "The three source paths were under-specified and the requirements prescribed an intermediate comparison.",
+    "followup_approval": "The revised brief states the relevant evidence and accepted outcome. Theory and example locations remain tied to the unlock sequence."
+  },
+  "storage-usage-inode": {
+    "status": "VERIFIED",
+    "approval": "Inspect the two capacity columns for the same mount. A zero inode count prevents new files even when free blocks remain."
+  },
+  "operations-capstones-undeployed": {
+    "status": "VERIFIED",
+    "approval": "Only planned services shared with the approved inventory qualify. The deployed inventory removes already present services. Sorting each set uniquely preserves stable comparison and C-locale order."
+  },
+  "file-rotate-staging": {
+    "status": "VERIFIED",
+    "approval": "The staged output names distinguish the outgoing and incoming versions. The report checks the names, byte content and order without requiring a particular copy mechanism."
+  },
+  "operations-capstones-inode-evidence": {
+    "status": "VERIFIED",
+    "approval": "The failure note identifies the affected mount. A separate volume snapshot supplies its remaining block and inode counts. Correlating these sources is necessary to classify the resource failure."
+  },
+  "vim-config-replace": {
+    "status": "VERIFIED",
+    "approval": "Matching the assignment as a complete line prevents a replacement inside REMARK."
+  },
+  "vim-config-delete": {
+    "status": "VERIFIED",
+    "approval": "An anchored assignment prefix selects the retired directive without selecting discussion of retired units."
+  },
+  "vim-config-review": {
+    "status": "VERIFIED",
+    "approval": "The port replacement and the debug deletion use separate exact assignment matches."
+  },
+  "editor-composition-delete-directive": {
+    "status": "VERIFIED",
+    "approval": "A full-line deletion distinguishes the active directive from the comment."
+  },
+  "editor-composition-replace-literal": {
+    "status": "VERIFIED",
+    "approval": "Only the complete port assignment matches the intended replacement."
+  },
+  "editor-composition-hide-comment": {
+    "status": "VERIFIED",
+    "approval": "An anchored comment marker identifies entire lines to omit without disturbing assignments."
+  },
+  "editor-composition-replace-key": {
+    "status": "VERIFIED",
+    "approval": "The equals sign after ENV makes the matching key boundary explicit."
+  },
+  "editor-composition-combine": {
+    "status": "VERIFIED",
+    "approval": "The ownership change and debug deletion can be applied independently and checked against the original."
+  },
+  "editor-composition-append-team": {
+    "status": "VERIFIED",
+    "approval": "Writing after the last addressed line preserves the existing order and adds exactly one directive."
+  },
+  "config-service-audit-exec": {
+    "status": "VERIFIED",
+    "approval": "This launch value may include arguments. Preserve the complete right-hand side."
+  },
+  "config-service-audit-type": {
+    "status": "VERIFIED",
+    "approval": "The Type directive supplies the lifecycle classification. Ignore headings and unrelated directives."
+  },
+  "config-service-audit-description": {
+    "status": "VERIFIED",
+    "approval": "Keep spaces within the description and remove only the directive prefix."
+  },
+  "config-service-audit-exec-path": {
+    "status": "VERIFIED",
+    "approval": "The supplied replacement is the full launch value. Preserve the rest of the unit, including its other service settings."
+  },
+  "config-service-audit-syntax-type": {
+    "status": "VERIFIED",
+    "approval": "Read the accepted type from the evidence. An anchored assignment replacement leaves ExecStart intact."
+  },
+  "config-service-audit-name": {
+    "status": "VERIFIED",
+    "approval": "Use the entire accepted label, including internal spaces. No service directive needs to change."
+  },
+  "config-service-audit-calendar-0": {
+    "status": "VERIFIED",
+    "approval": "The weekday constraint survives normalization together with the implied unrestricted date fields."
+  },
+  "config-service-audit-calendar-1": {
+    "status": "VERIFIED",
+    "approval": "The normalized day-of-month constraint must remain independent of the month and year.",
+    "followup_finding": "The original repeated the same normalization procedure without checking the operational schedule.",
+    "followup_approval": "The current or preceding replay lesson and earlier awk selection cover deriving UTC instants from the unchanged calendar evidence."
+  },
+  "config-service-audit-calendar-2": {
+    "status": "VERIFIED",
+    "approval": "The normalized daily schedule keeps the wildcard date fields and supplies the omitted seconds.",
+    "followup_finding": "The original repeated the same normalization procedure without checking the operational schedule.",
+    "followup_approval": "The current or preceding replay lesson and earlier awk selection cover deriving UTC instants from the unchanged calendar evidence."
+  },
+  "config-service-audit-calendar-3": {
+    "status": "VERIFIED",
+    "approval": "The canonical expression retains the fixed date. The next-occurrence display is separate from the schedule.",
+    "followup_finding": "The original repeated the same normalization procedure without checking the operational schedule.",
+    "followup_approval": "The current or preceding replay lesson and earlier awk selection cover deriving UTC instants from the unchanged calendar evidence."
+  },
+  "compressed-artifacts-gz-head": {
+    "status": "VERIFIED",
+    "approval": "The result is derived from the decoded authoritative log. The requested record boundaries are checked in the report.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "compressed-artifacts-gz-match": {
+    "status": "VERIFIED",
+    "approval": "The result is derived from the decoded authoritative log. The requested record boundaries are checked in the report.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "compressed-artifacts-xz-lines": {
+    "status": "VERIFIED",
+    "approval": "The result is derived from the decoded authoritative log. The requested record boundaries are checked in the report.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "compressed-artifacts-bz-last": {
+    "status": "VERIFIED",
+    "approval": "The result is derived from the decoded authoritative log. The requested record boundaries are checked in the report.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "compressed-artifacts-xz-number": {
+    "status": "VERIFIED",
+    "approval": "The result is derived from the decoded authoritative log. The requested record boundaries are checked in the report.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "compressed-artifacts-archive-select": {
+    "status": "VERIFIED",
+    "approval": "The tar member path qualifies the requested entry beneath evidence. The listing, archived metadata, and other members stay out of the artifact.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "network-http-body": {
+    "status": "VERIFIED",
+    "approval": "The readiness message identifies the listening port. The result includes body bytes only, with no response diagnostics.",
+    "lesson_followups": {
+      "http.local-fixture": "The former example demonstrated only parsing a pasted transcript. The example now shows the real request, local boundary and response stream."
+    }
+  },
+  "network-http-missing": {
+    "status": "VERIFIED",
+    "approval": "A protocol status comes from the HTTP response line. The separate client exit status can indicate that the HTTP response was an error."
+  },
+  "network-http-redirect": {
+    "status": "VERIFIED",
+    "approval": "The redirect and its target produce distinct response status lines. Preserve their order when omitting headers and client messages."
+  },
+  "tls-diagnostics-names": {
+    "status": "VERIFIED",
+    "approval": "Read the DNS entries in the subject alternative name extension. Other attributes and the certificate subject are separate metadata."
+  },
+  "tls-diagnostics-issuer": {
+    "status": "VERIFIED",
+    "approval": "The issuer identified the signing authority in this fixture. Its common name is distinct from the subject and the subject alternative names."
+  },
+  "tls-diagnostics-mismatch": {
+    "status": "VERIFIED",
+    "approval": "Compare the requested hostname with individual complete DNS entries. A substring of another name is insufficient evidence."
+  },
+  "defensive-file-integrity-manifest": {
+    "status": "VERIFIED",
+    "approval": "Resolve manifest names within the case. Omit the failure suffix and other verification messages."
+  },
+  "defensive-file-integrity-triage": {
+    "status": "VERIFIED",
+    "approval": "Correlate the mismatched name with write events that occurred strictly before the alert. Select the highest qualifying numeric second."
+  },
+  "diagnostic-evidence-backup": {
+    "status": "VERIFIED",
+    "approval": "The manifest is the source of both the expected bytes’ digests and report ordering. Use the verifier’s named outcomes."
+  },
+  "defensive-file-integrity-auth": {
+    "status": "VERIFIED",
+    "approval": "The session identifier joins the two files. Keep only sessions with accepted authentication and preserve the change record’s path."
+  },
+  "operations-capstones-automation-contract": {
+    "status": "VERIFIED",
+    "approval": "Read each line without trimming spaces and preserve its argument boundaries. Capture the exit status immediately and stop at the first qualifying row."
+  },
+  "operational-script-assembly-stderr": {
+    "status": "VERIFIED",
+    "approval": "Capture the diagnostic stream independently. Ordinary status output belongs to stdout and does not enter this report."
+  },
+  "operational-script-assembly-fd-merge": {
+    "status": "VERIFIED",
+    "approval": "A common destination preserves the interleaving when the fixture writes the messages sequentially."
+  },
+  "operational-script-assembly-bound-vars": {
+    "status": "VERIFIED",
+    "approval": "The environment assignment reaches the child Bash instance. Quoting keeps the complete multiword value intact."
+  },
+  "operational-script-assembly-array-map": {
+    "status": "VERIFIED",
+    "approval": "Track counts by label and sort after projecting the counts. Repeated labels need not be adjacent."
+  },
+  "process-lifecycle-deadline": {
+    "status": "VERIFIED",
+    "approval": "Capture the deadline command’s numeric result immediately. The report uses the received code rather than interpreting stdout."
+  },
+  "storage-usage-sparse": {
+    "status": "VERIFIED",
+    "approval": "Compare allocated storage and logical length as separate measures. Report the exact logical length alongside the classification."
+  },
+  "storage-usage-fstab": {
+    "status": "VERIFIED",
+    "approval": "Scope the query to the supplied configuration file and retain its source token, including any identifier prefix."
+  },
+  "system-observation-load": {
+    "status": "VERIFIED",
+    "approval": "Treat both thresholds as inclusive numerical conditions and omit the header. A row qualifies when both measurements meet their limits.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "system-observation-memory": {
+    "status": "VERIFIED",
+    "approval": "Store the previous data row’s swap usage even when that row did not qualify. Compare against it before updating the stored value.",
+    "change": "Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "unit-verification-exit-code": {
+    "status": "VERIFIED",
+    "approval": "Read the returned status row, excluding the header, number and classification."
+  },
+  "unit-verification-schedule": {
+    "status": "VERIFIED",
+    "approval": "Select the canonical expression from the parser’s output, independent of the time-dependent next trigger."
+  },
+  "unit-verification-repair": {
+    "status": "VERIFIED",
+    "approval": "The complete candidate establishes the corrected launch value. Offline verification can provide confidence while assembling it."
+  },
+  "script-repeatable-syntax": {
+    "status": "VERIFIED",
+    "approval": "A syntax-only check isolates parse errors without running the candidate or treating runtime results as syntax."
+  },
+  "script-repeatable-reject": {
+    "status": "VERIFIED",
+    "approval": "Keep whitespace within the argument and record the exit code immediately after each invocation. Continue through the whole input file.",
+    "change": "Clarified the evidence or result in the exercise brief."
+  },
+  "script-repeatable-stale": {
+    "status": "VERIFIED",
+    "approval": "Compare the complete desired bytes at each pass. The final line includes the converged state as positive evidence."
+  },
+  "process-lifecycle-priority": {
+    "status": "VERIFIED",
+    "approval": "Compare observations from the child and its launching shell after the child has started its intended program."
+  },
+  "process-observability-fd": {
+    "status": "VERIFIED",
+    "approval": "Use the PID of the Bash instance that owns the open descriptor. The final pathname component is the result.",
+    "change": "Clarified the evidence or result in the exercise brief."
+  },
+  "operational-script-assembly-conditional": {
+    "status": "VERIFIED",
+    "approval": "Capture the worker status before testing it. The status gives an observation separate from the decision."
+  },
+  "operational-script-assembly-file-test": {
+    "status": "VERIFIED",
+    "approval": "Both file predicates apply to the same scratch copy. Its exact byte size is a separate observation."
+  },
+  "identity-permissions-identity": {
+    "status": "VERIFIED",
+    "approval": "A lookup by effective UID identifies the account independently of the name displayed by the shell utility."
+  },
+  "linux-system-views-host": {
+    "status": "VERIFIED",
+    "approval": "Read the live kernel metadata. Report its system name and machine architecture as separate fields."
+  },
+  "local-platform-observations-shell": {
+    "status": "VERIFIED",
+    "approval": "Project the last field of the record for the effective UID. The validator independently resolves the learner account."
+  },
+  "local-platform-observations-kernel-environment": {
+    "status": "VERIFIED",
+    "approval": "Compare the utility’s release report with the kernel-provided text. Keep the actual release string as evidence."
+  },
+  "network-observation-link": {
+    "status": "VERIFIED",
+    "approval": "Select the named local interface and take its name from the listing. Do not include the numeric index or flags."
+  },
+  "network-observation-routes": {
+    "status": "VERIFIED",
+    "approval": "Read the fields identified by the route output’s named tokens. Their exact positions can vary with other route metadata."
+  },
+  "inventory-kernel-ipv4": {
+    "status": "VERIFIED",
+    "approval": "Select the field following the IPv4 family marker. The prefix length is part of the observation."
+  },
+  "inventory-kernel-route": {
+    "status": "VERIFIED",
+    "approval": "Read the selected device and source from the route lookup. Compare the source address with the device’s IPv4 addresses after dropping their prefix lengths."
+  },
+  "dns-private-address": {
+    "status": "VERIFIED",
+    "approval": "The explicit A type selects the IPv4 resource record. The body of that one answer supplies the output.",
+    "lesson_followups": {
+      "dns.local-records": "The former example parsed an invented answer without demonstrating how to query the server."
+    }
+  },
+  "dns-private-families": {
+    "status": "VERIFIED",
+    "approval": "Query the record types separately and keep the required family order. The colon-separated IPv6 value is a single field."
+  },
+  "dns-private-negative": {
+    "status": "VERIFIED",
+    "approval": "Use the full returned status and answer count. An existing name can have no requested record type, while a nonexistent name returns a distinct DNS status."
+  },
+  "udp-tcp-local-ttl": {
+    "status": "VERIFIED",
+    "approval": "The TTL is the numeric field after the owner name. It does not appear in short address-only output."
+  },
+  "udp-tcp-local-mail-address": {
+    "status": "VERIFIED",
+    "approval": "The returned data is the IPv4 answer for this owner. The owner label and TTL are separate fields."
+  },
+  "udp-tcp-local-tcp-delivery": {
+    "status": "VERIFIED",
+    "approval": "Use matching TCP modes for the server and supplied client. Read the response only after the server announces its port."
+  },
+  "udp-tcp-local-udp-delivery": {
+    "status": "VERIFIED",
+    "approval": "Pass status as the single request operand to the UDP client. Preserve the actual server response."
+  },
+  "udp-tcp-local-udp-invalid": {
+    "status": "VERIFIED",
+    "approval": "The supplied service decides whether inventory is supported. Preserve the complete application response from that request."
+  },
+  "ssh-public-inventory-format": {
+    "status": "VERIFIED",
+    "approval": "The final inventory field contains the algorithm. A multiword comment does not shift the final-field address."
+  },
+  "ssh-public-inventory-label": {
+    "status": "VERIFIED",
+    "approval": "Each line gives a directly comparable fingerprint. The administrative comments are not included in either fingerprint."
+  },
+  "ssh-public-inventory-audit": {
+    "status": "VERIFIED",
+    "approval": "Compare the complete fingerprint of every public key. Ignore label differences and omit the approved entries."
+  },
+  "operational-script-assembly-here-string": {
+    "status": "VERIFIED",
+    "approval": "The shell value contains the words for the counter. Adding an input newline at the end does not add a word."
+  },
+  "operational-script-assembly-fd-close": {
+    "status": "VERIFIED",
+    "approval": "A read from the attached descriptor returns the first record. Close the descriptor after use and preserve the record text."
+  },
+  "local-system-views-path-chain": {
+    "status": "VERIFIED",
+    "approval": "Resolve the full path chain. The report contains the final component as a basename, without parent directories."
+  },
+  "local-system-views-filesystem-type": {
+    "status": "VERIFIED",
+    "approval": "The mount target is the mount point reported by the live system. Do not substitute the filesystem type or file’s own path."
+  },
+  "udp-tcp-local-owner-name": {
+    "status": "VERIFIED",
+    "approval": "Inspect the returned answer row rather than the query question. The owner is the first answer field."
+  },
+  "compressed-artifacts-sha256": {
+    "status": "VERIFIED",
+    "approval": "The report includes both the named input and its comparison result. Resolve the manifest’s relative filename within the case."
+  },
+  "compressed-artifacts-sha512": {
+    "status": "VERIFIED",
+    "approval": "The report includes both the named input and its comparison result. Resolve the manifest’s relative filename within the case."
+  },
+  "compressed-artifacts-md5": {
+    "status": "VERIFIED",
+    "approval": "The report includes both the named input and its comparison result. Resolve the manifest’s relative filename within the case."
+  },
+  "storage-scratch-allocate": {
+    "status": "VERIFIED",
+    "approval": "A sparse placeholder has the right logical size but lacks the required reserved blocks. The artifact also checks that the unwritten file contains only zero bytes.",
+    "followup_finding": "“Empty” and “reads as zero bytes” could both mean a zero-length file.",
+    "followup_approval": "The revised brief states the relevant evidence and accepted outcome. Theory and example locations remain tied to the unlock sequence."
+  },
+  "storage-scratch-truncate": {
+    "status": "VERIFIED",
+    "approval": "Extending an empty regular file produces zero-valued reads within the extended length. The validator checks the actual bytes and size."
+  },
+  "storage-scratch-preserve": {
+    "status": "VERIFIED",
+    "approval": "The validator measures both the actual mode and copied bytes. A report describing the requested mode is insufficient."
+  },
+  "storage-scratch-touch-time": {
+    "status": "VERIFIED",
+    "approval": "The copied record establishes the bytes. The validator checks the exact UTC instant on the artifact itself."
+  },
+  "file-create-layout": {
+    "status": "VERIFIED",
+    "approval": "Read the plan to distinguish entries from their parent paths. Inspect the final tree after removing the empty obsolete directory.",
+    "followup_finding": "The brief gave away the resulting paths and the validator accepted a text inventory without an actual directory tree.",
+    "followup_approval": "The layout plan is readable at this slot. Current directory-creation instruction and the earlier archive handover lesson cover building and packaging the tree."
+  },
+  "archive-restore-members": {
+    "status": "VERIFIED",
+    "approval": "The archive’s recorded names are the source of truth. Sorting the names does not change or extract the archive.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "archive-formats-format": {
+    "status": "VERIFIED",
+    "approval": "The format comes from inspecting the decoded transport envelope. The recovered content supplies independent evidence beyond the classification.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "archive-formats-decoded": {
+    "status": "VERIFIED",
+    "approval": "Decode the transported data before comparing bytes. The labelled patch identifies precisely what changes relative to the baseline.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "archive-formats-fallback": {
+    "status": "VERIFIED",
+    "approval": "A checked bzip2 archive provides the stock record. Extract the named member while leaving its transport and alternate case file alone.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "compressed-artifacts-archive-diff": {
+    "status": "VERIFIED",
+    "approval": "A labelled patch reports actual changed lines and establishes which archived bytes were compared.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "operations-capstones-backup-hash": {
+    "status": "VERIFIED",
+    "approval": "Stream the exact archived member bytes into the checksum utility. Preserve the whole digest without emitting the stderr stream, archive metadata or a pathname.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "operations-capstones-backup-compare": {
+    "status": "VERIFIED",
+    "approval": "Restore the named inert archive members into a disposable location. Resolve manifest names relative to the restored directory and preserve the verifier’s two named outcomes.",
+    "change": "Added independent authoritative archived evidence, a guided example and a reference that consumes the archive."
+  },
+  "kernel-runtime-topology": {
+    "status": "VERIFIED",
+    "approval": "Distinct logical CPU rows are the evidence. The validator checks the operating system’s online processor count independently."
+  },
+  "local-system-views-udev": {
+    "status": "VERIFIED",
+    "approval": "Submit the observed version directly. The validator queries the same installed package with a fixed, read-only invocation."
+  },
+  "udp-tcp-local-class": {
+    "status": "VERIFIED",
+    "approval": "The class states the answer’s DNS namespace, while the last field carries the address. Retaining both fields supplies the observed answer."
+  },
+  "file-install-truncate": {
+    "status": "VERIFIED",
+    "finding": "The text report leaves both the installed original and shortened copy unverified.",
+    "approval": "The two archive members retain separate size, content and mode evidence. The original case is unchanged.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "identity-permissions-defaults": {
+    "status": "VERIFIED",
+    "finding": "The requested file and directory modes can be reported without creating either entry.",
+    "approval": "The validator checks both types and actual mode bits from the archive headers.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "identity-permissions-repair": {
+    "status": "VERIFIED",
+    "finding": "The report can contain the two requested modes while the copied tree has different permissions or contents.",
+    "approval": "The handover checks the private directory and report independently without requiring privileged access to the working tree.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "process-lifecycle-parent": {
+    "status": "VERIFIED",
+    "finding": "The parent PID comparison is represented by a constant message after the child has already exited.",
+    "approval": "Correlating the parent ID distinguishes sibling workers with the same name.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "process-observability-name": {
+    "status": "VERIFIED",
+    "finding": "The expected text contains neither the process match nor evidence that the matching child was the learner’s worker.",
+    "approval": "Checking both fields excludes names containing sleep and workers from unrelated controllers.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "process-observability-hold": {
+    "status": "VERIFIED",
+    "finding": "The final message can be accepted with no held descriptor or open file.",
+    "approval": "PID and descriptor number together identify the scoped open file.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "system-observation-limit": {
+    "status": "VERIFIED",
+    "finding": "The submitted number is already the requested limit and does not establish that the hard limit is unchanged.",
+    "approval": "Checking both pairs rules out a limit change that also moved the ceiling.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "linux-system-views-namespace": {
+    "status": "VERIFIED",
+    "finding": "The accepted type prefix is already supplied as the namespace name.",
+    "approval": "Using the complete link target separates shared namespaces from identical type labels.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "unit-verification-executable": {
+    "status": "VERIFIED",
+    "finding": "A binary label is accepted without identifying a specific unit candidate or diagnostic.",
+    "approval": "The three candidates are attributable to individual offline checks. The brief identifies the candidate set, ordering and result labels.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Clarified the evidence or result in the exercise brief."
+  },
+  "kernel-runtime-affinity": {
+    "status": "VERIFIED",
+    "finding": "The accepted phrase does not identify the selected CPU or prove the child was restricted to it.",
+    "approval": "An exact singleton match excludes both wider CPU ranges and single CPUs other than the parent’s first.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "storage-scratch-rename": {
+    "status": "VERIFIED",
+    "finding": "The verdict does not contain evidence about the inode identified before and after renaming.",
+    "approval": "The final inventory confirms the migration outcome. Inode continuity is demonstrated by renaming inside the disposable filesystem.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "storage-scratch-hard-link": {
+    "status": "VERIFIED",
+    "finding": "A constant link count is accepted and the generic regular-file validator rejects shared inodes.",
+    "approval": "The validator follows only in-archive hard-link relationships and accepts either order of the two linked names.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "storage-scratch-symbolic-target": {
+    "status": "VERIFIED",
+    "finding": "The supplied target string is also the complete accepted answer.",
+    "approval": "The archive retains the link as a link and verifies its scoped target path separately from the data.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "storage-scratch-empty-dir": {
+    "status": "VERIFIED",
+    "finding": "The expected remaining name appears in the brief and the validator never inspects the final tree.",
+    "approval": "Exact archive membership checks the absence of old as well as the retained current data.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "storage-scratch-dot-path": {
+    "status": "VERIFIED",
+    "finding": "The report echoes the required mode without confirming the nested directory exists.",
+    "approval": "The archive records both directory types and their exact names and permissions.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract."
+  },
+  "storage-scratch-attrs": {
+    "status": "VERIFIED",
+    "finding": "A fixed label is accepted even when no filesystem attributes were inspected.",
+    "approval": "Match the d flag in the attribute field rather than the filename.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-enumerate": {
+    "status": "VERIFIED",
+    "finding": "A fixed message is accepted without evidence from the owner shell’s job table.",
+    "approval": "The worker name and Running state jointly scope the table projection.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-background": {
+    "status": "VERIFIED",
+    "finding": "The task reveals the expected exit code and no check observes the stopped-to-running transition.",
+    "approval": "The saved transition record distinguishes background resumption from foreground work and unfinished jobs.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-foreground": {
+    "status": "VERIFIED",
+    "finding": "The brief reveals the only accepted value even if the job never reaches the foreground.",
+    "approval": "Foreground placement and terminal status qualify a job independently of the numeric exit value.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-disown": {
+    "status": "VERIFIED",
+    "finding": "A constant message cannot prove that a live worker left Bash’s job table.",
+    "approval": "A job disappearing from the owner table while the process remains alive is distinct from an exited job.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-hup": {
+    "status": "VERIFIED",
+    "finding": "The accepted output can be copied directly from the input without involving an interrupted process.",
+    "approval": "The requested evidence combines SIGHUP delivery with an independently observed normal exit.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-deprioritize": {
+    "status": "VERIFIED",
+    "finding": "The requested adjustment is also the complete expected report.",
+    "approval": "A greater niceness is a lower scheduling priority. Calculate the change from observed values.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-limits": {
+    "status": "VERIFIED",
+    "finding": "Both numbers in the accepted report are present in the task statement.",
+    "approval": "Compare both observed fields against the requested value. A correct soft limit alone does not qualify.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-io": {
+    "status": "VERIFIED",
+    "finding": "The desired idle label is also the only accepted artifact.",
+    "approval": "The observed class is checked separately from the planned value; unrelated idle workers are outside scope.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "shell-job-practice-wait-code": {
+    "status": "VERIFIED",
+    "finding": "The expected artifact can be copied from the requested exit-code record.",
+    "approval": "The capture identifies completed workers and their final status. The output uses launch order even when completion order differs.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "local-system-views-network-namespace": {
+    "status": "VERIFIED",
+    "finding": "The success phrase does not prove that a network namespace was identified.",
+    "approval": "Choose the network type and deduplicate its namespace IDs without confusing them with representative PIDs.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "local-system-views-groups": {
+    "status": "VERIFIED",
+    "finding": "The fixed membership message does not include the actual group information.",
+    "approval": "The scoped account and membership role distinguish the effective identity from supplementary grants.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "local-system-views-loopback-neighbors": {
+    "status": "VERIFIED",
+    "finding": "The fixture yields a zero-neighbor result with no positive observation of the intended interface.",
+    "approval": "The scope records prove lo was covered even though its measured count is zero. The nonzero eth-lab control and FAILED row test the counting boundary.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Clarified the evidence or result in the exercise brief."
+  },
+  "local-system-views-boot-load": {
+    "status": "VERIFIED",
+    "finding": "The accepted phrase is fixed and the live load values can change before validation.",
+    "approval": "Both comparisons are numeric and strict. Preserve the printed load value precisely as measured.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "udp-tcp-local-tcp-listener": {
+    "status": "VERIFIED",
+    "finding": "The known TCP state label is accepted without inspecting the scoped listener.",
+    "approval": "The port binds the observation to the process this exercise launched. The report retains the other socket fields as independent evidence.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Clarified the evidence or result in the exercise brief.",
+    "followup_finding": "This was a second copy of the earlier TCP listener inventory with only the address and backlog changed.",
+    "followup_approval": "The current lifecycle lesson combines previously taught child management and an exact socket filter. The report covers the transition from available to absent."
+  },
+  "udp-tcp-local-udp-bound": {
+    "status": "VERIFIED",
+    "finding": "The known UDP state label is accepted without inspecting the scoped socket.",
+    "approval": "The port binds the observation to the process this exercise launched. The report retains the other socket fields as independent evidence.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Clarified the evidence or result in the exercise brief."
+  },
+  "udp-tcp-local-separate-sockets": {
+    "status": "VERIFIED",
+    "finding": "A fixed assertion neither proves the UDP binding nor rules out a TCP listener.",
+    "approval": "Join on address and port together. A TCP listener at the same port on another address is a different endpoint.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "local-platform-observations-fs-size": {
+    "status": "VERIFIED",
+    "finding": "The accepted label provides neither the path’s available block count nor any evidence of its mount.",
+    "approval": "Use the actual available count and a strict threshold. Preserve the reported unit.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  },
+  "local-platform-observations-fs-inodes": {
+    "status": "VERIFIED",
+    "finding": "The fixed label hides the inode count and is accepted even if no mounted filesystem was queried.",
+    "approval": "A positive block count distinguishes inode exhaustion from other capacity failures.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements.",
+    "followup_finding": "The objective and evidence used different units for available capacity.",
+    "followup_approval": "The revised brief states the relevant evidence and accepted outcome. Theory and example locations remain tied to the unlock sequence."
+  },
+  "local-platform-observations-mount-crosscheck": {
+    "status": "VERIFIED",
+    "finding": "The fixed success phrase does not include the actual filesystem type or show that both observations cover the requested mount.",
+    "approval": "Match exact mount targets; missing records are outside the disagreement report and differing row order cannot shift the pairs.",
+    "change": "Replaced the former fixed verdict with the stated acceptance contract. Removed the unused case from Available Evidence and identified the actual input. Put source evidence and field information in Available Evidence and kept the output criteria in Requirements."
+  }
+}

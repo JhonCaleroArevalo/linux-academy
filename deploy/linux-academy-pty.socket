@@ -1,0 +1,16 @@
+[Unit]
+Description=Linux Academy terminal socket
+Requires=srv-academy.mount
+After=srv-academy.mount
+
+[Socket]
+ListenStream=/run/linux-academy-pty.sock
+SocketUser=academy-web
+SocketGroup=academy-web
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

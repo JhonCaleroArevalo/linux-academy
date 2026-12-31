@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rank medal development gallery</title>
+  <link rel="stylesheet" href="../academy/static/assets/academy.css">
+  <style>
+    main { max-width: 1232px; margin: auto; padding: 24px; }
+    h1 { margin: 0 0 12px; }
+    #gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    figure { display: grid; justify-items: center; margin: 0; padding: 4px 8px 12px; }
+    figcaption { display: flex; align-items: center; gap: 8px; font-weight: 650; }
+    figcaption img { object-fit: contain; }
+    @media (max-width: 840px) { #gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+  <script type="module" src="./rank-medal-gallery.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Rank medal development gallery</h1>
+    <div id="gallery"></div>
+  </main>
+</body>
+</html>

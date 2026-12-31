@@ -1,0 +1,722 @@
+[
+  {
+    "id": "RF-0027",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which /proc/PID/status field reports resident memory for a Linux process?",
+    "options": [
+      "VmSize",
+      "VmSwap",
+      "Threads",
+      "VmRSS"
+    ],
+    "answer": 3,
+    "explanation": "VmRSS is an approximate resident-set size. VmSize measures virtual memory size.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_status.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0028",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which cgroup v2 file reports current memory use for a cgroup and its descendants?",
+    "options": [
+      "memory.current",
+      "memory.max",
+      "memory.high",
+      "memory.events"
+    ],
+    "answer": 0,
+    "explanation": "memory.current reports bytes in use. memory.max and memory.high are limit controls.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files"
+    ]
+  },
+  {
+    "id": "RF-0044",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which procfs file reports the command line supplied to the running Linux kernel?",
+    "options": [
+      "/proc/version",
+      "/proc/cmdline",
+      "/proc/modules",
+      "/proc/filesystems"
+    ],
+    "answer": 1,
+    "explanation": "/proc/cmdline exposes the kernel boot arguments for the running system.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_cmdline.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0059",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which procfs file lists the mount table as seen by the calling process, with mount IDs and parent IDs?",
+    "options": [
+      "/proc/filesystems",
+      "/proc/self/maps",
+      "/proc/self/mountinfo",
+      "/proc/devices"
+    ],
+    "answer": 2,
+    "explanation": "mountinfo records mounts in the process's mount namespace and includes per-mount IDs and their parent relationships.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_mountinfo.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0143",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "What does /proc/filesystems list?",
+    "options": [
+      "Storage UUIDs",
+      "All on-disk partitions",
+      "Filesystem types supported by the current kernel",
+      "All mounted directories"
+    ],
+    "answer": 2,
+    "explanation": "The list identifies supported filesystem implementations.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_filesystems.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0144",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which procfs file lists currently loaded kernel modules?",
+    "options": [
+      "/proc/interrupts",
+      "/proc/filesystems",
+      "/proc/modules",
+      "/proc/devices"
+    ],
+    "answer": 2,
+    "explanation": "/proc/modules exposes the loaded module list.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_modules.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0145",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which command formats information from /proc/modules?",
+    "options": [
+      "modinfo",
+      "lsmod",
+      "lsof",
+      "lsblk"
+    ],
+    "answer": 1,
+    "explanation": "lsmod displays loaded module sizes and use counts.",
+    "references": [
+      "https://manpages.debian.org/trixie/kmod/lsmod.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0146",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which command displays metadata about a kernel module file?",
+    "options": [
+      "uname",
+      "depmod",
+      "modinfo",
+      "lsmod"
+    ],
+    "answer": 2,
+    "explanation": "modinfo extracts fields such as filename, description, and parameters.",
+    "references": [
+      "https://manpages.debian.org/trixie/kmod/modinfo.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0147",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "What does /proc/version describe?",
+    "options": [
+      "The running kernel build and version",
+      "The shell startup profile",
+      "File descriptor ABI numbers",
+      "The newest installed Debian package"
+    ],
+    "answer": 0,
+    "explanation": "This file combines kernel version information with compiler and build details.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_version.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0148",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which procfs file describes detected processors and CPU features?",
+    "options": [
+      "/proc/uptime",
+      "/proc/cpuinfo",
+      "/proc/iomem",
+      "/proc/meminfo"
+    ],
+    "answer": 1,
+    "explanation": "CPU identification and feature lines appear in cpuinfo.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_cpuinfo.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0149",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which tool summarizes CPU architecture and topology?",
+    "options": [
+      "lsipc",
+      "lsblk",
+      "lsns",
+      "lscpu"
+    ],
+    "answer": 3,
+    "explanation": "lscpu gathers topology from sysfs, procfs and related sources.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/lscpu.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0150",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which /proc/meminfo field estimates memory available to start new applications without swapping?",
+    "options": [
+      "Cached",
+      "MemAvailable",
+      "MemTotal",
+      "SwapTotal"
+    ],
+    "answer": 1,
+    "explanation": "MemAvailable estimates reusable resources and headroom together.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_meminfo.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0151",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "What is the first value in /proc/uptime?",
+    "options": [
+      "Number of runnable threads",
+      "Seconds since boot",
+      "Total CPU idle time",
+      "Wall-clock seconds since 1970"
+    ],
+    "answer": 1,
+    "explanation": "The first field is elapsed system uptime in seconds.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_uptime.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0152",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "What does dmesg normally display?",
+    "options": [
+      "Records in Bash history",
+      "Messages from the kernel ring buffer",
+      "All service unit files",
+      "TCP receive queues"
+    ],
+    "answer": 1,
+    "explanation": "dmesg reads kernel messages subject to current access policy.",
+    "references": [
+      "https://manpages.debian.org/trixie/util-linux/dmesg.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0153",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Where is the sysfs object hierarchy commonly mounted?",
+    "options": [
+      "/proc",
+      "/boot",
+      "/sys",
+      "/var/lib"
+    ],
+    "answer": 2,
+    "explanation": "/sys exposes kernel objects and their attributes through sysfs.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/sysfs.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0154",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "What does /proc/self identify for a reader?",
+    "options": [
+      "The reader's own process directory",
+      "The current tty's login shell",
+      "The most recently started process",
+      "PID 1"
+    ],
+    "answer": 0,
+    "explanation": "/proc/self resolves to the process accessing it.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0155",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which procfs link points to a process's executed file?",
+    "options": [
+      "/proc/PID/exe",
+      "/proc/PID/cwd",
+      "/proc/PID/ns",
+      "/proc/PID/root"
+    ],
+    "answer": 0,
+    "explanation": "exe identifies the executable associated with the process.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_exe.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0156",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which procfs link identifies a process's current working directory?",
+    "options": [
+      "/proc/PID/maps",
+      "/proc/PID/cwd",
+      "/proc/PID/exe",
+      "/proc/PID/comm"
+    ],
+    "answer": 1,
+    "explanation": "cwd resolves to the current directory of that process.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_cwd.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0157",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "What does an entry in /proc/PID/fd represent?",
+    "options": [
+      "A memory page",
+      "A registered signal handler",
+      "An open file descriptor",
+      "An installed module"
+    ],
+    "answer": 2,
+    "explanation": "Each numeric entry corresponds to a descriptor belonging to the process.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_fd.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0158",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which procfs file lists a process's mapped memory ranges and their permissions?",
+    "options": [
+      "/proc/PID/comm",
+      "/proc/PID/cgroup",
+      "/proc/PID/maps",
+      "/proc/PID/status"
+    ],
+    "answer": 2,
+    "explanation": "maps exposes address ranges, access flags and backing paths where present.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_maps.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0159",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which directory contains one subdirectory per thread for a process?",
+    "options": [
+      "/proc/PID/ns",
+      "/proc/PID/fd",
+      "/proc/PID/task",
+      "/proc/PID/map_files"
+    ],
+    "answer": 2,
+    "explanation": "Linux exposes each task under the process's task directory.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_pid_task.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0160",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which namespace isolates process IDs?",
+    "options": [
+      "IPC",
+      "Mount",
+      "UTS",
+      "PID"
+    ],
+    "answer": 3,
+    "explanation": "PID namespaces give processes separate identifier views.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0161",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which namespace isolates a process's visible mount points?",
+    "options": [
+      "User",
+      "Mount",
+      "UTS",
+      "IPC"
+    ],
+    "answer": 1,
+    "explanation": "A mount namespace provides its own mount table.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0162",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which namespace allows separate hostname and domain name values?",
+    "options": [
+      "Network",
+      "Time",
+      "PID",
+      "UTS"
+    ],
+    "answer": 3,
+    "explanation": "The UTS namespace isolates hostname and NIS domain name.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/uts_namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0163",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "Which namespace can map process user and group IDs to different IDs outside it?",
+    "options": [
+      "Cgroup",
+      "User",
+      "Mount",
+      "PID"
+    ],
+    "answer": 1,
+    "explanation": "User namespaces define UID and GID mappings across their boundaries.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/user_namespaces.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0164",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "What do Linux cgroups primarily provide?",
+    "options": [
+      "A virtual kernel release string",
+      "A new filesystem path syntax",
+      "Signal number translation",
+      "Hierarchical resource accounting and controls"
+    ],
+    "answer": 3,
+    "explanation": "Controllers organize processes and apply resource policies by group.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/cgroups.7.en.html"
+    ]
+  },
+  {
+    "id": "RF-0165",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "In cgroup v2, which file lists the process IDs directly belonging to a cgroup?",
+    "options": [
+      "cgroup.controllers",
+      "cgroup.events",
+      "cgroup.subtree_control",
+      "cgroup.procs"
+    ],
+    "answer": 3,
+    "explanation": "cgroup.procs lists processes in that group.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    ]
+  },
+  {
+    "id": "RF-0166",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which cgroup v2 file lists controllers available to enable for children?",
+    "options": [
+      "cgroup.controllers",
+      "cpu.stat",
+      "cgroup.events",
+      "cgroup.procs"
+    ],
+    "answer": 0,
+    "explanation": "cgroup.controllers exposes available controllers for the group.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    ]
+  },
+  {
+    "id": "RF-0167",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which cgroup v2 memory control imposes a hard memory usage limit?",
+    "options": [
+      "memory.events",
+      "memory.low",
+      "memory.max",
+      "memory.current"
+    ],
+    "answer": 2,
+    "explanation": "memory.max is the group's hard memory limit.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    ]
+  },
+  {
+    "id": "RF-0168",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which cgroup v2 file sets a hard limit on the number of tasks?",
+    "options": [
+      "cpu.weight",
+      "pids.current",
+      "cgroup.procs",
+      "pids.max"
+    ],
+    "answer": 3,
+    "explanation": "The PID controller limits task creation through pids.max.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    ]
+  },
+  {
+    "id": "RF-0169",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which cgroup v2 control specifies the CPU bandwidth quota and period?",
+    "options": [
+      "cpu.weight",
+      "cpu.max",
+      "cpuset.cpus.effective",
+      "cpu.stat"
+    ],
+    "answer": 1,
+    "explanation": "The two values in cpu.max define maximum bandwidth per period.",
+    "references": [
+      "https://docs.kernel.org/admin-guide/cgroup-v2.html"
+    ]
+  },
+  {
+    "id": "RF-0170",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which limit controls the maximum open descriptor number plus one for a process?",
+    "options": [
+      "RLIMIT_NOFILE",
+      "RLIMIT_NPROC",
+      "RLIMIT_MEMLOCK",
+      "RLIMIT_STACK"
+    ],
+    "answer": 0,
+    "explanation": "RLIMIT_NOFILE bounds descriptor allocation.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/getrlimit.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0171",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which resource limit governs maximum core dump size?",
+    "options": [
+      "RLIMIT_DATA",
+      "RLIMIT_CORE",
+      "RLIMIT_RSS",
+      "RLIMIT_NICE"
+    ],
+    "answer": 1,
+    "explanation": "RLIMIT_CORE is the maximum file size for a core dump in bytes.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/getrlimit.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0172",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which sysctl restricts unprivileged reads of the kernel message buffer?",
+    "options": [
+      "kernel.pid_max",
+      "kernel.core_uses_pid",
+      "kernel.dmesg_restrict",
+      "kernel.threads-max"
+    ],
+    "answer": 2,
+    "explanation": "dmesg_restrict requires suitable privilege for kernel message access.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_sys_kernel.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0173",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "Which tasks contribute to Linux load average in addition to runnable tasks?",
+    "options": [
+      "Tasks in uninterruptible sleep",
+      "Processes sleeping interruptibly by timer",
+      "Tasks paused by a debugger",
+      "Completed zombie processes"
+    ],
+    "answer": 0,
+    "explanation": "Load counts runnable tasks and tasks in uninterruptible sleep.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_loadavg.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0174",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "intermediate",
+    "prompt": "What does the aggregate cpu row in /proc/stat report?",
+    "options": [
+      "Available CPU features",
+      "Per-process scheduler priorities",
+      "Current CPU clock speed",
+      "Cumulative CPU time counters"
+    ],
+    "answer": 3,
+    "explanation": "The row aggregates time spent in states such as user, system and idle.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_stat.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0175",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "foundational",
+    "prompt": "Which procfs file shows interrupt counts by CPU?",
+    "options": [
+      "/proc/statm",
+      "/proc/zoneinfo",
+      "/proc/interrupts",
+      "/proc/sysrq-trigger"
+    ],
+    "answer": 2,
+    "explanation": "The display lists interrupt sources and counters per CPU.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/proc_interrupts.5.en.html"
+    ]
+  },
+  {
+    "id": "RF-0176",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "In mmap, what does MAP_PRIVATE mean for writes through a file-backed mapping?",
+    "options": [
+      "Immediate writes to the backing file",
+      "Automatic execution permission",
+      "A shared mapping for all processes",
+      "Private copy-on-write changes"
+    ],
+    "answer": 3,
+    "explanation": "Private writes change the process's view without updating the underlying file.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/mmap.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0177",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "What kernel object does eventfd expose through a descriptor?",
+    "options": [
+      "An event counter",
+      "An IPv6 routing table",
+      "A child process exit code",
+      "A file mapping"
+    ],
+    "answer": 0,
+    "explanation": "eventfd provides a pollable counter for notification.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages-dev/eventfd.2.en.html"
+    ]
+  },
+  {
+    "id": "RF-0178",
+    "revision": 1,
+    "category": "Kernel & System Architecture",
+    "difficulty": "advanced",
+    "prompt": "What is epoll designed to monitor?",
+    "options": [
+      "Shell history lines",
+      "Inode generation numbers",
+      "CPU topology changes only",
+      "Readiness of many file descriptors"
+    ],
+    "answer": 3,
+    "explanation": "epoll keeps an interest list and reports ready descriptors.",
+    "references": [
+      "https://manpages.debian.org/trixie/manpages/epoll.7.en.html"
+    ]
+  }
+]

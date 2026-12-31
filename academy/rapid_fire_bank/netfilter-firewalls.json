@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "RF-0023",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables family supports both IPv4 and IPv6 in one table?",
+    "options": [
+      "ip",
+      "ip6",
+      "arp",
+      "inet"
+    ],
+    "answer": 3,
+    "explanation": "Tables in the inet family can contain rules for both IP versions.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0024",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Two nftables base chains share a hook and priority values are −10 and 0. Which priority runs first?",
+    "options": [
+      "−10",
+      "0",
+      "The chain with more rules",
+      "The chain declared last"
+    ],
+    "answer": 0,
+    "explanation": "At a given hook, a lower numeric priority runs before a higher one.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0042",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "In an nftables base chain, when is its default policy applied to a packet?",
+    "options": [
+      "When traversal reaches the end without a terminal verdict",
+      "Before evaluating the first rule",
+      "Whenever any single rule does not match",
+      "Only when an earlier rule increments a counter"
+    ],
+    "answer": 0,
+    "explanation": "The chain's default policy determines what happens when no terminal verdict has been reached by the end of traversal.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0057",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which Netfilter hook handles a routed packet passing through a host on its way to another host?",
+    "options": [
+      "input",
+      "forward",
+      "output",
+      "ingress only"
+    ],
+    "answer": 1,
+    "explanation": "The forward hook processes packets routed through the machine. Locally delivered and locally originated packets take different paths.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0806",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "What is an nftables table used to contain?",
+    "options": [
+      "Routing socket queues",
+      "User passwords",
+      "Chains, sets and related objects",
+      "Filesystem mount records"
+    ],
+    "answer": 2,
+    "explanation": "A table groups objects within one address family.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0807",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "In nftables, what does a chain organize?",
+    "options": [
+      "Interfaces",
+      "Rules",
+      "DNS records",
+      "Kernel modules"
+    ],
+    "answer": 1,
+    "explanation": "A chain is an ordered list of rules.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0808",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What distinguishes an nftables base chain from a regular chain?",
+    "options": [
+      "It is attached directly to a network hook",
+      "Its rules are evaluated alphabetically",
+      "It has no rules",
+      "It only accepts IPv6"
+    ],
+    "answer": 0,
+    "explanation": "A base chain registers with a hook; regular chains are reached through rule actions.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0809",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables action can invoke a regular chain and then return to the calling chain?",
+    "options": [
+      "reject",
+      "drop",
+      "goto",
+      "jump"
+    ],
+    "answer": 3,
+    "explanation": "jump saves a return location.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0810",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "How does nftables goto differ from jump?",
+    "options": [
+      "It only matches UDP",
+      "It ignores the target chain policy",
+      "It does not add a return point to the calling chain",
+      "It clears packet counters"
+    ],
+    "answer": 2,
+    "explanation": "goto transfers control without pushing the current location.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0811",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does return do in a regular nftables chain reached with jump?",
+    "options": [
+      "Forces acceptance on every later hook",
+      "Always drops the packet",
+      "Stops conntrack globally",
+      "Resumes evaluation after the calling jump"
+    ],
+    "answer": 3,
+    "explanation": "return goes back to the last saved jump location.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0812",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "Which nftables verdict discards a packet silently?",
+    "options": [
+      "return",
+      "accept",
+      "reject",
+      "drop"
+    ],
+    "answer": 3,
+    "explanation": "drop discards the packet without generating a rejection.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0813",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables verdict normally sends an error response when denying traffic?",
+    "options": [
+      "accept",
+      "continue",
+      "reject",
+      "drop"
+    ],
+    "answer": 2,
+    "explanation": "reject drops and may respond with an appropriate ICMP error or TCP reset.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0814",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Can a packet accepted by one nftables base chain still be dropped by a later chain on the path?",
+    "options": [
+      "Only if the source port is zero",
+      "Only if the packet contains no headers",
+      "Yes, a later chain may still drop it",
+      "No, accept prevents all later hooks"
+    ],
+    "answer": 2,
+    "explanation": "Acceptance finishes the current chain; later processing can still filter the packet.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0815",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which Netfilter hook normally handles packets destined to local sockets?",
+    "options": [
+      "postrouting",
+      "output",
+      "forward",
+      "input"
+    ],
+    "answer": 3,
+    "explanation": "The input hook processes local inbound delivery.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0816",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which Netfilter hook normally handles packets generated by local processes?",
+    "options": [
+      "ingress",
+      "output",
+      "forward",
+      "input"
+    ],
+    "answer": 1,
+    "explanation": "Local traffic starts outbound processing at output.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0817",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which Netfilter hook runs before the routing decision for ordinary incoming IP traffic?",
+    "options": [
+      "prerouting",
+      "input",
+      "forward",
+      "postrouting"
+    ],
+    "answer": 0,
+    "explanation": "Prerouting processes incoming packets before route lookup.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0818",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which Netfilter hook runs after the normal routing decision, just before an outgoing packet leaves?",
+    "options": [
+      "postrouting",
+      "prerouting",
+      "input",
+      "ingress"
+    ],
+    "answer": 0,
+    "explanation": "Postrouting runs after interface selection.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0819",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables hook can filter packets very early on a specific incoming device?",
+    "options": [
+      "output",
+      "forward",
+      "ingress",
+      "postrouting"
+    ],
+    "answer": 2,
+    "explanation": "Ingress attaches to the incoming device before the typical IP hooks.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0820",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables family is meant for rule processing on Linux Ethernet bridges?",
+    "options": [
+      "bridge",
+      "ip6",
+      "arp",
+      "inet"
+    ],
+    "answer": 0,
+    "explanation": "The bridge family operates within the bridge forwarding path.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0821",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables family filters ARP packets directly?",
+    "options": [
+      "arp",
+      "ip6",
+      "ip",
+      "inet"
+    ],
+    "answer": 0,
+    "explanation": "The arp family handles ARP layer-two messages.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0822",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "Which nftables command displays the complete active ruleset?",
+    "options": [
+      "nft monitor trace",
+      "nft list hooks",
+      "nft list tables",
+      "nft list ruleset"
+    ],
+    "answer": 3,
+    "explanation": "list ruleset prints tables and their contents.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0823",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "Which nftables flag checks a ruleset command for validity without applying its changes?",
+    "options": [
+      "-a",
+      "-c",
+      "-n",
+      "-j"
+    ],
+    "answer": 1,
+    "explanation": "Check mode validates the command without committing it.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0824",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "Which nftables flag includes numeric object handles in rule listings?",
+    "options": [
+      "-a",
+      "-r",
+      "-j",
+      "-c"
+    ],
+    "answer": 0,
+    "explanation": "Handle output helps identify rules precisely.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0825",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "Which nftables flag asks for JSON when listing supported objects?",
+    "options": [
+      "-j",
+      "-n",
+      "-a",
+      "-s"
+    ],
+    "answer": 0,
+    "explanation": "JSON output is useful for parsers and review tools.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0826",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "Which nftables flag loads commands from a file?",
+    "options": [
+      "-f",
+      "-a",
+      "-c",
+      "-i"
+    ],
+    "answer": 0,
+    "explanation": "-f takes a ruleset or command file.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0827",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables operation adds a rule at the end of a chain when no position is specified?",
+    "options": [
+      "add rule",
+      "list chain",
+      "insert rule",
+      "delete rule"
+    ],
+    "answer": 0,
+    "explanation": "add appends by default.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0828",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables operation adds a rule at the beginning of a chain when no position is specified?",
+    "options": [
+      "list rule",
+      "replace rule",
+      "insert rule",
+      "add rule"
+    ],
+    "answer": 2,
+    "explanation": "insert normally places the rule first.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0829",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which value identifies one existing nftables rule for deletion through its chain?",
+    "options": [
+      "Its handle",
+      "Its destination hostname",
+      "Its counter's packet total",
+      "Its packet size"
+    ],
+    "answer": 0,
+    "explanation": "A rule handle identifies the rule within the table and chain context.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0830",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What distinguishes nftables replace rule from adding a separate rule?",
+    "options": [
+      "It moves that rule into a new family",
+      "It only resets counters",
+      "It preserves both rules in parallel",
+      "It replaces the rule at an existing handle"
+    ],
+    "answer": 3,
+    "explanation": "replace changes the specified rule in place.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0831",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables expression matches a packet's IPv4 source address?",
+    "options": [
+      "ip saddr",
+      "meta iifname",
+      "tcp sport",
+      "ip daddr"
+    ],
+    "answer": 0,
+    "explanation": "ip saddr reads the source IPv4 address.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0832",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables expression matches a packet's IPv6 destination address?",
+    "options": [
+      "ip6 saddr",
+      "ip6 daddr",
+      "meta oifname",
+      "ip daddr"
+    ],
+    "answer": 1,
+    "explanation": "ip6 daddr reads the destination IPv6 address.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0833",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables expression matches the incoming interface name?",
+    "options": [
+      "ct direction",
+      "iifname",
+      "oifname",
+      "tcp sport"
+    ],
+    "answer": 1,
+    "explanation": "iifname compares the input interface's name.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0834",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables expression matches the outgoing interface name?",
+    "options": [
+      "iifname",
+      "ct state",
+      "oifname",
+      "meta skuid"
+    ],
+    "answer": 2,
+    "explanation": "oifname compares the output interface's name.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0835",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables expression checks a TCP destination port?",
+    "options": [
+      "ip daddr",
+      "tcp dport",
+      "meta iifname",
+      "tcp sport"
+    ],
+    "answer": 1,
+    "explanation": "dport refers to the destination port in the transport header.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0836",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables expression checks a UDP source port?",
+    "options": [
+      "udp dport",
+      "ip saddr",
+      "udp sport",
+      "ip protocol"
+    ],
+    "answer": 2,
+    "explanation": "sport refers to the source port in the UDP header.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0837",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables expression matches an ICMPv6 Echo Request by type?",
+    "options": [
+      "udp dport echo-request",
+      "icmpv6 type echo-request",
+      "icmp type echo-request",
+      "ip6 nexthdr tcp"
+    ],
+    "answer": 1,
+    "explanation": "The icmpv6 type expression selects the IPv6 echo message.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0838",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Why use meta l4proto when selecting a transport on IPv6 with extension headers?",
+    "options": [
+      "It finds the transport protocol beyond extension headers",
+      "It forces the packet to be fragmented",
+      "It changes the interface protocol",
+      "It only compares Ethernet type"
+    ],
+    "answer": 0,
+    "explanation": "The metadata identifies the actual transport protocol across header chains.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0839",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does a counter statement count on matching packets?",
+    "options": [
+      "Only sockets",
+      "Only TCP flags",
+      "Only processes",
+      "Packets and bytes"
+    ],
+    "answer": 3,
+    "explanation": "Counters track packet and byte totals.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0840",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Does an nftables counter statement alone accept or drop matching traffic?",
+    "options": [
+      "No, evaluation continues",
+      "Yes, it always drops",
+      "It restarts the whole chain",
+      "Yes, it always accepts"
+    ],
+    "answer": 0,
+    "explanation": "Counting is a side effect and is not a verdict.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0841",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which statement records packet information as a side effect of matching a rule?",
+    "options": [
+      "jump",
+      "reject",
+      "log",
+      "return"
+    ],
+    "answer": 2,
+    "explanation": "log emits an event while allowing subsequent evaluation.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0842",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Where should a counter appear to count only packets matching an earlier address test in the same rule?",
+    "options": [
+      "In a different table without a rule",
+      "As the base chain's priority",
+      "Before the address test",
+      "After the address test"
+    ],
+    "answer": 3,
+    "explanation": "Expressions execute in order; the address must match before the counter runs.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0843",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does an nftables set let a single rule test?",
+    "options": [
+      "All active process IDs globally",
+      "A file's immutable attribute",
+      "Which unit starts at boot",
+      "Membership among multiple values of one defined type"
+    ],
+    "answer": 3,
+    "explanation": "A set stores named or literal collections used by matches.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0844",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What type suits a set containing IPv4 addresses?",
+    "options": [
+      "ether_addr",
+      "inet_service",
+      "ipv4_addr",
+      "ipv6_addr"
+    ],
+    "answer": 2,
+    "explanation": "The element type matches IPv4 address expressions.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0845",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "Which nftables data type is suitable for a set of TCP or UDP port numbers?",
+    "options": [
+      "ether_addr",
+      "ifname",
+      "ipv4_addr",
+      "inet_service"
+    ],
+    "answer": 3,
+    "explanation": "inet_service represents transport port values.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0846",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables set flag supports address ranges and prefixes as interval elements?",
+    "options": [
+      "constant",
+      "timeout",
+      "dynamic",
+      "interval"
+    ],
+    "answer": 3,
+    "explanation": "Interval sets store ranges of ordered values.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0847",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables set feature lets elements age out automatically?",
+    "options": [
+      "constant",
+      "timeout",
+      "interval",
+      "counter only"
+    ],
+    "answer": 1,
+    "explanation": "A timeout gives an element an expiration limit.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0848",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What extra information does an nftables map store compared with a plain set?",
+    "options": [
+      "A separate process per key",
+      "A value associated with each key",
+      "The shell command that added it",
+      "A filesystem path per chain"
+    ],
+    "answer": 1,
+    "explanation": "Maps perform key-to-value lookups.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0849",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables feature maps keys directly to verdicts?",
+    "options": [
+      "Neighbor table",
+      "Byte counter",
+      "Routing metric",
+      "Verdict map"
+    ],
+    "answer": 3,
+    "explanation": "A verdict map stores control-flow outcomes as values.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0850",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Why might a rule combine an IP address and port as an nftables concatenation?",
+    "options": [
+      "To disable packet tracking",
+      "To match the pair as one key",
+      "To translate every packet to IPv6",
+      "To bypass the transport header"
+    ],
+    "answer": 1,
+    "explanation": "Concatenation permits matching a tuple in one set or map.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0851",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does ct state established indicate?",
+    "options": [
+      "A packet belongs to a connection with traffic observed in both directions",
+      "A DNS name has been resolved",
+      "The relevant interface has an address",
+      "A packet is guaranteed application-authenticated"
+    ],
+    "answer": 0,
+    "explanation": "Connection tracking keeps flow state independent of application authentication.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0852",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does ct state related classify?",
+    "options": [
+      "A packet with no available headers",
+      "Packets on the same interface only",
+      "The first packet of an unassociated new flow",
+      "Traffic associated with a different tracked connection"
+    ],
+    "answer": 3,
+    "explanation": "Related connections or errors are associated with an existing tracked flow.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0853",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does ct state invalid indicate?",
+    "options": [
+      "The packet cannot be associated with a valid tracked state",
+      "The interface name is misspelled",
+      "The network service rejected user login",
+      "The packet passed both directions normally"
+    ],
+    "answer": 0,
+    "explanation": "Invalid denotes tracking that could not classify the packet normally.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0854",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What does ct direction reply match?",
+    "options": [
+      "Packets in the reply direction of a tracked flow",
+      "Only DNS replies",
+      "Every outgoing packet regardless of state",
+      "Packets that have no conntrack entry"
+    ],
+    "answer": 0,
+    "explanation": "Tracking distinguishes original and reply directions.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0855",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What distinguishes ct mark from meta mark?",
+    "options": [
+      "ct mark belongs only to the interface",
+      "ct mark belongs to the connection, while meta mark belongs to the packet",
+      "meta mark is an Ethernet header field",
+      "Both names always refer to the same storage"
+    ],
+    "answer": 1,
+    "explanation": "Marks can be copied but are distinct pieces of state.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0856",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "For tracked NAT, when is a translation rule normally selected?",
+    "options": [
+      "Only after a TCP reset",
+      "Only after closing the connection",
+      "On the first packet that establishes the NAT mapping",
+      "On every packet independently"
+    ],
+    "answer": 2,
+    "explanation": "The first matching packet creates the mapping used by subsequent traffic.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0857",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does SNAT change on outbound packets selected for translation?",
+    "options": [
+      "Their source address or port",
+      "Their destination interface name",
+      "Their IP version unconditionally",
+      "Their Ethernet frame length only"
+    ],
+    "answer": 0,
+    "explanation": "Source NAT rewrites the source endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0858",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "intermediate",
+    "prompt": "What does DNAT change on packets selected for translation?",
+    "options": [
+      "Their TCP window size",
+      "Their routing priority number",
+      "Their source interface name",
+      "Their destination address or port"
+    ],
+    "answer": 3,
+    "explanation": "Destination NAT rewrites the destination endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0859",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "When is masquerade especially useful compared with specifying a fixed SNAT address?",
+    "options": [
+      "When the protocol lacks IP addresses",
+      "When addresses must never be translated",
+      "When the outgoing interface address can change",
+      "When the host has no interfaces"
+    ],
+    "answer": 2,
+    "explanation": "Masquerade derives the translated source from the outgoing interface.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0860",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "While applying ordinary inbound DNAT, why is prerouting commonly used?",
+    "options": [
+      "It changes DNS search priorities",
+      "It avoids every later firewall hook",
+      "The routing decision can use the rewritten destination",
+      "It clears socket ownership information"
+    ],
+    "answer": 2,
+    "explanation": "Prerouting runs before the kernel decides where to deliver the packet.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0861",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables NAT action sends selected traffic to the local machine rather than another host?",
+    "options": [
+      "snat",
+      "redirect",
+      "masquerade",
+      "jump"
+    ],
+    "answer": 1,
+    "explanation": "redirect is a special form of destination NAT to a local endpoint.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0862",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Does a NAT mapping by itself ensure that a filter chain allows the translated traffic?",
+    "options": [
+      "Yes, if the original packet was IPv4",
+      "No, filtering still evaluates it",
+      "Only when translating TCP",
+      "Yes, NAT terminates all processing"
+    ],
+    "answer": 1,
+    "explanation": "Translation and filtering have separate roles and can both apply.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0863",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What does the nftables limit statement generally use to control match rate?",
+    "options": [
+      "A token bucket",
+      "A DNS TTL",
+      "A fixed queue of log files",
+      "A static route metric"
+    ],
+    "answer": 0,
+    "explanation": "Tokens replenish over time and permit traffic within the configured rate and burst.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0864",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What does the burst allowance of an nftables rate limit enable?",
+    "options": [
+      "An automatic policy reset each day",
+      "A limited initial or short-lived excess over the configured rate",
+      "An unlimited per-client exemption",
+      "A longer DNS cache lifetime"
+    ],
+    "answer": 1,
+    "explanation": "The bucket can hold extra tokens for short bursts.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0865",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What does notrack request for a packet matched early enough?",
+    "options": [
+      "Skip IP routing",
+      "Skip connection tracking",
+      "Skip every error response",
+      "Skip delivery to local sockets"
+    ],
+    "answer": 1,
+    "explanation": "notrack prevents creating or using ordinary conntrack state for the packet.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0866",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What does nft monitor trace display when tracing is enabled for selected packets?",
+    "options": [
+      "Every kernel filesystem mount",
+      "All packets regardless of tracing selection",
+      "Each process's hidden environment",
+      "Their ruleset evaluation path"
+    ],
+    "answer": 3,
+    "explanation": "Trace events show rule evaluation along the selected traffic's path.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0867",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables metadata flag enables tracing for matching packets?",
+    "options": [
+      "nftrace",
+      "pkttype",
+      "iifname",
+      "skuid"
+    ],
+    "answer": 0,
+    "explanation": "Setting nftrace flags packets for trace events.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0868",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables metadata field matches the numeric UID associated with a packet's originating socket?",
+    "options": [
+      "mark",
+      "skgid",
+      "skuid",
+      "iif"
+    ],
+    "answer": 2,
+    "explanation": "skuid supplies the socket owner's UID where applicable.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0869",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "Which nftables metadata key can identify broadcast or multicast packet type?",
+    "options": [
+      "pkttype",
+      "l4proto",
+      "skuid",
+      "oifname"
+    ],
+    "answer": 0,
+    "explanation": "pkttype reports the packet classification.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0870",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "foundational",
+    "prompt": "Which Linux firewall tool is the native userspace frontend for nf_tables?",
+    "options": [
+      "nft",
+      "ethtool",
+      "ip rule",
+      "ss"
+    ],
+    "answer": 0,
+    "explanation": "nft configures and inspects the nf_tables subsystem.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  },
+  {
+    "id": "RF-0871",
+    "revision": 1,
+    "category": "Netfilter & Firewalls",
+    "difficulty": "advanced",
+    "prompt": "What is the practical difference between flushing one chain and deleting that chain?",
+    "options": [
+      "Both always remove the whole table",
+      "Flushing empties its rules while leaving the chain object",
+      "Flushing only clears its counters",
+      "Deleting leaves an empty object behind"
+    ],
+    "answer": 1,
+    "explanation": "An empty chain can still be referenced or attached after a flush.",
+    "references": [
+      "https://manpages.debian.org/trixie/nftables/nft.8.en.html"
+    ]
+  }
+]

@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "RF-0009",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU grep option treats a.b as a fixed string?",
+    "options": [
+      "-E",
+      "-x",
+      "-F",
+      "-w"
+    ],
+    "answer": 2,
+    "explanation": "-F treats the dot and all other characters in the pattern literally.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0010",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "With awk -F: 'NF == 3', which input line is printed?",
+    "options": [
+      "cache:active",
+      "cache::active",
+      "cache:active::",
+      "cache active ready"
+    ],
+    "answer": 1,
+    "explanation": "The two separators delimit three fields, including the empty middle field. A matching record is printed by default.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0035",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "What does GNU cut -d: -f1 select from a record containing colons?",
+    "options": [
+      "The first character",
+      "The first colon-delimited field",
+      "Every field containing 1",
+      "The last colon-delimited field"
+    ],
+    "answer": 1,
+    "explanation": "-d chooses the colon as delimiter, and -f1 selects the first field.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/cut.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0050",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "What does GNU uniq do to matching lines in its default mode?",
+    "options": [
+      "Removes every match in the entire input",
+      "Counts every distinct line",
+      "Keeps one line per adjacent run",
+      "Sorts matching lines first"
+    ],
+    "answer": 2,
+    "explanation": "uniq compares adjacent lines. One representative line is emitted for each consecutive run.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/uniq.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0443",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option matches lines without regard to letter case?",
+    "options": [
+      "-l",
+      "-n",
+      "-i",
+      "-v"
+    ],
+    "answer": 2,
+    "explanation": "-i makes alphabetic case differences insignificant.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0444",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option selects lines that fail to match?",
+    "options": [
+      "-o",
+      "-v",
+      "-x",
+      "-c"
+    ],
+    "answer": 1,
+    "explanation": "Invert match returns nonmatching lines.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0445",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option labels selected lines with their original one-based line numbers?",
+    "options": [
+      "-b",
+      "-H",
+      "-n",
+      "-N"
+    ],
+    "answer": 2,
+    "explanation": "-n includes the source line number.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0446",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option prints only each matched portion of a line?",
+    "options": [
+      "-x",
+      "-o",
+      "-l",
+      "-c"
+    ],
+    "answer": 1,
+    "explanation": "-o emits matches rather than entire selected lines.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0447",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option lists only names of files that contain a match?",
+    "options": [
+      "-L",
+      "-l",
+      "-h",
+      "-H"
+    ],
+    "answer": 1,
+    "explanation": "Lowercase -l selects filenames with at least one match.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0448",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option requires the pattern to match the entire line?",
+    "options": [
+      "-w",
+      "-n",
+      "-x",
+      "-o"
+    ],
+    "answer": 2,
+    "explanation": "Whole-line matching anchors both ends.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0449",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU grep option interprets a pattern as an extended regular expression?",
+    "options": [
+      "-x",
+      "-G",
+      "-E",
+      "-F"
+    ],
+    "answer": 2,
+    "explanation": "-E chooses extended regular expression syntax.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0450",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "What does grep -c count in each input file?",
+    "options": [
+      "Matches including repeats on one line",
+      "Selected input files",
+      "Matching characters",
+      "Selected lines"
+    ],
+    "answer": 3,
+    "explanation": "Count mode counts lines with selection.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0451",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option prints the two lines after each match?",
+    "options": [
+      "-B2",
+      "-m2",
+      "-C0",
+      "-A2"
+    ],
+    "answer": 3,
+    "explanation": "-A gives trailing context.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0452",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "What does exit status 1 ordinarily mean for GNU grep?",
+    "options": [
+      "No lines matched",
+      "A file could not be opened",
+      "A match was found",
+      "The pattern is invalid"
+    ],
+    "answer": 0,
+    "explanation": "GNU grep distinguishes no match from success or error.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0453",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which grep option permits a pattern operand beginning with a dash?",
+    "options": [
+      "-e",
+      "-l",
+      "-w",
+      "-r"
+    ],
+    "answer": 0,
+    "explanation": "-e explicitly introduces the pattern rather than another option.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0454",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "In an extended regular expression, which symbol anchors the start of a line?",
+    "options": [
+      "^",
+      "$",
+      "*",
+      "."
+    ],
+    "answer": 0,
+    "explanation": "Caret matches the beginning position.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0455",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "In an extended regular expression, which quantifier requires one or more occurrences of its preceding atom?",
+    "options": [
+      "*",
+      "{0,1}",
+      "?",
+      "+"
+    ],
+    "answer": 3,
+    "explanation": "Plus repeats its predecessor at least once.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0456",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU grep option uses a file containing one pattern per line?",
+    "options": [
+      "-f",
+      "-a",
+      "-e",
+      "-s"
+    ],
+    "answer": 0,
+    "explanation": "-f reads patterns from the named file.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0457",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU grep option outputs no selected lines and indicates matching through exit status?",
+    "options": [
+      "-q",
+      "-o",
+      "-m1",
+      "-c"
+    ],
+    "answer": 0,
+    "explanation": "Quiet mode suppresses normal output.",
+    "references": [
+      "https://manpages.debian.org/trixie/grep/grep.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0458",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sed flag disables automatic printing of each processed line?",
+    "options": [
+      "-e",
+      "-E",
+      "-i",
+      "-n"
+    ],
+    "answer": 3,
+    "explanation": "-n requires explicit printing commands.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0459",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "In sed's substitution command, which flag replaces every match on the line?",
+    "options": [
+      "n",
+      "g",
+      "i",
+      "p"
+    ],
+    "answer": 1,
+    "explanation": "g applies the substitution to all matches rather than the first.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0460",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sed command deletes the current pattern space and starts the next cycle?",
+    "options": [
+      "d",
+      "p",
+      "h",
+      "q"
+    ],
+    "answer": 0,
+    "explanation": "d discards the current line and advances the input cycle.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0461",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "In a sed substitution replacement, what does an unescaped & insert?",
+    "options": [
+      "Group one only",
+      "The next input line",
+      "The entire matched text",
+      "The prior output line"
+    ],
+    "answer": 2,
+    "explanation": "Ampersand expands to the complete match.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0462",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "What does sed -n '2,4p' print?",
+    "options": [
+      "All lines except 2 through 4",
+      "Four lines starting at line two",
+      "Only lines 2 and 4",
+      "Lines 2 through 4 inclusive"
+    ],
+    "answer": 3,
+    "explanation": "A comma address range is inclusive.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0463",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU sed option selects extended regular expressions?",
+    "options": [
+      "-n",
+      "-E",
+      "-z",
+      "-e"
+    ],
+    "answer": 1,
+    "explanation": "Uppercase -E enables extended syntax.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0464",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sed command copies the pattern space into the hold space?",
+    "options": [
+      "g",
+      "N",
+      "h",
+      "x"
+    ],
+    "answer": 2,
+    "explanation": "h replaces hold space with the current pattern space.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0465",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sed command appends the next input line to pattern space?",
+    "options": [
+      "D",
+      "p",
+      "N",
+      "n"
+    ],
+    "answer": 2,
+    "explanation": "Uppercase N reads the next line into the existing pattern space.",
+    "references": [
+      "https://manpages.debian.org/trixie/sed/sed.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0466",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "What does awk's $0 represent for the current record?",
+    "options": [
+      "The input filename",
+      "The first field",
+      "The record counter",
+      "The entire record"
+    ],
+    "answer": 3,
+    "explanation": "Field zero is the complete input record.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0467",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "Which awk variable counts all input records read so far?",
+    "options": [
+      "NR",
+      "FS",
+      "FNR",
+      "NF"
+    ],
+    "answer": 0,
+    "explanation": "NR continues across input files.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0468",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which awk counter restarts for each input file?",
+    "options": [
+      "NF",
+      "FNR",
+      "RS",
+      "NR"
+    ],
+    "answer": 1,
+    "explanation": "FNR counts records within the current file.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0469",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "Which awk variable contains the input field separator?",
+    "options": [
+      "FS",
+      "ORS",
+      "OFS",
+      "RS"
+    ],
+    "answer": 0,
+    "explanation": "FS defines how input records split into fields.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0470",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "Which awk variable defines the separator between printed fields?",
+    "options": [
+      "SUBSEP",
+      "FS",
+      "RS",
+      "OFS"
+    ],
+    "answer": 3,
+    "explanation": "print uses OFS between its comma-separated arguments.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0471",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which awk variable separates input records?",
+    "options": [
+      "NF",
+      "FS",
+      "ORS",
+      "RS"
+    ],
+    "answer": 3,
+    "explanation": "RS defines input record boundaries.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0472",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "When does an awk BEGIN rule run?",
+    "options": [
+      "Before every record",
+      "Whenever a field is empty",
+      "Before input records are read",
+      "After the final record"
+    ],
+    "answer": 2,
+    "explanation": "BEGIN executes once during initialization.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0473",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "Which awk statement skips the rest of the rules and advances to the next input record?",
+    "options": [
+      "return",
+      "next",
+      "break",
+      "continue"
+    ],
+    "answer": 1,
+    "explanation": "next restarts pattern processing on the following record.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0474",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which awk option assigns a variable before rule execution?",
+    "options": [
+      "-f",
+      "-F",
+      "-W version",
+      "-v"
+    ],
+    "answer": 3,
+    "explanation": "-v passes an assignment visible in BEGIN.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0475",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "advanced",
+    "prompt": "Which awk test checks whether key is an existing index of associative array seen?",
+    "options": [
+      "seen[key] in key",
+      "seen == key",
+      "key ~ seen",
+      "key in seen"
+    ],
+    "answer": 3,
+    "explanation": "in tests array membership without relying on a value's truthiness.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0476",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "advanced",
+    "prompt": "Which awk expression refers to the last field of the current record?",
+    "options": [
+      "$NF",
+      "$NR",
+      "$FNR",
+      "$FS"
+    ],
+    "answer": 0,
+    "explanation": "NF is the number of fields, so $NF references the last one.",
+    "references": [
+      "https://manpages.debian.org/trixie/mawk/mawk.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0477",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU cut option selects byte positions?",
+    "options": [
+      "-d",
+      "-f",
+      "-b",
+      "-s"
+    ],
+    "answer": 2,
+    "explanation": "-b selects positions in bytes.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/cut.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0478",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which GNU cut flag suppresses input lines without the field delimiter?",
+    "options": [
+      "-d",
+      "-n",
+      "-s",
+      "-f"
+    ],
+    "answer": 2,
+    "explanation": "only-delimited mode drops lines with no delimiter.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/cut.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0479",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which tr option deletes listed characters?",
+    "options": [
+      "-s",
+      "-d",
+      "-c",
+      "-t"
+    ],
+    "answer": 1,
+    "explanation": "-d removes each selected character from the stream.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/tr.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0480",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which tr option collapses repeated listed characters into a single one?",
+    "options": [
+      "-s",
+      "-d",
+      "-c",
+      "-t"
+    ],
+    "answer": 0,
+    "explanation": "Squeeze replaces adjacent repeated selected characters with one.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/tr.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0481",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "Which character class names lowercase letters in tr?",
+    "options": [
+      "[:upper:]",
+      "[:lower:]",
+      "[:alpha:]",
+      "[:space:]"
+    ],
+    "answer": 1,
+    "explanation": "The lower class identifies lowercase letters.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/tr.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0482",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sort option interprets keys as numbers in decimal notation?",
+    "options": [
+      "-M",
+      "-n",
+      "-d",
+      "-f"
+    ],
+    "answer": 1,
+    "explanation": "Numeric sort compares numeric values.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sort.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0483",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sort option sorts textual dotted version numbers such as 1.9 and 1.10 naturally?",
+    "options": [
+      "-R",
+      "-V",
+      "-v",
+      "-M"
+    ],
+    "answer": 1,
+    "explanation": "Version sort handles digit runs within strings.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sort.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0484",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "With sort -t: -k2,2n, which region is the primary key?",
+    "options": [
+      "The second colon-delimited field, numerically",
+      "The first field, numerically",
+      "The second record, numerically",
+      "All fields after the first, alphabetically"
+    ],
+    "answer": 0,
+    "explanation": "The start and end field both select field two; n selects numeric order.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sort.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0485",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sort option preserves the input order among records that compare equal by the requested keys?",
+    "options": [
+      "-m",
+      "-r",
+      "-s",
+      "-u"
+    ],
+    "answer": 2,
+    "explanation": "Stable sorting suppresses the last-resort full-line comparison.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sort.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0486",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which sort option merges already sorted inputs directly?",
+    "options": [
+      "-z",
+      "-u",
+      "-m",
+      "-c"
+    ],
+    "answer": 2,
+    "explanation": "Merge mode consumes inputs assumed already sorted.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/sort.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0487",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which uniq option prefixes each line with its adjacent occurrence count?",
+    "options": [
+      "-i",
+      "-c",
+      "-d",
+      "-u"
+    ],
+    "answer": 1,
+    "explanation": "-c reports the size of each consecutive run.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/uniq.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0488",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which uniq option emits only runs that contain duplicates, once per run?",
+    "options": [
+      "-D",
+      "-u",
+      "-c",
+      "-d"
+    ],
+    "answer": 3,
+    "explanation": "Lowercase -d selects repeated runs and prints one representative.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/uniq.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0489",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "After comm -12 on two suitably sorted files, which lines remain?",
+    "options": [
+      "Lines common to both files",
+      "All lines with blank separators",
+      "Lines only in file two",
+      "Lines only in file one"
+    ],
+    "answer": 0,
+    "explanation": "Columns one and two are suppressed, leaving the shared column.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/comm.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0490",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "advanced",
+    "prompt": "What must be true of ordinary join input to reliably combine records by a key?",
+    "options": [
+      "Both inputs are sorted by their join fields using compatible ordering",
+      "Both inputs contain identical record counts",
+      "Both files have a shared header",
+      "Both files use absolute paths"
+    ],
+    "answer": 0,
+    "explanation": "join expects compatible ordering on the selected fields.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/join.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0491",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which join option selects a different field separator?",
+    "options": [
+      "-t",
+      "-o",
+      "-e",
+      "-i"
+    ],
+    "answer": 0,
+    "explanation": "-t specifies the delimiter used for input and output fields.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/join.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0492",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "What does plain paste left right do to corresponding lines?",
+    "options": [
+      "Deletes common lines",
+      "Sorts them by the first field",
+      "Alternates complete files",
+      "Combines them side by side with a tab by default"
+    ],
+    "answer": 3,
+    "explanation": "paste merges records horizontally.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/paste.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0493",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which paste option combines lines serially from each input file?",
+    "options": [
+      "-s",
+      "-d",
+      "-t",
+      "-z"
+    ],
+    "answer": 0,
+    "explanation": "Serial mode works through one input at a time rather than parallel rows.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/paste.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0494",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "What does diff exit status 1 mean?",
+    "options": [
+      "The first file is an empty directory",
+      "A usage error occurred",
+      "Differences were found",
+      "No differences were found"
+    ],
+    "answer": 2,
+    "explanation": "diff uses zero for equality and two for trouble.",
+    "references": [
+      "https://manpages.debian.org/trixie/diffutils/diff.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0495",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which diff option emits unified context format?",
+    "options": [
+      "-e",
+      "-y",
+      "-u",
+      "-q"
+    ],
+    "answer": 2,
+    "explanation": "-u produces unified hunks.",
+    "references": [
+      "https://manpages.debian.org/trixie/diffutils/diff.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0496",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which diff option reports whether files differ, without showing changes?",
+    "options": [
+      "-c",
+      "-q",
+      "-u",
+      "-N"
+    ],
+    "answer": 1,
+    "explanation": "Brief mode reports differences without a line-level diff.",
+    "references": [
+      "https://manpages.debian.org/trixie/diffutils/diff.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0497",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "foundational",
+    "prompt": "Which od option suppresses address offsets in its output?",
+    "options": [
+      "-Ax",
+      "-An",
+      "-v",
+      "-to1"
+    ],
+    "answer": 1,
+    "explanation": "Address radix n selects no offset display.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/od.1.en.html"
+    ]
+  },
+  {
+    "id": "RF-0498",
+    "revision": 1,
+    "category": "Text Processing",
+    "difficulty": "intermediate",
+    "prompt": "Which utility can add line numbers according to configurable numbering rules?",
+    "options": [
+      "fold",
+      "nl",
+      "head",
+      "strings"
+    ],
+    "answer": 1,
+    "explanation": "nl supports choosing which lines to number.",
+    "references": [
+      "https://manpages.debian.org/trixie/coreutils/nl.1.en.html"
+    ]
+  }
+]
