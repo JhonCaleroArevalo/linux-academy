@@ -1,0 +1,32 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Codename: trixie
+Components: main
+Date: Thu, 31 Dec 2026 20:13:09 +0000
+Label: Academy
+Origin: Academy
+Suite: trixie
+Valid-Until: Wed, 31 Mar 2027 20:13:21 +0000
+MD5Sum:
+ 8c4f9cff7ca6d3cb87e7d956366e749d             1644 main/binary-amd64/Packages
+ 95941657b8013dfe925a4b1ea66db7ca              879 main/binary-amd64/Packages.gz
+SHA1:
+ e275e0b9c2c8fc0f7e67bbcc48baa52554bf9b9e             1644 main/binary-amd64/Packages
+ ef49dece176296107ad5b7b8b59f36c8be7b7d03              879 main/binary-amd64/Packages.gz
+SHA256:
+ 5e69819a20985ec0a16e4fed97831af91fd7d6fbbd2ac98abf3ae4c8df50105c             1644 main/binary-amd64/Packages
+ a841e9e3085cfb5e1aa137babac21254a9fa5628081aa74f954ab00682aedfe7              879 main/binary-amd64/Packages.gz
+SHA512:
+ fa6129c67dccf3f4a5e3f42fcccfaaafc978404023c181c3eec3f56027ae30f4b3b1f1061c0f18f341c8bb0bfb670757cbd6f58dc7a0dea940cc2e5f614d06ce             1644 main/binary-amd64/Packages
+ d8f1a2f5ffa13f4fb37a1e4b8ba4247cad41cd1dc95dae6d2eaa40e48d1578b3e46ea35bddb865e8a1e72f4969d2d108e3ccc9b6b9a24bcc41c01ad9f98566fd              879 main/binary-amd64/Packages.gz
+
+-----BEGIN PGP SIGNATURE-----
+
+wr0EARYKAG8Fgms2t2EJECmVMLsUYv/PRxQAAAAAAB4AIHNhbHRAbm90YXRpb25z
+LnNlcXVvaWEtcGdwLm9yZzyIIvp9iiQROx2UAuD4K32Oxw1McM4X2eC69BQODMF+
+FiEEGmbOw/9zNnwrliWPKZUwuxRi/88AALpMAQCBrlvENRs5x9/Fq5Je0KNXx2sV
+K0JRcaNM4sMOSnTsAAEA/o0JX7ibajZgOFhgIt+75MlxWp1OvDt9krwx036Q1wU=
+=4isI
+-----END PGP SIGNATURE-----

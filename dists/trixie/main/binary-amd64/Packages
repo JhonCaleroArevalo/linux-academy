@@ -1,0 +1,33 @@
+Package: linux-academy-catalog
+Architecture: all
+Version: 1:1.2.0-1
+Priority: optional
+Section: education
+Maintainer: Jacnix <jacnixlat@outlook.com>
+Depends: man-db, groff-base, mawk, bind9-dnsutils, binutils, bsdextrautils, bzip2, diffutils, file, iproute2, less, lsof, openssh-client, openssl, procps, vim, wget, xz-utils, zstd
+Breaks: linux-academy (<< 1:1.2.0~rc4-1)
+Filename: pool/main/linux-academy-catalog_1.2.0-1_all.deb
+Size: 344452
+MD5sum: 38138d1e5f1c275665fcd9059881c00a
+SHA1: 413c1d5d42d343b43fa1efb6b193911a0766d355
+SHA256: a6f2d36461868e43765e45a6a716454679712b987ea86c01e1f71538f7bcc764
+SHA512: 024d08a5c5e04a45644a8c3aeabae2b961216550998d83cc53c6a1b1881907400d8ce0d229b8ff8a40dc047464705c6c66b17b7f6749db08786107bcd3ee9a0d
+Description: Linux Academy complete curriculum
+ Self-hosted Linux training using native Bash and verified exercises.
+
+Package: linux-academy
+Architecture: amd64
+Version: 1:1.2.0-1
+Priority: optional
+Section: education
+Maintainer: Jacnix <jacnixlat@outlook.com>
+Depends: python3 (>= 3.13), python3-venv, ca-certificates, systemd, passwd, e2fsprogs, mount, udev, kmod, man-db, groff-base, mawk, linux-academy-catalog (>= 1:1.2.0-1)
+Filename: pool/main/linux-academy_1.2.0-1_amd64.deb
+Size: 6251156
+MD5sum: 7bd0c2a46dadd70e125121e393353585
+SHA1: 6148f85b48cddda54ac58fa6844c7fdc40a015a4
+SHA256: 2dfccee2b9c6eaa2cdd8865dc70f8207a33d480931802c8e7974c6388c1001b8
+SHA512: 0bde49c9b91fa2332fd9d0a3c6afc6fb2236707918702caed97d3171946219cd521221b2f9a2fa292f2e90df773c8459a9421cc9af467f5ae74e3803bc898fce
+Description: Linux Academy application
+ Self-hosted Linux training using native Bash and verified exercises.
+
