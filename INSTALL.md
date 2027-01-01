@@ -5,9 +5,42 @@ devices. Allow at least 2 vCPU, 1.5 GiB RAM and 8 GiB disk, with extra
 space for operator backups. The bounded learner image uses 1 GiB. Each
 Academy installation supports one web account.
 
-## Debian packages
+## Install from the signed APT repository
 
-Download both packages and `SHA256SUMS` from the same GitHub Release.
+On Debian 13 amd64, install the tools for downloading and checking the
+Academy archive key. Run these commands in your download directory.
+
+```sh
+sudo apt update
+sudo apt install ca-certificates wget gpg
+wget -O academy-archive-keyring.asc https://jhoncaleroarevalo.github.io/linux-academy/academy-archive-keyring.asc
+gpg --show-keys --with-fingerprint academy-archive-keyring.asc
+```
+
+Confirm that the fingerprint matches
+`7B35 5343 98C2 D399 AAA7 74F2 95E5 93D4 6030 531E` before continuing.
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo install -m 0644 academy-archive-keyring.asc /etc/apt/keyrings/academy-archive-keyring.asc
+sudo tee /etc/apt/sources.list.d/academy.sources >/dev/null <<'EOF'
+Types: deb
+URIs: https://jhoncaleroarevalo.github.io/linux-academy/
+Suites: trixie
+Components: main
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/academy-archive-keyring.asc
+EOF
+sudo apt update
+sudo apt install linux-academy
+sudo linux-academy-setup
+```
+
+APT installs the catalog automatically. Continue to [First access](#first-access).
+
+## Install from downloaded Debian packages
+
+Download both packages and `SHA256SUMS` from the same [GitHub Release](https://github.com/JhonCaleroArevalo/linux-academy/releases/latest).
 In the download directory, verify the files you downloaded. The
 `--ignore-missing` option allows the manifest to list other release
 assets. Check that both package filenames report `OK` before installation.
@@ -23,8 +56,7 @@ sudo apt install ./linux-academy_*_amd64.deb ./linux-academy-catalog_*_all.deb
 sudo linux-academy-setup
 ```
 
-If you installed from the signed APT repository, run only the setup
-command after installing `linux-academy`.
+## First access
 
 Open the private HTTP setup link printed by the installer. Use the
 server's IPv4 address when opening Academy from another computer, for
@@ -50,7 +82,7 @@ sudo bash deploy/install.sh
 sudo systemctl enable --now linux-academy-web.service
 ```
 
-Use the same first-run flow. Installers fetch a locked set of Python
+Follow the [first-access steps](#first-access). Installers fetch a locked set of Python
 wheels into a dedicated root-owned environment. For an offline Debian
 installation, first use `sudo linux-academy-setup --web-runtime /path/to/wheels`
 with the exact locked wheels. For portable, run `sudo ./web-runtime.sh install
