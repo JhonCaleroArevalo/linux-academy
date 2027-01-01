@@ -226,11 +226,20 @@ export function rewardsView({request}) {
     shieldGuide(body, data.streak_bonus_policy);
   }
 
+  function claimToken() {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+    return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16),
+      hex.slice(16, 20), hex.slice(20)].join("-");
+  }
+
   async function claim(award) {
     if (claiming) return;
     claiming = true;
     const key = award ?? "all";
-    const token = retryKeys.get(key) ?? crypto.randomUUID();
+    const token = retryKeys.get(key) ?? claimToken();
     retryKeys.set(key, token);
     content.querySelectorAll("[data-reward-claim]").forEach(control => { control.disabled = true; });
     const body = new URLSearchParams({request: token});

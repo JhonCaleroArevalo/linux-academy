@@ -9,9 +9,9 @@ import subprocess
 import socket
 import tempfile
 import time
-from urllib.parse import urlsplit
 import sys
 
+from .config import listener_endpoint
 from .distribution import BASE, CATALOG, CONTENT, READY, join_packages, read_package
 from .native_course import AREAS
 from .resource_updates import update_originals
@@ -66,9 +66,7 @@ def wait_for_web():
     config = Path("/etc/linux-academy/web.conf")
     settings = dict(line.split("=", 1) for line in config.read_text().splitlines()
                     if line and not line.lstrip().startswith("#"))
-    origin = urlsplit(settings["ACADEMY_ORIGIN"].strip('"'))
-    port = (origin.port or 443) if settings.get("ACADEMY_MODE") == "direct" else 8080
-    address = settings["ACADEMY_BIND"].strip('"')
+    address, port = listener_endpoint(settings, probe=True)
     for _ in range(40):
         try:
             with socket.create_connection((address, port), timeout=0.2):

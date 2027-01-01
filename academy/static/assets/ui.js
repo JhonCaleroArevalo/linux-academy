@@ -134,9 +134,31 @@ for (const disclosure of document.querySelectorAll("#workspace-auto, #terminal-z
 
 const supportEmail = document.querySelector("#support-email");
 const emailFeedback = document.querySelector("#support-email-feedback");
+
+async function copyAcademyText(text) {
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const previous = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.readOnly = true;
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.append(field);
+  try {
+    field.select();
+    if (!document.execCommand("copy")) throw new Error("Clipboard unavailable.");
+  } finally {
+    field.remove();
+    previous?.focus({preventScroll: true});
+  }
+}
+
 document.querySelector("#copy-support-email")?.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(supportEmail.textContent);
+    await copyAcademyText(supportEmail.textContent);
     emailFeedback.textContent = "Email address copied.";
   } catch {
     emailFeedback.textContent = "Clipboard unavailable. Select the address to copy it manually.";

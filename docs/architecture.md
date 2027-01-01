@@ -16,6 +16,12 @@ from the writable work path. Recoverable captures and settlements use
 persistent receipts and transaction boundaries. Rapid Fire keeps its bank
 server-side and includes explanations after settlement.
 
+The default browser endpoint serves direct IPv4 HTTP on TCP 8765.
+It verifies Host against the destination address of the accepted
+connection and applies the corresponding Origin check. The browser
+opens a same-origin WebSocket. Direct TLS and trusted reverse-proxy
+HTTPS are available for encrypted browser access.
+
 The public Debian application and catalog packages make up one installation.
 The portable installation carries equivalent runtime and curriculum in one
 archive. Both use the same root-owned evidence layout, protected account

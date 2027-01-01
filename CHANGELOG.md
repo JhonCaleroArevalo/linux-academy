@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1
+
+- Start new installations over direct HTTP on TCP 8765 with no
+  certificate or origin configuration. The installer prints a private
+  setup link with the server's IPv4 address.
+- Retain direct TLS and reverse-proxy HTTPS for network deployments and
+  keep existing listener settings during upgrades.
+
 ## 1.2.0
 
 - Explain Academy's career, Ranked assessment and Hardcore sessions in

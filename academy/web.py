@@ -7,7 +7,6 @@ import struct
 import time
 from pathlib import Path
 from typing import Callable
-from urllib.parse import urlsplit
 
 from aiohttp import WSMsgType, web
 
@@ -15,13 +14,14 @@ from .auth import APPEARANCES, Sessions, account_username, display_name, new_pas
 from .catalog import register_catalog
 from .migrations import migrate
 from .broker import FRAME_LIMIT
-from .config import concrete_address, public_host
+from .config import concrete_address, direct_http_origin, listener_endpoint, public_host
 from .course import COURSE_PATH, VALIDATOR_SOCKET, Progress
 from .course_web import add_course_routes, prepare_account_evidence
 from .distribution import CourseRuntime, InstalledCatalog, packaged_installation, portable_course
 from .ranked_state import RankedState, initialize, transaction
 
 COOKIE = "__Host-academy"
+HTTP_COOKIE = "academy-http"
 STATIC = Path(__file__).parent / "static"
 CLIENT_ADDRESS = web.RequestKey("client_address", str) if hasattr(web, "RequestKey") else "client_address"
 
@@ -42,7 +42,11 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
     if course is not None and accounts is None:
         progress, _ = course
         accounts = {"learner": CourseAccount(runtime.refresh if runtime else lambda: progress, ranked)}
-    host = public_host(origin)
+    direct_http = origin is None
+    if direct_http and trusted_proxy is not None:
+        raise ValueError("Direct HTTP cannot use a reverse proxy.")
+    host = None if direct_http else public_host(origin)
+    cookie = HTTP_COOKIE if direct_http else COOKIE
     trusted_address = concrete_address(trusted_proxy) if trusted_proxy is not None else None
     attached = asyncio.Lock()
     login_lock = asyncio.Lock()
@@ -50,11 +54,21 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
 
     @web.middleware
     async def guard(request, handler):
-        if request.headers.getall("Host", []) != [host]:
+        hosts = request.headers.getall("Host", [])
+        if len(hosts) != 1:
             raise web.HTTPForbidden()
-        peer = request.transport.get_extra_info("peername") if request.transport else None
+        transport = request.transport
+        peer = transport.get_extra_info("peername") if transport else None
         client = str(concrete_address(peer[0])) if peer else None
-        if trusted_address is None:
+        expected_origin = origin
+        if direct_http:
+            destination = transport.get_extra_info("sockname") if transport else None
+            expected_origin = direct_http_origin(hosts[0], destination)
+            if expected_origin is None or request.secure:
+                raise web.HTTPForbidden()
+        elif hosts[0] != host:
+            raise web.HTTPForbidden()
+        elif trusted_address is None:
             if not request.secure:
                 raise web.HTTPForbidden()
         else:
@@ -73,7 +87,7 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
                     raise web.HTTPForbidden()
         request[CLIENT_ADDRESS] = client
         if request.method not in ("GET", "HEAD", "OPTIONS") or request.path == "/terminal":
-            if request.headers.getall("Origin", []) != [origin]:
+            if request.headers.getall("Origin", []) != [expected_origin]:
                 raise web.HTTPForbidden()
         return await handler(request)
 
@@ -81,7 +95,8 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
-        response.headers["Strict-Transport-Security"] = "max-age=31536000"
+        if not direct_http:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
         response.headers["Content-Security-Policy"] = (
             "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
             "connect-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; "
@@ -89,7 +104,7 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
         )
 
     async def index(request):
-        if store.valid(request.cookies.get(COOKIE)):
+        if store.valid(request.cookies.get(cookie)):
             page = "terminal.html"
         else:
             page = "setup.html" if store.setup_pending() else "login.html"
@@ -136,7 +151,7 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
         return web.json_response({"username": username}, status=201)
 
     def require_user(request):
-        username = store.username(request.cookies.get(COOKIE))
+        username = store.username(request.cookies.get(cookie))
         if username is None:
             raise web.HTTPUnauthorized()
         return username
@@ -176,7 +191,7 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
             verifier = await asyncio.to_thread(password_verifier, password)
             if require_user(request) != username:
                 raise web.HTTPUnauthorized()
-            token = request.cookies.get(COOKIE)
+            token = request.cookies.get(cookie)
             store.change_password(username, verifier, keep=store.token_digest(token))
         return web.json_response({"changed": True})
 
@@ -217,19 +232,19 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
                         raise
             response = web.HTTPSeeOther("/")
             response.set_cookie(
-                COOKIE, token, secure=True, httponly=True, samesite="Strict", path="/",
+                cookie, token, secure=not direct_http, httponly=True, samesite="Strict", path="/",
                 max_age=store.lifetime if form.get("remember") == "on" or "username" not in form else None,
             )
             raise response
 
     async def logout(request):
-        store.revoke(request.cookies.get(COOKIE))
+        store.revoke(request.cookies.get(cookie))
         response = web.HTTPSeeOther("/")
-        response.set_cookie(COOKIE, "", secure=True, httponly=True, samesite="Strict", max_age=0)
+        response.set_cookie(cookie, "", secure=not direct_http, httponly=True, samesite="Strict", max_age=0)
         raise response
 
     async def terminal(request):
-        token = request.cookies.get(COOKIE)
+        token = request.cookies.get(cookie)
         if not store.valid(token):
             raise web.HTTPUnauthorized()
         if attached.locked():
@@ -305,30 +320,33 @@ def create_app(origin, store, broker_path, trusted_proxy=None, course=None, runt
     ])
     if course is not None:
         _, socket_path = course
-        add_course_routes(app, store, accounts, socket_path, COOKIE, operation, runtime.info if runtime else None)
+        add_course_routes(app, store, accounts, socket_path, cookie, operation, runtime.info if runtime else None)
     return app
 
 
 def run(factory):
     credentials = Path(os.environ["CREDENTIALS_DIRECTORY"])
-    origin = os.environ["ACADEMY_ORIGIN"]
     mode = os.environ.get("ACADEMY_MODE", "proxy")
+    if mode not in ("http", "proxy", "direct"):
+        raise ValueError("ACADEMY_MODE must be http, proxy or direct.")
+    origin = None if mode == "http" else os.environ["ACADEMY_ORIGIN"]
+    bind, port = listener_endpoint(os.environ)
+    if origin is not None:
+        public_host(origin)
     if mode == "direct":
         proxy = None
-        port = urlsplit(origin).port or 443
         tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         tls.minimum_version = ssl.TLSVersion.TLSv1_2
         tls.load_cert_chain(credentials / "tls.crt", credentials / "tls.key")
     elif mode == "proxy":
         proxy = os.environ["ACADEMY_TRUSTED_PROXY"]
-        port = 8080
         tls = None
     else:
-        raise ValueError("ACADEMY_MODE must be proxy or direct.")
+        proxy = None
+        tls = None
     app = factory(origin, credentials, Path(os.environ["STATE_DIRECTORY"]), proxy)
     web.run_app(
-        app, host=str(concrete_address(os.environ["ACADEMY_BIND"])),
-        port=port, ssl_context=tls,
+        app, host=bind, port=port, ssl_context=tls,
         access_log=None, shutdown_timeout=5,
     )
 

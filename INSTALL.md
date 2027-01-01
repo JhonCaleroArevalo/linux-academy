@@ -20,14 +20,22 @@ Use a directory containing only the matching pair of Debian packages.
 
 ```sh
 sudo apt install ./linux-academy_*_amd64.deb ./linux-academy-catalog_*_all.deb
-sudo linux-academy-setup --direct https://academy.example.test 192.0.2.10 /path/to/cert.pem /path/to/key.pem
+sudo linux-academy-setup
 ```
 
-Open the private setup link displayed by the installer. Create your
-username and password and then sign in. The operator keeps the link private.
-There is no preset web account. The certificate must cover the browser
-origin and be trusted by the client. Set a nondefault HTTPS port in the
-origin if required. Replace example values with your own.
+If you installed from the signed APT repository, run only the setup
+command after installing `linux-academy`.
+
+Open the private HTTP setup link printed by the installer. Use the
+server's IPv4 address when opening Academy from another computer, for
+example `http://192.0.2.10:8765`. Use `http://localhost:8765` on the
+server itself. Create your username and password, then sign in at the
+same address. Keep the setup link private.
+
+Allow TCP 8765 from your trusted network if the server has a firewall.
+HTTP carries credentials, sessions and terminal traffic without
+encryption. For access over an untrusted network, use
+[direct HTTPS](#direct-https) or a [trusted reverse proxy](#reverse-proxy).
 
 ## Portable archive
 
@@ -38,7 +46,7 @@ Debian dependencies and set up Academy with the following commands.
 
 ```sh
 xargs -r -a deploy/debian13-packages.txt sudo apt install
-sudo bash deploy/install.sh --direct https://academy.example.test 192.0.2.10 /path/to/cert.pem /path/to/key.pem
+sudo bash deploy/install.sh
 sudo systemctl enable --now linux-academy-web.service
 ```
 
@@ -48,6 +56,18 @@ installation, first use `sudo linux-academy-setup --web-runtime /path/to/wheels`
 with the exact locked wheels. For portable, run `sudo ./web-runtime.sh install
 /path/to/wheels` from the archive's `deploy/` directory before installation.
 A matching environment is reused without downloading.
+
+## Direct HTTPS
+
+To expose Academy directly over HTTPS, configure the origin, guest bind
+address and a trusted certificate and private key during setup.
+
+```sh
+sudo linux-academy-setup --direct https://academy.example.test 192.0.2.10 /path/to/cert.pem /path/to/key.pem
+```
+
+For portable, pass the same arguments to `sudo bash deploy/install.sh`.
+The certificate must cover the browser origin and be trusted by the client.
 
 ## Reverse proxy
 
@@ -81,7 +101,7 @@ that option the backend uses the connected proxy address.
 
 Settle pending timed attempts and validation captures before updating.
 Back up matching state and work before replacing runtime and catalog.
-For Debian, install the new pair. If the runtime lock changed, run
+For Debian, install the new pair. An upgrade uses the existing listener configuration. If the runtime lock changed, run
 `sudo linux-academy-setup --web-runtime` and verify units and sign-in.
 For portable, extract the new release, install any new Debian
 dependencies, then run `sudo bash deploy/update.sh` from the extracted

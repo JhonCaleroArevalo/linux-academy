@@ -102,8 +102,9 @@ terminal.attachCustomKeyEventHandler(event => {
   // Let the browser emit the clipboard events handled by xterm.
   const key = event.key.toLowerCase();
   if (key === "v" || (key === "c" && terminal.hasSelection() && !event.shiftKey)) return false;
-  if (key === "c" && event.shiftKey && terminal.hasSelection() && navigator.clipboard) {
-    navigator.clipboard.writeText(terminal.getSelection()).catch(() => {});
+  if (key === "c" && event.shiftKey && terminal.hasSelection()) {
+    event.preventDefault();
+    copyAcademyText(terminal.getSelection()).catch(() => {});
     return false;
   }
   return true;
@@ -117,7 +118,7 @@ function connect() {
   status.dataset.state = "loading";
   delete status.dataset.tone;
   terminal.reset();
-  connection = new WebSocket(`wss://${location.host}/terminal`);
+  connection = new WebSocket("/terminal");
   connection.binaryType = "arraybuffer";
   connection.addEventListener("open", () => {
     status.textContent = "Connected to Bash";

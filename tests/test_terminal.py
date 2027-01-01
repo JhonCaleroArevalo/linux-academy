@@ -21,7 +21,7 @@ from uuid import uuid4
 from aiohttp import ClientConnectionError, ClientSession, CookieJar, TCPConnector, WSServerHandshakeError, web
 
 from academy.auth import Sessions, generate
-from academy.web import COOKIE, CourseAccount, create_app
+from academy.web import COOKIE, HTTP_COOKIE, CourseAccount, create_app
 from academy.course import LAB_PATH, Progress, install_fixtures, read_manifest
 from academy.distribution import join_packages
 from academy.native_course import read_course
@@ -293,6 +293,41 @@ http {{
             await ws.send_bytes(b"\x00printf '%s\\n' direct-mode\r")
             await self.output_until(ws, b"\rdirect-mode\r\n")
 
+    async def test_direct_http_boundary(self):
+        verifier = self.work_root / "http-verifier"
+        password = generate(verifier)
+        with socket.socket() as listener:
+            listener.bind(("0.0.0.0", 0))
+            origin = f"http://127.0.0.1:{listener.getsockname()[1]}"
+            store = Sessions(self.work_root / "http.sqlite", verifier)
+            runner = web.AppRunner(create_app(None, store, self.broker_path))
+            await runner.setup()
+            self.addAsyncCleanup(runner.cleanup)
+            await web.SockSite(runner, listener.dup()).start()
+
+        async with self.client.get(origin, headers={"Host": "untrusted.example"}) as result:
+            self.assertEqual(result.status, 403)
+        for path in ("/login", "/logout", "/setup"):
+            async with self.client.post(origin + path, headers={"Origin": "http://untrusted.example"}) as result:
+                self.assertEqual(result.status, 403)
+        connector = TCPConnector(local_addr=("127.0.0.2", 0))
+        async with ClientSession(connector=connector, cookie_jar=CookieJar(unsafe=True)) as client:
+            async with client.post(origin + "/login", headers={"Origin": origin, "X-Forwarded-Proto": "https"},
+                                   data={"password": password}, allow_redirects=False) as result:
+                self.assertEqual(result.status, 303)
+                self.assertNotIn("Strict-Transport-Security", result.headers)
+                self.assertNotIn(COOKIE, result.cookies)
+                self.assertFalse(result.cookies[HTTP_COOKIE]["secure"])
+                self.assertTrue(result.cookies[HTTP_COOKIE]["httponly"])
+                self.assertEqual(result.cookies[HTTP_COOKIE]["samesite"], "Strict")
+                self.assertFalse(result.cookies[HTTP_COOKIE]["domain"])
+            with self.assertRaises(WSServerHandshakeError) as error:
+                await client.ws_connect(origin + "/terminal", headers={"Origin": "http://untrusted.example"})
+            self.assertEqual(error.exception.status, 403)
+            async with client.ws_connect(origin + "/terminal", headers={"Origin": origin}) as ws:
+                await ws.send_bytes(b"\x00printf '%s\\n' direct-http\r")
+                await self.output_until(ws, b"\rdirect-http\r\n")
+
     async def test_proxy_boundary(self):
         headers = {
             "Host": self.base.removeprefix("https://"),
@@ -545,7 +580,9 @@ http {{
         self.assertIn("will retry", result["message"])
         self.assertIn(key, self.progress.completed())
         async with asyncio.timeout(5):
-            while output.exists():
+            while output.exists() or self.progress.db.execute(
+                "SELECT cleanup FROM course_replay"
+            ).fetchone() != (None,):
                 await asyncio.sleep(.1)
         self.assertEqual(self.progress.db.execute("SELECT cleanup FROM course_replay").fetchone(), (None,))
         self.assertEqual((await self.workspace_api("/ranked"))["account"]["mmr"], "200")
@@ -2273,6 +2310,7 @@ http {{
             await page.get_by_role("button", name="View activities").click()
             await page.get_by_role("button", name=re.compile("^Revisit ·")).first.click()
             await expect(page.get_by_text("Connected to Bash", exact=True)).to_be_visible()
+            await expect(page.locator("#exercise-title")).to_have_text("Recover the site identifier")
             await nav.get_by_role("button", name="Learning Path").click()
             await expect(page.locator(".path-activity[aria-current=true]")).to_contain_text("In Workspace")
             self.assertEqual(self.admin_progress.db.execute("SELECT COUNT(*) FROM ranked_attempt").fetchone(), (0,))

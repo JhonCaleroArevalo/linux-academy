@@ -2,14 +2,17 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage (as root): $0 HTTPS_ORIGIN BIND_IP TRUSTED_PROXY_IP" >&2
+    echo "Usage (as root): $0" >&2
+    echo "                 $0 HTTPS_ORIGIN BIND_IP TRUSTED_PROXY_IP" >&2
     echo "                 $0 --direct HTTPS_ORIGIN BIND_IP CERTIFICATE PRIVATE_KEY" >&2
     exit 2
 }
 
 [[ $EUID -eq 0 ]] || usage
 mode=proxy
-if [[ ${1:-} == --direct ]]; then
+if [[ $# == 0 ]]; then
+    mode=http
+elif [[ ${1:-} == --direct ]]; then
     [[ $# -eq 5 ]] || usage
     mode=direct
     shift
@@ -21,8 +24,10 @@ else
     shift_count=3
 fi
 cd -- "$(dirname -- "$0")/.."
-configuration="$(/usr/bin/python3 -B -m academy.config "${@:1:shift_count}")"
-read -r origin bind proxy <<< "$configuration"
+if [[ $mode != http ]]; then
+    configuration="$(/usr/bin/python3 -B -m academy.config "${@:1:shift_count}")"
+    read -r origin bind proxy <<< "$configuration"
+fi
 . /etc/os-release
 [[ $ID == debian && $VERSION_ID == 13 ]] || { echo "Debian 13 is required." >&2; exit 1; }
 [[ -r /sys/fs/cgroup/cgroup.controllers ]] || { echo "cgroup v2 is required." >&2; exit 1; }
@@ -97,10 +102,15 @@ install -m 0644 academy/*.py /opt/linux-academy/academy/
 install -m 0644 academy/static/*.html /opt/linux-academy/academy/static/
 install -m 0644 academy/static/assets/* /opt/linux-academy/academy/static/assets/
 umask 077
-printf 'ACADEMY_MODE=%s\nACADEMY_ORIGIN=%s\nACADEMY_BIND=%s\n' "$mode" "$origin" "$bind" > /etc/linux-academy/web.conf
+{
+    printf 'ACADEMY_MODE=%s\n' "$mode"
+    if [[ $mode != http ]]; then
+        printf 'ACADEMY_ORIGIN=%s\nACADEMY_BIND=%s\n' "$origin" "$bind"
+    fi
+} > /etc/linux-academy/web.conf
 if [[ $mode == proxy ]]; then
     printf 'ACADEMY_TRUSTED_PROXY=%s\n' "$proxy" >> /etc/linux-academy/web.conf
-else
+elif [[ $mode == direct ]]; then
     install -m 0600 -- "$certificate" /etc/linux-academy/tls.crt
     install -m 0600 -- "$private_key" /etc/linux-academy/tls.key
     install -d -m 0755 /etc/systemd/system/linux-academy-web.service.d
@@ -117,6 +127,10 @@ systemctl start srv-academy.mount
 install -d -m 0700 -o academy-learner -g academy-learner /srv/academy/home
 install -m 0600 -o academy-learner -g academy-learner /etc/skel/.bashrc /srv/academy/home/.bashrc
 (cd /opt/linux-academy && /usr/bin/python3 -B -m academy.auth --setup /etc/linux-academy/verifier) > /etc/linux-academy/setup-key
-printf '\nPrivate first-run setup link\n%s/#setup=%s\n\n' "$origin" "$(< /etc/linux-academy/setup-key)"
 ./deploy/install-course.sh
+if [[ $mode == http ]]; then
+    /usr/bin/python3 -B -m academy.config --http-access /etc/linux-academy/setup-key
+else
+    printf '\nPrivate first-run setup link\n%s/#setup=%s\n\n' "$origin" "$(< /etc/linux-academy/setup-key)"
+fi
 echo "Services are staged. Start linux-academy-web.service for the deployment acceptance checks."

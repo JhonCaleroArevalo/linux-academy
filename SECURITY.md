@@ -14,14 +14,21 @@ support the latest Academy version on Debian 13 amd64.
 Run Academy in a dedicated guest. One installation provides one web
 account, one persistent workspace and one attached terminal. The
 installation administrator controls the guest and can modify the software
-and local scores. Learners authenticate over HTTPS and use a separate
+and local scores. Learners authenticate over HTTP or HTTPS and use a separate
 unprivileged OS account inside systemd limits. Separate web and validator
 identities control state and evidence. The learner shell has private
 networking, devices and IPC, writable bounded work and scratch mounts,
 and CPU, memory and task limits. Do not share installations among mutually
 untrusted people.
 
-Require the exact HTTPS origin. Use direct TLS or trust a single
+The default listener serves direct IPv4 HTTP on TCP 8765. The server
+checks Host against the destination address and checks Origin on
+authenticated writes and terminal connections. HTTP uses a separate
+host-only, HttpOnly, SameSite=Strict session cookie. HTTP does not encrypt
+credentials, sessions, or terminal traffic. Restrict TCP 8765 to a trusted
+network or select an HTTPS profile for untrusted networks.
+
+For network HTTPS, require the exact configured origin. Use direct TLS or trust a single
 operator-controlled proxy IP with the forwarding requirements in
 [Installation](INSTALL.md). Restrict the backend listener to the proxy
 with the guest firewall. Bound connection rates, request rates and timeouts

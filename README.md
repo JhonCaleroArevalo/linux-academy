@@ -21,8 +21,8 @@ real operational scenarios.
 
 Use a dedicated Debian 13 amd64 guest with systemd, cgroup v2 and loop
 devices. Allocate at least 2 vCPUs, 1.5 GiB of RAM and 8 GiB of disk.
-Each instance has one web account and one persistent workspace. Serve it
-over HTTPS using direct TLS or a trusted reverse proxy.
+Each instance has one web account and one persistent workspace. The
+default setup prints an HTTP link at the server's IPv4 address on port 8765.
 
 ### Signed APT repository
 
@@ -48,10 +48,12 @@ Signed-By: /etc/apt/keyrings/academy-archive-keyring.asc
 EOF
 sudo apt update
 sudo apt install linux-academy
+sudo linux-academy-setup
 ```
 
-APT installs the catalog automatically. Then
-[configure Academy for HTTPS](INSTALL.md).
+APT installs the catalog automatically. Open the private setup link shown
+by the installer. Use the server's IPv4 address in your browser.
+[Installation](INSTALL.md) covers network access and optional HTTPS.
 
 ### Direct downloads
 

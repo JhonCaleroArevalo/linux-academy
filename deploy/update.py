@@ -11,9 +11,9 @@ import subprocess
 import sys
 import tempfile
 import time
-from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path.cwd()))
+from academy.config import listener_endpoint
 from academy.course import COURSE_PATH, LAB_PATH, read_manifest
 from academy.distribution import portable_course
 from academy.migrations import require_idle_ranked
@@ -49,9 +49,7 @@ def backup_db(destination):
 def wait_for_service(current, previous):
     config = dict(line.split("=", 1) for line in CONFIG.read_text().splitlines()
                   if "=" in line and not line.lstrip().startswith("#"))
-    address = config["ACADEMY_BIND"].strip('"')
-    origin = urlparse(config["ACADEMY_ORIGIN"].strip('"'))
-    port = (origin.port or 443) if config.get("ACADEMY_MODE") == "direct" else 8080
+    address, port = listener_endpoint(config, probe=True)
     for _ in range(60):
         with closing(sqlite3.connect(f"file:{STATE}?mode=ro", uri=True)) as database:
             migrated = current == previous or database.execute(
